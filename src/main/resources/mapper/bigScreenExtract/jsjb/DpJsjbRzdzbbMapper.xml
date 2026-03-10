@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.bigScreenExtract.jsjb.mapper.DpJsjbRzdzbbMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.bigScreenExtract.jsjb.entity.DpJsjbRzdzbb">
+        <id property="id" column="ID" jdbcType="BIGINT"/>
+        <result property="jssl" column="JSSL" jdbcType="INTEGER"/>
+        <result property="thsl" column="THSL" jdbcType="INTEGER"/>
+        <result property="cbsl" column="CBSL" jdbcType="INTEGER"/>
+        <result property="bjsl" column="BJSL" jdbcType="INTEGER"/>
+        <result property="zdxyl" column="ZDXYL" jdbcType="INTEGER"/>
+        <result property="zdjjl" column="ZDJJL" jdbcType="INTEGER"/>
+        <result property="zdmyl" column="ZDMYL" jdbcType="INTEGER"/>
+        <result property="skhxyl" column="SKHXYL" jdbcType="INTEGER"/>
+        <result property="skhjjl" column="SKHJJL" jdbcType="TIMESTAMP"/>
+        <result property="skhmyl" column="SKHMYL" jdbcType="TIMESTAMP"/>
+        <result property="cjsj" column="CJSJ" jdbcType="VARCHAR"/>
+        <result property="gxsj" column="GXSJ" jdbcType="VARCHAR"/>
+        <result property="nyr" column="NYR" jdbcType="VARCHAR"/>
+        <result property="zdid" column="ZDID" jdbcType="VARCHAR"/>
+        <result property="zd" column="ZD" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID
+        ,JSSL,THSL,
+        CBSL,BJSL,ZDXYL,
+        ZDJJL,ZDMYL,SKHXYL,
+        SKHJJL,SKHMYL,CJSJ,
+        GXSJ,NYR,ZDID,
+        ZD
+    </sql>
+
+    <delete id="deleteJsjbRzdzbb" parameterType="java.util.HashMap">
+        DELETE
+        FROM
+            DP_JSJB_RZDZBB
+        WHERE NYR &gt;= #{startTime}
+          AND NYR &lt;= #{endTime}
+    </delete>
+
+    <insert id="getSetJsjbRzdzbb" parameterType="java.util.HashMap">
+
+        INSERT
+        INTO DP_JSJB_RZDZBB
+        (JSSL,
+         THSL,
+         CBSL,
+         BJSL,
+         ZDXYL,
+         ZDJJL,
+         ZDMYL,
+         SKHXYL,
+         SKHJJL,
+         SKHMYL,
+         CJSJ,
+         GXSJ,
+         NYR,
+         ZDID,
+         ZD)
+        select JSSL,
+               THSL,
+               CBSL,
+               BJSL,
+               ZDXYL,
+               ZDJJL,
+               ZDMYL,
+               SKHXYL,
+               SKHJJL,
+               SKHMYL,
+               NOW() AS CJSJ,
+               NOW() AS GXSJ,
+               TO_CHAR(DATE_ZD.NYR, 'YYYY-MM-DD'),
+               DATE_ZD.ZDID,
+               DATE_ZD.ZD
+        FROM (
+                 select NYR      as NYR,
+                        NODEID   AS ZDID,
+                        NODENAME AS ZD
+                 from (
+                          SELECT TO_CHAR(DATE_DAY, 'YYYYMMDD') as NYR
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.PT_BASE_CALENDAR
+                          WHERE TO_CHAR(DATE_DAY, 'YYYYMMDD') &gt;= #{startTime}
+                            AND TO_CHAR(DATE_DAY, 'YYYYMMDD') &lt;= #{endTime}
+                      ),
+                      (
+                          select NODEID,
+                                 NODENAME
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.s_treenode
+                          WHERE DESCRIPTION IS NOT NULL
+                          GROUP BY NODEID,
+                                   NODENAME
+                          union
+
+                          select '1' as NODEID, '没有支队' as NODENAME
+                          union
+
+                          select '119' as NODEID, '执法总队' as NODENAME
+                          union
+
+                          select '124' as NODEID, '案件审理处' as NODENAME
+                      )
+                 ORDER BY NYR,
+                          NODEID
+             ) DATE_ZD
+                 LEFT JOIN
+             (
+                 SELECT SUM(CASE WHEN ZTBM IN ('JS','CB', 'BJ', 'ZXDC') THEN 1 ELSE 0 END)   AS JSSL,
+                        SUM(CASE WHEN ZTBM = 'TH' THEN 1 ELSE 0 END)   AS THSL,
+                        SUM(CASE WHEN ZTBM IN ('CB','BJ') THEN 1 ELSE 0 END)   AS CBSL,
+                        SUM(CASE WHEN ZTBM = 'BJ' THEN 1 ELSE 0 END)   AS BJSL,
+                        SUM(CASE WHEN SFLXTSR LIKE '%1%' THEN 1 ELSE 0 END) AS ZDXYL,
+                        SUM(CASE WHEN SFJJ LIKE '%1%' THEN 1 ELSE 0 END)    AS ZDJJL,
+                        SUM(CASE WHEN SFMY LIKE '%1%' THEN 1 ELSE 0 END)    AS ZDMYL,
+                        SUM(CASE WHEN SFLXTSR LIKE '%1%' THEN 1 ELSE 0 END) AS SKHXYL,
+                        SUM(CASE WHEN SFJJ LIKE '%1%' THEN 1 ELSE 0 END)    AS SKHJJL,
+                        SUM(CASE WHEN SFMY LIKE '%1%' THEN 1 ELSE 0 END)    AS SKHMYL,
+                        NYR,
+                        ZDID                                                as ZDID,
+                        ZDMC                                                as ZD
+
+                 FROM (SELECT *,
+                              substring(DJRQ, 0, 8) as NYR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.ZFXW_TSDJ_ALL
+                       WHERE substring(DJRQ, 0, 8) &gt;= #{startTime}
+                         AND substring(DJRQ, 0, 8) &lt;= #{endTime}
+                      )
+                 GROUP BY NYR, ZDID, ZDMC
+             ) DATE_RESULT
+             ON
+                     DATE_ZD.NYR = DATE_RESULT.NYR
+                     AND
+                     DATE_ZD.ZDID = DATE_RESULT.ZDID
+
+    </insert>
+</mapper>

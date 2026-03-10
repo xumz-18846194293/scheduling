@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.bigScreenExtract.fzjd.mapper.DpFzjdNzdzbbMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.bigScreenExtract.fzjd.entity.DpFzjdNzdzbb">
+            <id property="id" column="ID" jdbcType="BIGINT"/>
+            <result property="alzfgws" column="ALZFGWS" jdbcType="INTEGER"/>
+            <result property="alzfgwszb" column="ALZFGWSZB" jdbcType="DECIMAL"/>
+            <result property="agrys" column="AGRYS" jdbcType="DECIMAL"/>
+            <result property="agrycyzfl" column="AGRYCYZFL" jdbcType="DECIMAL"/>
+            <result property="agrjzfsl" column="AGRJZFSL" jdbcType="DECIMAL"/>
+            <result property="agrjzfl" column="AGRJZFL" jdbcType="DECIMAL"/>
+            <result property="pxzzlsl" column="PXZZLSL" jdbcType="DECIMAL"/>
+            <result property="zfzgkstgrs" column="ZFZGKSTGRS" jdbcType="DECIMAL"/>
+            <result property="zfzgkszttgl" column="ZFZGKSZTTGL" jdbcType="DECIMAL"/>
+            <result property="zfkszfzdcj" column="ZFKSZFZDCJ" jdbcType="DECIMAL"/>
+            <result property="zfksjtysbcj" column="ZFKSJTYSBCJ" jdbcType="DECIMAL"/>
+            <result property="zfksszfcj" column="ZFKSSZFCJ" jdbcType="DECIMAL"/>
+            <result property="zfkssjtwcj" column="ZFKSSJTWCJ" jdbcType="DECIMAL"/>
+            <result property="wfxwzqs" column="WFXWZQS" jdbcType="INTEGER"/>
+            <result property="wfxwnrjcl" column="WFXWNRJCL" jdbcType="DECIMAL"/>
+            <result property="sxysajs" column="SXYSAJS" jdbcType="INTEGER"/>
+            <result property="sxajxsysajl" column="SXAJXSYSAJL" jdbcType="DECIMAL"/>
+            <result property="ajpczfzdcj" column="AJPCZFZDCJ" jdbcType="DECIMAL"/>
+            <result property="ajpcjtysbcj" column="AJPCJTYSBCJ" jdbcType="DECIMAL"/>
+            <result property="ajpcszfcj" column="AJPCSZFCJ" jdbcType="DECIMAL"/>
+            <result property="ajpcsjtwcj" column="AJPCSJTWCJ" jdbcType="DECIMAL"/>
+            <result property="tzqkzccf" column="TZQKZCCF" jdbcType="INTEGER"/>
+            <result property="tzqkbycf" column="TZQKBYCF" jdbcType="INTEGER"/>
+            <result property="tzqkys" column="TZQKYS" jdbcType="INTEGER"/>
+            <result property="tzqkbcdc" column="TZQKBCDC" jdbcType="INTEGER"/>
+            <result property="fyqksqrch" column="FYQKSQRCH" jdbcType="INTEGER"/>
+            <result property="fyqkwc" column="FYQKWC" jdbcType="INTEGER"/>
+            <result property="fyqkqxlx" column="FYQKQXLX" jdbcType="INTEGER"/>
+            <result property="fyqkcx" column="FYQKCX" jdbcType="INTEGER"/>
+            <result property="fyqkbg" column="FYQKBG" jdbcType="INTEGER"/>
+            <result property="fyqkqrwf" column="FYQKQRWF" jdbcType="INTEGER"/>
+            <result property="fyqkcxzc" column="FYQKCXZC" jdbcType="INTEGER"/>
+            <result property="ssqkygsqcs" column="SSQKYGSQCS" jdbcType="INTEGER"/>
+            <result property="ssqkbh" column="SSQKBH" jdbcType="INTEGER"/>
+            <result property="ssqkqxlx" column="SSQKQXLX" jdbcType="INTEGER"/>
+            <result property="ssqkcx" column="SSQKCX" jdbcType="INTEGER"/>
+            <result property="ssqk" column="SSQK" jdbcType="INTEGER"/>
+            <result property="ssqkqrwf" column="SSQKQRWF" jdbcType="INTEGER"/>
+            <result property="ssqkqrwx" column="SSQKQRWX" jdbcType="INTEGER"/>
+            <result property="ssqkcxzc" column="SSQKCXZC" jdbcType="INTEGER"/>
+            <result property="cjsj" column="CJSJ" jdbcType="TIMESTAMP"/>
+            <result property="gxsj" column="GXSJ" jdbcType="TIMESTAMP"/>
+            <result property="nf" column="NF" jdbcType="VARCHAR"/>
+            <result property="zdid" column="ZDID" jdbcType="VARCHAR"/>
+            <result property="zd" column="ZD" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID,ALZFGWS,ALZFGWSZB,
+        AGRYS,AGRYCYZFL,AGRJZFSL,
+        AGRJZFL,PXZZLSL,ZFZGKSTGRS,
+        ZFZGKSZTTGL,ZFKSZFZDCJ,ZFKSJTYSBCJ,
+        ZFKSSZFCJ,ZFKSSJTWCJ,WFXWZQS,
+        WFXWNRJCL,SXYSAJS,SXAJXSYSAJL,
+        AJPCZFZDCJ,AJPCJTYSBCJ,AJPCSZFCJ,
+        AJPCSJTWCJ,TZQKZCCF,TZQKBYCF,
+        TZQKYS,TZQKBCDC,FYQKSQRCH,
+        FYQKWC,FYQKQXLX,FYQKCX,
+        FYQKBG,FYQKQRWF,FYQKCXZC,
+        SSQKYGSQCS,SSQKBH,SSQKQXLX,
+        SSQKCX,SSQK,SSQKQRWF,
+        SSQKQRWX,SSQKCXZC,CJSJ,
+        GXSJ,NF,ZDID,
+        ZD
+    </sql>
+    <select id="getZdIdList" resultType="java.lang.String">
+        SELECT TREE.NODEID FROM AP_DEV_JTW_DATA_ANALYSIS.s_treenode TREE WHERE TREE.NODENAME LIKE '%支队';
+    </select>
+
+    <select id="getDpNzdzbbData" resultType="com.bdsoft.bigScreenExtract.fzjd.entity.DpFzjdNzdzbb">
+        SELECT A.NODEID as zdid,A.NODENAME as zd,A.A类执法岗位设置比 as alzfgwszb,A.执法人员数 as alzfgws,B.A岗参与执法人数 as agrys,B.A岗参与执法率 as agrycyzfl,
+        C.A岗人员人均执法量 as agrjzfsl, B.A岗参与执法率 as agrjzfl,D.执法资格考试通过人数 as zfzgkstgrs,
+        D.执法资格考试总体通过率 as zfzgkszttgl,F.违法行为纳入检查率 as wfxwnrjcl,F.相关职权数 as wfxwzqs,E.执法考试成绩 as zfkszfzdcj,H.不予处罚 as tzqkbycf,
+        H.作出处罚 as tzqkzccf,H.经补充调查后作出处罚 as tzqkbcdc,#{year} as nf FROM
+
+        (SELECT A.*,B.NODENAME FROM (SELECT ROUND((SUM(CASE WHEN JBXX.RYLX = 0 AND JBXX.ZFZH IS NOT NULL THEN 1 END)*100 + 0.00)/SUM(CASE WHEN JBXX.RYLX = 0 THEN 1 END),1)
+         AS A类执法岗位设置比,SUM(CASE WHEN JBXX.RYLX = 0 THEN 1 END) AS 执法人员数,T.ZDID AS NODEID FROM ZFRYXGXXSJ.ZFRY_JBXX@LINKS JBXX LEFT JOIN
+         AP_DEV_JTW_DATA_ANALYSIS."s_treenode" T ON JBXX.SSJGID = T.NODEID GROUP BY T.ZDID) A RIGHT JOIN
+                                    AP_DEV_JTW_DATA_ANALYSIS."s_treenode" B ON A.NODEID = B.NODEID WHERE B.NODENAME LIKE '%支队') A
+
+        LEFT JOIN
+
+        (
+            <include refid="stat_agcyzf_zd">
+                <property name="year" value="#{year}"/>
+            </include>
+        ) B
+        ON A.NODEID = B.NODEID
+
+        LEFT JOIN
+
+        (SELECT ROUND(A.A岗执法量/A岗参与执法人数,1) AS A岗人员人均执法量,B.NODEID FROM (SELECT A.*,B.NODENAME FROM (SELECT SUM(NUM) AS A岗执法量,B.ZDID FROM (SELECT COUNT(*) AS NUM,JBXX.SSJGID FROM
+        AP_DEV_JTW_DATA_ANALYSIS.ZFJC_JCBLRY PUN INNER JOIN AP_DEV_JTW_DATA_ANALYSIS.ZFJC_JCJBXX JCJB ON JCJB.CASE_ID = PUN.CASE_ID
+        INNER JOIN ZFRYXGXXSJ.ZFRY_JBXX@LINKS JBXX ON PUN.PERSON_EVIDENCE = JBXX.ZFZH WHERE (PUN.SYS_CODE = 'YDZHZFGLZXT' OR PUN.SYS_CODE = 'XCJCXT'
+        OR PUN.SYS_CODE = 'GDJTZFGLXT') AND PUN.CJSJ LIKE concat(#{year},'%')
+        AND JBXX.RYLX = 0 AND JBXX.ZFZH IS NOT NULL AND JBXX.QYZT = 1 GROUP BY JBXX.SSJGID) A LEFT JOIN
+        AP_DEV_JTW_DATA_ANALYSIS."s_treenode" B ON A.SSJGID = B.NODEID GROUP BY B.ZDID) A left JOIN AP_DEV_JTW_DATA_ANALYSIS."s_treenode" B ON A.ZDID = B.NODEID WHERE B.NODENAME LIKE '%支队'
+        ) A LEFT JOIN (
+        <include refid="stat_agcyzf_zd">
+            <property name="year" value="#{year}"/>
+        </include>
+        ) B ON A.ZDID = B.NODEID) C ON A.NODEID = C.NODEID
+
+        LEFT JOIN
+
+        (SELECT DD.执法资格考试通过人数,CASE WHEN DD.总人数 = 0 THEN 0 ELSE DD.执法资格考试通过人数/DD.总人数 END AS 执法资格考试总体通过率,TREE.NODENAME,TREE.NODEID FROM AP_DEV_JTW_DATA_ANALYSIS."s_treenode" TREE LEFT JOIN
+        (SELECT SUM(CASE WHEN ZGKS.SFTG = 1 THEN 1 END) AS 执法资格考试通过人数, COUNT(*) AS 总人数,JBXX.SSJGID
+        FROM ZFRYXGXXSJ.ZFRY_JBXX@LINKS JBXX INNER JOIN ZFRYXGXXSJ.ZFRY_ZFGZKS@LINKS ZGKS ON JBXX.SFZ = ZGKS.SFZH WHERE
+        JBXX.QYZT = 1 GROUP BY JBXX.SSJGID) DD ON TREE.NODEID = DD.SSJGID WHERE TREE.NODENAME LIKE '%支队') D ON A.NODEID = D.NODEID
+
+        LEFT JOIN
+
+        (SELECT EE.执法考试成绩,TREE.NODENAME,TREE.NODEID FROM AP_DEV_JTW_DATA_ANALYSIS."s_treenode" TREE LEFT JOIN
+        (SELECT CASE WHEN COUNT(*) = 0 THEN NULL ELSE SUM(KSXX.KSFS)/COUNT(*) END AS 执法考试成绩,JBXX.SSJGID FROM ZFRYXGXXSJ.ZFRY_JBXX@LINKS JBXX
+        LEFT JOIN ZFRYXGXXSJ.ZFRY_KSXX@LINKS KSXX ON JBXX.YHID = KSXX.YHID WHERE KSXX.KSKSSJ &gt;= CONCAT(#{year},'-01-01')
+        AND KSXX.KSKSSJ &lt; CONCAT(CONVERT(int,#{year})+1,'-01-01') AND KSXX.JSZT = 0 GROUP BY JBXX.SSJGID) EE ON TREE.NODEID = EE.SSJGID
+        WHERE TREE.NODENAME LIKE '%支队') E ON A.NODEID = E.NODEID
+
+        LEFT JOIN
+
+        (SELECT FF.相关职权数,FF.违法行为纳入检查率,TREE.NODENAME,TREE.NODEID FROM AP_DEV_JTW_DATA_ANALYSIS."s_treenode" TREE LEFT JOIN
+        (SELECT A.相关职权数,CASE A.相关职权数 WHEN 0 THEN 0 ELSE ROUND((A.相关职权数+0.0000)/B.行政处罚职权数*100,2)  END AS 违法行为纳入检查率
+        ,A.NODEID FROM (SELECT COUNT(DISTINCT WFXW.WFXW_CODE) AS 相关职权数,PUN."enforce_organ_id" AS NODEID FROM
+        AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO PUN LEFT JOIN AP_DEV_JTW_DATA_ANALYSIS.WFXW WFXW ON PUN."wzxw" = WFXW.LBBM WHERE
+        PUN."case_source_code" = 'JCAJ' AND PUN."check_start_time" LIKE CONCAT(#{year},'%') GROUP BY PUN."enforce_organ_id") AS A,
+        (SELECT COUNT(DISTINCT WFXW.WFXW_CODE) AS 行政处罚职权数 FROM AP_DEV_JTW_DATA_ANALYSIS.WFXW) AS B) FF ON TREE.NODEID = FF.NODEID
+        WHERE TREE.NODENAME LIKE '%支队') F ON A.NODEID = F.NODEID
+
+        LEFT JOIN
+
+        (SELECT HH.不予处罚,HH.作出处罚,HH.经补充调查后作出处罚,TREE.NODENAME,TREE.NODEID FROM AP_DEV_JTW_DATA_ANALYSIS."s_treenode" TREE LEFT JOIN
+        (SELECT SUM(CASE WHEN PUN.SFZCCF = '1' THEN 1 END) AS 作出处罚,SUM(CASE WHEN PUN.SFZCCF = '0' THEN 1 END) AS 不予处罚,
+        SUM(CASE WHEN PUN.SFJBCDCZCCF = '1' THEN 1 END) AS 经补充调查后作出处罚,PUN."enforce_organ_id" AS NODEID FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO PUN WHERE PUN."hear_code" = '03'
+        AND PUN."cjsj" &lt; CONCAT(CONVERT(int,#{year})+1,'-01-01') AND PUN."cjsj" &gt;= CONCAT(#{year},'-01-01') GROUP BY
+        PUN."enforce_organ_id") HH ON TREE.NODEID = HH.NODEID WHERE TREE.NODENAME LIKE '%支队') H ON A.NODEID = H.NODEID;
+    </select>
+
+    <sql id="stat_agcyzf_zd">
+        SELECT A.*,B.NODENAME FROM (SELECT SUM(A.CYZFRYS) AS A岗参与执法人数,ROUND((SUM(A.CYZFRYS)*100 +0.00)/SUM(A.AGRYS),1) AS A岗参与执法率 ,B.ZDID AS NODEID FROM (
+        <include refid="com.bdsoft.bigScreenExtract.sy.mapper.DpSyNyzdzbbMapper.cyzfrys">
+            <property name="ny" value="#{year}"/>
+        </include>
+        ) A LEFT JOIN AP_DEV_JTW_DATA_ANALYSIS."s_treenode" B ON A.SSJGID = B.NODEID GROUP BY B.ZDID) A LEFT JOIN AP_DEV_JTW_DATA_ANALYSIS."s_treenode" B
+        ON A.NODEID = B.NODEID WHERE B.NODENAME LIKE '%支队'
+    </sql>
+</mapper>

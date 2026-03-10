@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.administrativeLicense.mapper.AdministrativeLicenseApplicationMapper">
+
+    <insert id="setJson">
+        insert into ADMINISTRATIVE_LICENSE_JSON (uuid,json_data,status,create_date) values (#{uuid},#{json},0,#{createDate})
+    </insert>
+    <update id="updateStatus">
+        update ADMINISTRATIVE_LICENSE_JSON set status= '1'  where uuid in (
+        <foreach collection="ids" item="id" separator=",">
+            #{id}
+        </foreach>
+        )
+    </update>
+    <select id="getJson" resultType="com.bdsoft.administrativeLicense.model.JsonModel">
+        select uuid,json_data as json from ADMINISTRATIVE_LICENSE_JSON where status='0'
+    </select>
+</mapper>

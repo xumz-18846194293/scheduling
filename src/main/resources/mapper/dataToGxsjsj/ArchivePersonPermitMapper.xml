@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.dataToGxsjsj.mapper.ArchivePersonPermitMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.dataToGxsjsj.entity.ArchivePersonPermit">
+        <result column="BEGIN_DATE" property="beginDate"/>
+        <result column="EXPIRATON_DATE" property="expiratonDate"/>
+        <result column="ID" property="id"/>
+        <result column="IS_LOCAL" property="isLocal"/>
+        <result column="NAME" property="name"/>
+        <result column="PERMIT_NO" property="permitNo"/>
+        <result column="PERMIT_ORG" property="permitOrg"/>
+        <result column="PERMIT_STATUS" property="permitStatus"/>
+        <result column="TYPE" property="type"/>
+    </resultMap>
+
+    <!-- 巡游人员许可信息 -->
+    <insert id="pushXyPeoplePermitInfo">
+        INSERT INTO ARCHIVE_PERSON_PERMIT (BEGIN_DATE, EXPIRATON_DATE, ID,
+                                           IS_LOCAL, NAME, PERMIT_NO,
+                                           PERMIT_ORG, PERMIT_STATUS, TYPE)
+        SELECT A.START_DATE AS BEGIN_DATE,
+               A.END_DATE   AS EXPIRATON_DATE,
+               B.ID_CARD    AS ID,
+               NULL         AS IS_LOCAL,
+               B.NAME       AS NAME,
+               A.LICENCE    AS PERMIT_NO,
+               NULL         AS PERMIT_ORG,
+               a.status         AS PERMIT_STATUS,
+               NULL         AS TYPE,
+               '巡游'        AS INDUSTRY
+        FROM GXJTW.AFAB06_TAXI_OWNER A
+                 LEFT JOIN GXJTW.AFAB02_TAXI_EMPLOYEE B
+                           ON A.ID = B.BASIC_YEHU_ID
+    </insert>
+
+    <!-- 网约人员许可信息 -->
+    <insert id="pushWyPeoplePermitInfo">
+        INSERT INTO ARCHIVE_PERSON_PERMIT (BEGIN_DATE, EXPIRATON_DATE, ID,
+                                           IS_LOCAL, NAME, PERMIT_NO,
+                                           PERMIT_ORG, PERMIT_STATUS, TYPE)
+        SELECT A.START_DATE AS BEGIN_DATE,
+               A.END_DATE   AS EXPIRATON_DATE,
+               B.ID_CARD    AS ID,
+               NULL         AS IS_LOCAL,
+               B.NAME       AS NAME,
+               A.LICENCE    AS PERMIT_NO,
+               NULL         AS PERMIT_ORG,
+               a.STATUS         AS PERMIT_STATUS,
+               NULL         AS TYPE,
+               '网约'        AS INDUSTRY
+        FROM GXJTW.ONLINE_CAR_HAILING_ENTERPRISE A
+                 LEFT JOIN GXJTW.ONLINE_CAR_HAILING_PEOPLE B
+                           ON A.ID = B.Basic_wycplat_id
+    </insert>
+
+    <!-- 货运人员许可信息 -->
+    <insert id="pushHyPeoplePermitInfo">
+        INSERT INTO ARCHIVE_PERSON_PERMIT (BEGIN_DATE, EXPIRATON_DATE, ID,
+                                           IS_LOCAL, NAME, PERMIT_NO,
+                                           PERMIT_ORG, PERMIT_STATUS, TYPE)
+        SELECT A.LICENCE_BEGIN_TIME AS BEGIN_DATE,
+               A.LICENCE_END_TIME   AS EXPIRATON_DATE,
+               B.ID_CODE            AS ID,
+               B.IS_BENSHI_SG       AS IS_LOCAL,
+               B.NAME               AS NAME,
+               A.LICENCE            AS PERMIT_NO,
+               NULL                 AS PERMIT_ORG,
+               a.OPERATING_STATUS                 AS PERMIT_STATUS,
+               NULL                 AS TYPE,
+               '货运'        AS INDUSTRY
+        FROM GXJTW.KAAD11_FREIGHT_YEHU A
+                 LEFT JOIN GXJTW.KAAD01_BASE_EMPLOYEE B
+                           ON A.ID = B.YEHU_ID
+    </insert>
+
+    <!-- 客运人员许可信息 -->
+    <insert id="pushKyPeoplePermitInfo">
+        INSERT INTO ARCHIVE_PERSON_PERMIT (BEGIN_DATE, EXPIRATON_DATE, ID,
+                                           IS_LOCAL, NAME, PERMIT_NO,
+                                           PERMIT_ORG, PERMIT_STATUS, TYPE)
+        SELECT A.START_DATE AS BEGIN_DATE,
+               A.END_DATE   AS EXPIRATON_DATE,
+               B.ID_CODE    AS ID,
+               B.IS_BENSHI_SG         AS IS_LOCAL,
+               B.NAME       AS NAME,
+               A.LICENCE    AS PERMIT_NO,
+               a.CERT_AUTH_NAME         AS PERMIT_ORG,
+               a.OPERATING_STATUS         AS PERMIT_STATUS,
+               NULL         AS TYPE,
+               '客运'        AS INDUSTRY
+        FROM GXJTW.KAAD21_PASSENGER_YEHU A
+                 LEFT JOIN GXJTW.KAAD01_BASE_EMPLOYEE B
+                           ON A.ID = B.YEHU_ID
+    </insert>
+
+    <!-- 驾培人员许可信息 -->
+    <insert id="pushJpPeoplePermitInfo">
+        INSERT INTO ARCHIVE_PERSON_PERMIT (BEGIN_DATE, EXPIRATON_DATE, ID,
+                                           IS_LOCAL, NAME, PERMIT_NO,
+                                           PERMIT_ORG, PERMIT_STATUS, TYPE)
+        SELECT A.LICENSE_BEGIN_TIME AS BEGIN_DATE,
+               A.LICENSE_END_TIME   AS EXPIRATON_DATE,
+               B.ID_CARD            AS ID,
+               NULL                 AS IS_LOCAL,
+               B.NAME               AS NAME,
+               A.LICENSE            AS PERMIT_NO,
+               NULL                 AS PERMIT_ORG,
+               a.STATUS                 AS PERMIT_STATUS,
+               NULL                 AS TYPE,
+               '驾培'        AS INDUSTRY
+        FROM GXJTW.BFAA06_DRVN_TRAINN_YEHU A
+                 LEFT JOIN GXJTW.BFAA03_DRVN_TRAINN_COACH B
+                           ON A.ID = B.YEHU_ID
+    </insert>
+
+    <!-- 维修人员许可信息 -->
+    <insert id="pushWxPeoplePermitInfo">
+        INSERT INTO ARCHIVE_PERSON_PERMIT (BEGIN_DATE, EXPIRATON_DATE, ID,
+                                           IS_LOCAL, NAME, PERMIT_NO,
+                                           PERMIT_ORG, PERMIT_STATUS, TYPE)
+        SELECT LICENCE_BEGIN_TIME AS BEGIN_DATE,
+               LICENCE_END_TIME   AS EXPIRATON_DATE,
+               LEGAL_ID_CARD               AS ID,
+               NULL               AS IS_LOCAL,
+               LEGAL               AS NAME,
+               LICENCE            AS PERMIT_NO,
+               CERT_AUTH_NAME               AS PERMIT_ORG,
+               STATUS               AS PERMIT_STATUS,
+               NULL               AS TYPE,
+               '维修'        AS INDUSTRY
+        FROM GXJTW.KAAD26_REPAIR_YEHU
+    </insert>
+</mapper>

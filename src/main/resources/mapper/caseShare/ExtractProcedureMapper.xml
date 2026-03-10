@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.caseShare.mapper.ExtractProcedureMapper">
+    <!--一般案件：TBL_CASE_COMMON_BASIC-->
+    <select id="extractProc_sync_COMMON_BASIC_OLD" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_COMMON_BASIC_OLD()}
+    </select>
+    <!--一般案件：TBL_CASE_COMMON_COMPLAIN-->
+    <select id="extractProc_sync_COMMON_COMPLAIN_OLD" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_COMMON_COMPLAIN_OLD()}
+    </select>
+    <!--一般案件：TBL_CASE_COMMON_ELSE-->
+    <select id="extractProc_sync_COMMON_ELSE_OLD" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_COMMON_ELSE_OLD()}
+    </select>
+    <!--一般案件：TBL_CASE_COMMON_INSPECTION-->
+    <select id="extractProc_sync_COMMON_INSPECTION_OLD" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_COMMON_INSPECTION_OLD()}
+    </select>
+    <!--一般案件：TBL_CASE_COMMON_POWER-->
+    <select id="extractProc_sync_COMMON_POWER_OLD" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_COMMON_POWER_OLD()}
+    </select>
+    <!--一般案件：TBL_CASE_COMMON_REPORT-->
+    <select id="extractProc_sync_COMMON_REPORT_OLD" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_COMMON_REPORT_OLD()}
+    </select>
+    <!--一般案件：TBL_CASE_COMMON_STAFF-->
+    <select id="extractProc_sync_COMMON_STAFF_OLD" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_COMMON_STAFF_OLD()}
+    </select>
+    <!--一般案件：TBL_CASE_COMMON_BASIC-->
+    <select id="extractProc_sync_COMMON_BASIC" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_COMMON_BASIC()}
+    </select>
+    <!--一般案件：TBL_CASE_COMMON_COMPLAIN-->
+    <select id="extractProc_sync_COMMON_COMPLAIN" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_COMMON_COMPLAIN()}
+    </select>
+    <!--一般案件：TBL_CASE_COMMON_ELSE-->
+    <select id="extractProc_sync_COMMON_ELSE" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_COMMON_ELSE()}
+    </select>
+    <!--一般案件：TBL_CASE_COMMON_INSPECTION-->
+    <select id="extractProc_sync_COMMON_INSPECTION" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_COMMON_INSPECTION()}
+    </select>
+    <!--一般案件：TBL_CASE_COMMON_POWER-->
+    <select id="extractProc_sync_COMMON_POWER" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_COMMON_POWER()}
+    </select>
+    <!--一般案件：TBL_CASE_COMMON_REPORT-->
+    <select id="extractProc_sync_COMMON_REPORT" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_COMMON_REPORT()}
+    </select>
+    <!--一般案件：TBL_CASE_COMMON_STAFF-->
+    <select id="extractProc_sync_COMMON_STAFF" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_COMMON_STAFF()}
+    </select>
+    <!--一般案件：TBL_CASE_COMMON_ASSIGN-->
+    <select id="extractProc_sync_COMMON_ASSIGN" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_COMMON_ASSIGN()}
+    </select>
+    <!--一般案件：TBL_CASE_COMMON_PARALLEL-->
+    <select id="extractProc_sync_COMMON_PARALLEL" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_COMMON_PARALLEL()}
+    </select>
+    <!--一般案件：TBL_CASE_COMMON_MEDIA_EXPOSURE-->
+    <select id="extractProc_sync_COMMON__MEDIA_EXPOSURE" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_COMMON__MEDIA_EXPOSURE()}
+    </select>
+    <!--一般案件：TBL_CASE_COMMON_SUPERIOR-->
+    <select id="extractProc_sync_COMMON__SUPERIOR" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_COMMON__SUPERIOR()}
+    </select>
+
+
+
+
+
+    <!--简易案件：TBL_CASE_SIMPLE_BASIC-->
+    <select id="extractProc_sync_SIMPLE_BASIC_OLD" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_SIMPLE_BASIC_OLD()}
+    </select>
+    <!--简易案件：TBL_CASE_SIMPLE_POWER-->
+    <select id="extractProc_sync_SIMPLE_POWER_OLD" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_SIMPLE_POWER_OLD()}
+    </select>
+    <!--简易案件：TBL_CASE_SIMPLE_STAFF-->
+    <select id="extractProc_sync_SIMPLE_STAFF_OLD" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_SIMPLE_STAFF_OLD()}
+    </select>
+    <!--简易案件：TBL_CASE_SIMPLE_BASIC-->
+    <select id="extractProc_sync_SIMPLE_BASIC" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_SIMPLE_BASIC()}
+    </select>
+    <!--简易案件：TBL_CASE_SIMPLE_POWER-->
+    <select id="extractProc_sync_SIMPLE_POWER" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_SIMPLE_POWER()}
+    </select>
+    <!--简易案件：TBL_CASE_SIMPLE_STAFF-->
+    <select id="extractProc_sync_SIMPLE_STAFF" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_SIMPLE_STAFF()}
+    </select>
+
+
+
+    <!--上传双公示：T_XY_RECORDS_PUNISH_SJTW-->
+    <select id="extractProc_sync_shuanggongshi_OLD" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_shuanggongshi_OLD()}
+    </select>
+    <select id="extractProc_sync_shuanggongshi" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.proc_sync_shuanggongshi()}
+    </select>
+</mapper>

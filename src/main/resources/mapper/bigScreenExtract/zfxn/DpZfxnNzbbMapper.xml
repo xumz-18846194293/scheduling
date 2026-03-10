@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.bigScreenExtract.zfxn.mapper.DpZfxnNzbbMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.bigScreenExtract.zfxn.entity.DpZfxnNzbb">
+        <id property="id" column="ID" jdbcType="BIGINT"/>
+        <result property="jcl" column="JCL" jdbcType="INTEGER"/>
+        <result property="lal" column="LAL" jdbcType="INTEGER"/>
+        <result property="cfl" column="CFL" jdbcType="INTEGER"/>
+        <result property="zfrys" column="ZFRYS" jdbcType="DECIMAL"/>
+        <result property="fkzs" column="FKZS" jdbcType="DECIMAL"/>
+        <result property="cjsj" column="CJSJ" jdbcType="TIMESTAMP"/>
+        <result property="gxsj" column="GXSJ" jdbcType="TIMESTAMP"/>
+        <result property="nf" column="NF" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID
+        ,JCL,LAL,
+        CFL,ZFRYS,FKZS,
+        CJSJ,GXSJ,NF
+    </sql>
+
+    <delete id="deleteZfxnNzb" parameterType="java.util.HashMap">
+        DELETE
+        FROM AP_DEV_JTW_DATA_ANALYSIS.DP_ZFXN_NZBB
+        WHERE SUBSTRING(NF, 0, 4) &gt;= #{startTime}
+          AND SUBSTRING(NF, 0, 4) &lt;= #{endTime}
+    </delete>
+
+    <insert id="getSetZfxnNzb" parameterType="java.util.HashMap">
+        INSERT
+        INTO AP_DEV_JTW_DATA_ANALYSIS.DP_ZFXN_NZBB
+        (JCL,
+         LAL,
+         CFL,
+-- 		ZFRYS,
+         FKZS,
+         CJSJ,
+         GXSJ,
+         NF)
+
+        SELECT NVL(JCL, 0)  AS JCL,
+               NVL(LAL, 0)  AS LAL,
+               NVL(CFL, 0)  AS CFL,
+-- 		        NVL(ZFRYS, 0) AS ZFRYS,
+               NVL(FKZS, 0) AS FKZS,
+               NOW()        AS CJSJ,
+               NOW()        AS GXSJ,
+               DATA_NF.NF
+        FROM (
+                 select NF
+                 from (
+                          SELECT TO_CHAR(DATE_DAY, 'YYYY') as NF
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.PT_BASE_CALENDAR
+                          WHERE TO_CHAR(DATE_DAY, 'YYYY') &gt;= #{startTime}
+                            AND TO_CHAR(DATE_DAY, 'YYYY') &lt;= #{endTime}
+                          GROUP BY TO_CHAR(DATE_DAY, 'YYYY')
+                      )
+             ) DATA_NF
+                 LEFT JOIN
+             (
+                 SELECT SUM(punis_money)                    AS FKZS,
+                        SUBSTRING(payment_check_time, 0, 4) AS NF
+                 FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                 WHERE substring(payment_check_time, 0, 4) &gt;= #{startTime}
+                   AND substring(payment_check_time, 0, 4) &lt;= #{endTime}
+                 GROUP BY SUBSTRING(payment_check_time, 0, 4)
+             ) A
+             ON
+                 DATA_NF.NF = A.NF
+                 LEFT JOIN
+             (
+                 select substring(check_start_time, 0, 4) AS NF,
+                        count(1)               as LAL
+                 from punish_case_info
+                 where substring(check_start_time, 0, 4) &gt;= #{startTime}
+                   and substring(check_start_time, 0, 4) &lt;= #{endTime}
+                 group by substring(check_start_time, 0, 4)
+             ) B
+             ON
+                 DATA_NF.NF = B.NF
+                 -- 		LEFT JOIN
+-- 		        (
+-- 		                SELECT
+-- 		                        SUM(CASE WHEN RYLX = 0 AND QYZT = '1' AND ZFZH IS NOT NULL THEN 1 ELSE 0 END)AS ZFRYS,
+-- 		                        SUBSTRING(CSZFRQ, 0, 4)                                                      AS NF
+-- 		                FROM
+-- 		                        ZFRYXGXXSJ.ZFRY_JBXX@LINKS
+-- 		                WHERE
+-- 		                        SUBSTRING(CSZFRQ, 0, 4) &gt;= {startTime}
+-- 		                    AND SUBSTRING(CSZFRQ, 0, 4) &lt;= {endTime}
+-- 		                GROUP BY
+-- 		                        SUBSTRING(CSZFRQ, 0, 4)
+-- 		        )
+-- 		        C
+-- 		ON
+-- 		        DATA_NF.NF = C.NF
+                 LEFT JOIN
+             (SELECT count(*)                AS JCL,
+                     SUBSTRING(JCKSSJ, 0, 4) AS NF
+              FROM AP_DEV_JTW_DATA_ANALYSIS.ZFJC_JCJBXX
+              WHERE substring(JCKSSJ, 0, 4) &gt;= #{startTime}
+                AND substring(JCKSSJ, 0, 4) &lt;= #{endTime}
+              GROUP BY SUBSTRING(JCKSSJ, 0, 4)
+             ) D
+             ON
+                 DATA_NF.NF = D.NF
+                 LEFT JOIN
+             (SELECT SUBSTRING(punish_decision_time, 0, 4) AS NF,
+                     COUNT(*)                              AS CFL
+              FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+              WHERE substring(punish_decision_time, 0, 4) &gt;= #{startTime}
+                AND substring(punish_decision_time, 0, 4) &lt;= #{endTime}
+              GROUP BY SUBSTRING(punish_decision_time, 0, 4)
+             ) E
+             ON
+                 DATA_NF.NF = E.NF
+    </insert>
+</mapper>

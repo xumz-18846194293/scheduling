@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.caseShare.mapper.TblErrorLogsMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.caseShare.entity.common.TblErrorLogs">
+        <id property="id" column="ID" jdbcType="VARCHAR"/>
+        <result property="caseId" column="CASE_ID" jdbcType="VARCHAR"/>
+        <result property="retDes" column="RET_DES" jdbcType="VARCHAR"/>
+        <result property="retTime" column="RET_TIME" jdbcType="DATE"/>
+        <result property="mainTableName" column="MAIN_TABLE_NAME" jdbcType="VARCHAR"/>
+        <result property="isDelete" column="IS_DELETE" jdbcType="INTEGER"/>
+        <result property="updateTime" column="UPDATE_TIME" jdbcType="DATE"/>
+        <result property="createTime" column="CREATE_TIME" jdbcType="DATE"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID
+        ,CASE_ID,RET_DES,
+        RET_TIME,MAIN_TABLE_NAME,IS_DELETE,
+        UPDATE_TIME,CREATE_TIME
+    </sql>
+
+    <select id="selectErrorCaseIds" parameterType="java.lang.String" resultType="java.lang.String">
+        select CASE_ID AS caseId
+        from AP_DEV_JTW_DATA_ANALYSIS.TBL_ERROR_LOGS
+        where IS_DELETE = 0
+          and MAIN_TABLE_NAME = #{tblName}
+    </select>
+
+    <update id="deleteAll" parameterType="java.lang.String">
+        UPDATE AP_DEV_JTW_DATA_ANALYSIS.TBL_ERROR_LOGS
+        SET IS_DELETE=1,
+            UPDATE_TIME = now()
+        where MAIN_TABLE_NAME = #{tblName}
+    </update>
+
+    <!-- 批量新增 -->
+    <insert id="batchInsert" parameterType="java.util.List">
+        insert into AP_DEV_JTW_DATA_ANALYSIS.TBL_ERROR_LOGS
+        (ID,
+        CASE_ID,
+        RET_DES,
+        RET_TIME,
+        MAIN_TABLE_NAME,
+        IS_DELETE,
+        UPDATE_TIME,
+        CREATE_TIME) values
+        <foreach collection="list" item="item" index="index" open="" close="" separator=",">
+            (
+            GET_UUID ( ),
+            #{item.caseId,jdbcType=VARCHAR},
+            #{item.retDes,jdbcType=VARCHAR},
+            #{item.retTime,jdbcType=DATE},
+            #{item.mainTableName,jdbcType=VARCHAR},
+            #{item.isDelete,jdbcType=INTEGER},
+            #{item.updateTime,jdbcType=DATE},
+            #{item.createTime,jdbcType=DATE}
+            )
+        </foreach>
+    </insert>
+</mapper>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.system.mapper.SysMapper">
+
+    <select id="getLogData" parameterType="java.util.Map" resultType="com.bdsoft.system.entity.SysLog">
+        SELECT
+        s.INTERFACE_NAME AS interfaceName,
+        s.CODE AS code,
+        s.CONTENT AS content,
+        s.DATA_COUNT AS dataCount
+        FROM
+        SYS_LOG s
+        WHERE
+        (
+            s.INTERFACE_NAME IN
+        <foreach collection="oneDay" item="item" index="index" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+            AND s.CREATE_TIME &gt;= TO_DATE(#{oneDayAgoDate},'yyyy-mm-dd hh24:mi:ss')
+        )
+            OR
+        (
+            s.INTERFACE_NAME IN
+        <foreach collection="threeDay" item="item" index="index" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+            AND s.CREATE_TIME &gt;= TO_DATE(#{threeDayAgoDate},'yyyy-mm-dd hh24:mi:ss')
+        )
+           OR
+        (
+        s.INTERFACE_NAME IN
+        <foreach collection="sevenDay" item="item" index="index" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        AND s.CREATE_TIME &gt;= TO_DATE(#{sevenDayAgoDate},'yyyy-mm-dd hh24:mi:ss')
+        )
+    </select>
+</mapper>

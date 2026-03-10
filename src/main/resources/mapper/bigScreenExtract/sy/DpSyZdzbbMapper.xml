@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.bigScreenExtract.sy.mapper.DpSyZdzbbMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.bigScreenExtract.sy.entity.DpSyZdzbb">
+        <id property="id" column="ID" jdbcType="BIGINT"/>
+        <result property="agrys" column="AGRYS" jdbcType="INTEGER"/>
+        <result property="zfrys" column="ZFRYS" jdbcType="INTEGER"/>
+        <result property="zdid" column="ZDID" jdbcType="VARCHAR"/>
+        <result property="zdmc" column="ZDMC" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID
+        ,AGRYS,ZFRYS,
+        ZDID,ZDMC
+    </sql>
+
+    <delete id="deleteSyZdzd">
+        DELETE
+        FROM AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+    </delete>
+
+    <insert id="getSetSyZdZD">
+        INSERT
+        INTO AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        (ZDID,
+        ZDMC,
+        AGRYS,
+        ZFRYS, ZFKSTGRS, QYRS, CJSJ, GXSJ)
+        SELECT d.ZDID AS ZDID,
+        case when d.ZDID IS NULL OR d.ZDID = '' THEN '除支队外' else e.NODENAME end as ZDMC,
+        d.AGRYS AS AGRYS,
+        d.ZFRY AS ZFRY,
+        d.ZFKSTGRS AS ZFKSTGRS,
+        d.QYRS AS QYRS,
+        NOW() as CJSJ,
+        NOW() as GXSJ
+
+
+        FROM (
+        select b.ZDID as ZDID,
+        SUM(CASE WHEN a.RYLX = 0 THEN 1 ELSE 0 end) as ZFRY,
+        SUM(CASE WHEN a.RYLX = 0 and ZFZH IS NOT NULL THEN 1 ELSE 0 END) AS AGRYS,
+        SUM(CASE WHEN ZGKS.SFTG = 1 THEN 1 ELSE 0 END) AS ZFKSTGRS,
+        count(*) AS QYRS
+        from ZFRYXGXXSJ.ZFRY_JBXX@LINKS a
+        LEFT JOIN ZFRYXGXXSJ.ZFRY_ZFGZKS@LINKS ZGKS ON a.SFZ = ZGKS.SFZH
+        left join
+        (
+        <include refid="streenode_id_stat"></include>
+        ) b on a.SSJGID = b.ID
+        where a.QYZT = '1'
+        group by b.ZDID
+        ) d
+        left join AP_DEV_JTW_DATA_ANALYSIS."s_treenode" e
+        on
+        d.ZDID = e.NODEID
+    </insert>
+
+    <sql id="streenode_id_stat">
+        select NODEID AS ID,
+               NODEID as ZDID
+        from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+        where "s_treenode".LEVELVALUE = '3'
+          and "s_treenode".PARENTID = '119'
+          and "s_treenode".NODENAME like '%支队'
+
+        UNION
+        (
+            select a.ID   AS ID,
+                   b.ZDID AS ZDID
+            FROM (
+                     select NODEID AS ID,
+                            NODEID AS DDID
+                     from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                     where "s_treenode".LEVELVALUE = '4'
+                       and PARENTID in
+                           (
+                               select NODEID
+                               from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                               where "s_treenode".LEVELVALUE = '3'
+                                 and "s_treenode".PARENTID = '119'
+                                 and "s_treenode".NODENAME like '%支队'
+                           )
+
+                     UNION
+
+                     select NODEID   AS ID,
+                            PARENTID AS DDID
+                     from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                     where "s_treenode".LEVELVALUE = '5'
+                       and "s_treenode".PARENTID in
+                           (
+                               select NODEID
+                               from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                               where "s_treenode".LEVELVALUE = '4'
+                                 and "s_treenode".PARENTID in
+                                     (
+                                         select NODEID
+                                         from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                                         where "s_treenode".LEVELVALUE = '3'
+                                           and "s_treenode".PARENTID = '119'
+                                           and "s_treenode".NODENAME like '%支队'
+                                     )
+                           )
+                 ) a
+                     left join
+                 (
+                     select NODEID   as ID,
+                            PARENTID AS ZDID
+                     from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                     where "s_treenode".LEVELVALUE = '4'
+                       and "s_treenode".PARENTID in
+                           (
+                               select NODEID
+                               from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                               where "s_treenode".LEVELVALUE = '3'
+                                 and "s_treenode".PARENTID = '119'
+                                 and "s_treenode".NODENAME like '%支队'
+                           )
+                 ) b
+                 on
+                     a.DDID = b.ID
+        )
+
+        UNION
+
+        SELECT ID   as ID,
+               DDID as ZDID
+        FROM (
+                 select NODEID as ID,
+                        NODEID as DDID
+                 FROM AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                 WHERE (
+                         "s_treenode".PARENTID = '189'
+                         OR "s_treenode".PARENTID = '208'
+                     )
+                   AND "s_treenode".NODENAME LIKE '%执法队%'
+                   AND "s_treenode".LEVELVALUE = '4'
+
+                 UNION
+
+                 SELECT NODEID   as ID,
+                        PARENTID as DDID
+                 from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                 where "s_treenode".LEVELVALUE = '5'
+                   and "s_treenode".PARENTID in
+                       (
+                           select NODEID
+                           FROM AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                           WHERE (
+                                   "s_treenode".PARENTID = '189'
+                                   OR "s_treenode".PARENTID = '208'
+                               )
+                             AND "s_treenode".NODENAME LIKE '%执法队%'
+                             AND "s_treenode".LEVELVALUE = '4'
+                       )
+             )
+
+        UNION
+        select ID, ZDID
+        from (
+                 select ID, ZDID, FDID, DDID
+                 FROM (select ID, PARENTID AS FDID, DDID
+                       from (select NODEID AS ID, PARENTID
+                             from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                             where "s_treenode".LEVELVALUE = '6'
+                               and "s_treenode".PARENTID in
+                                   (select NODEID AS ID
+                                    from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                                    where "s_treenode".LEVELVALUE = '5'
+                                      and "s_treenode".PARENTID in
+                                          (select NODEID
+                                           from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                                           where "s_treenode".LEVELVALUE = '4'
+                                             and "s_treenode".PARENTID in
+                                                 (select NODEID
+                                                  from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                                                  where "s_treenode".LEVELVALUE = '3'
+                                                    and "s_treenode".PARENTID = '119'
+                                                    and "s_treenode".NODENAME like '%支队')))) fl
+                                left join (
+                           select NODEID, PARENTID AS DDID
+                           from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                           where "s_treenode".LEVELVALUE = '5'
+                             and "s_treenode".PARENTID in
+                                 (
+                                     select NODEID
+                                     from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                                     where "s_treenode".LEVELVALUE = '4'
+                                       and "s_treenode".PARENTID in
+                                           (
+                                               select NODEID
+                                               from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                                               where "s_treenode".LEVELVALUE = '3'
+                                                 and "s_treenode".PARENTID = '119'
+                                                 and "s_treenode".NODENAME like '%支队'
+                                           )
+                                 )) fr on fl.PARENTID = fr.NODEID) fll
+                          left join (
+                     select NODEID   as ID2,
+                            PARENTID AS ZDID
+                     from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                     where "s_treenode".LEVELVALUE = '4'
+                       and "s_treenode".PARENTID in
+                           (
+                               select NODEID
+                               from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                               where "s_treenode".LEVELVALUE = '3'
+                                 and "s_treenode".PARENTID = '119'
+                                 and "s_treenode".NODENAME like '%支队'
+                           )
+                 ) frr on fll.DDID = frr.ID2
+             )
+
+    </sql>
+
+    <!-- 考试通过人数 -->
+    <update id="updateKstgrs" >
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 0.00;
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 0.00
+        where ZDID = '1';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 0.00
+        where ZDID = '119';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 8.00
+        where ZDID = '137';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 4.00
+        where ZDID = '144';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 0.00
+        where ZDID = '150';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 4.00
+        where ZDID = '156';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 10.00
+        where ZDID = '162';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 10.00
+        where ZDID = '169';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 8.00
+        where ZDID = '176';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 4.00
+        where ZDID = '183';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 6.00
+        where ZDID = '189';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 6.00
+        where ZDID = '208';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 2.00
+        where ZDID = '228';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 10.00
+        where ZDID = '235';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 2.00
+        where ZDID = '242';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 0.00
+        where ZDID = '255';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 0.00
+        where ZDID = '260';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 24.00
+        where ZDID = '265';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 2.00
+        where ZDID = '383';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 1.00
+        where ZDID = '384';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 1.00
+        where ZDID = '386';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 1.00
+        where ZDID = '385';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 1.00
+        where ZDID = '387';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 2.00
+        where ZDID = '211';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 1.00
+        where ZDID = '212';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 1.00
+        where ZDID = '213';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 1.00
+        where ZDID = '214';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET ZFKSTGRS = 1.00
+        where ZDID = '215';
+    </update>
+
+    <!-- 参加考试人数 -->
+    <update id="updateCjksrs" >
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 0.00;
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 0.00
+        where ZDID = '1';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 0.00
+        where ZDID = '119';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 8.00
+        where ZDID = '137';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 5.00
+        where ZDID = '144';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 0.00
+        where ZDID = '150';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 4.00
+        where ZDID = '156';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 11.00
+        where ZDID = '162';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 10.00
+        where ZDID = '169';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 9.00
+        where ZDID = '176';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 4.00
+        where ZDID = '183';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 7.00
+        where ZDID = '189';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 7.00
+        where ZDID = '208';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 2.00
+        where ZDID = '228';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 11.00
+        where ZDID = '235';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 2.00
+        where ZDID = '242';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 0.00
+        where ZDID = '255';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 0.00
+        where ZDID = '260';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 24.00
+        where ZDID = '265';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 3.00
+        where ZDID = '383';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 1.00
+        where ZDID = '384';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 1.00
+        where ZDID = '386';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 1.00
+        where ZDID = '385';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 1.00
+        where ZDID = '387';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 2.00
+        where ZDID = '211';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 2.00
+        where ZDID = '212';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 1.00
+        where ZDID = '213';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 1.00
+        where ZDID = '214';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_ZDZBB
+        SET QYRS = 1.00
+        where ZDID = '215';
+    </update>
+</mapper>

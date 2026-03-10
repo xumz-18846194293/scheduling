@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.laxxGpsZh.mapper.ZfxwLaxxMapper">
+    <select id="selectGxsjsjCase" resultType="java.util.Map">
+        <include refid="selectSql">
+        </include>
+    </select>
+
+
+    <select id="selectGxsjsjCaseErro" resultType="java.util.Map">
+        select
+            ZFXW_LAXX.AJID AS ID,
+            ZFXW_LAXX.AJBH AS CASE_CODE,
+            (CASE WHEN ZFXW_LAXX.sys_code = 'WLYYCZQCJGFWXT' THEN 2  ELSE  3 end)AS INFO_SOURCE,
+            ZFXW_LAXX.ZDID AS ORGAN_ID,
+            ZFXW_LAXX.ZDMC AS ORGAN_NAME,
+            (CASE WHEN ZFXW_LAXX.AJZTBM = 'LASP' THEN '01'
+                  WHEN ZFXW_LAXX.AJZTBM = 'DCQZ' THEN '02'
+                  WHEN ZFXW_LAXX.AJZTBM = 'SCJD' THEN '03'
+                  WHEN ZFXW_LAXX.AJZTBM = 'SDZX' THEN '04'
+                  WHEN ZFXW_LAXX.AJZTBM in('JABG','BJ','GD','GDZ','YBJ') THEN '05'
+                END) AS CURRENT_STATE,
+            ZFXW_LAXX.ZFRY1MC AS REGISTRANT,
+            (case WHEN ZFXW_LAXX.JCKSSJ  is not null THEN to_char(ZFXW_LAXX.JCKSSJ , 'yyyy-mm-dd') ELSE '' END) AS ENFORCEMENT_DATE,
+            (case WHEN ZFXW_LAXX.CJSJ  is not null THEN to_char(ZFXW_LAXX.CJSJ , 'yyyy-mm-dd') ELSE '' END) AS REGISTRANT_DATE,
+            ZFXW_LAXX.DSRMC   AS NAME,
+            (CASE WHEN ZFXW_DSRXX.DSRLXBM = 'GR' THEN '1'
+                  WHEN ZFXW_DSRXX.DSRLXBM = 'QY' THEN '2'
+                  WHEN ZFXW_DSRXX.DSRLXBM = 'NON_COR_ORG' THEN '3'
+                  WHEN ZFXW_DSRXX.DSRLXBM = 'INDIV_BUSI' THEN '4'
+                  ELSE '9' END) AS PARTY_TYPE,
+            ZFXW_DSRXX.DSRMC AS CITIZEN_NAME,
+            ZFXW_DSRXX.DSRSFZJLX   AS CITIZEN_CARD_TYPE,
+            ZFXW_DSRXX.DSRZJHM     AS CITIZEN_CARD_CODE,
+            ZFXW_DSRXX.DWMC        AS CITIZEN_COMPANY,
+            ZFXW_DSRXX.ZS          AS CITIZEN_ADDRESS,
+            ZFXW_DSRXX.DWMC        AS COMPANY_NAME,
+            ZFXW_DSRXX.FDDBR       AS PRINCIPAL,
+            ZFXW_DSRXX.TYSHXYDM    AS ORGANIZATION_CODE,
+            ZFXW_DSRXX.ZCXSBM      AS ZCXSBM  ,
+            ZFXW_DSRXX.FDDBR       AS OTHER_ORGAN_NAME,
+            ZFXW_DSRXX.DSRLXDH     AS OTHER_ORGAN_PHONE_NUM,
+            ZFXW_DSRXX.DWMC        AS OTHER_ORGAN_COMPANY_NAME,
+            ZFXW_DSRXX.TYSHXYDM    AS OTHER_ORGAN_CODE,
+            ZFXW_DSRXX.DWDZ        AS OTHER_ORGAN_ADDRESS,
+            ZFXW_DSRXX.DWDZ        AS ADDRESS,
+            ZFXW_DSRXX.DSRLXDH     AS CONTACT_PHONE_CITIZEN,
+            ZFXW_DSRXX.DSRLXDH    AS CONTACT_PHONE_LEGALPERSON,
+            ZFXW_DSRXX.DSRMC       AS SELFEMPLOYED_NAME,
+            ZFXW_DSRXX.TYSHXYDM    AS SELFEMPLOYED_CHARTERED_CODE,
+            ZFXW_DSRXX.DWDZ        AS SELFEMPLOYED_ADDRESS,
+            ZFXW_DSRXX.JYFSBM        AS SELFEMPLOYED_TYPE,
+            ZFXW_DSRXX.DSRMC       AS SELFEMPLOYED_MANAGER,
+            ZFXW_DSRXX.DSRLXDH     AS SELFEMPLOYED_CONTACT_WAY,
+            ZFXW_LAXX.JCJTDZ        AS INSPECTION_ADDRESS,
+            ZFXW_LAXX.JCKSSJ  AS ENFORCEMENT_DATE,
+            ZFXW_LAXX.AJBH      AS PUNISHMENT_CODE,
+            (case WHEN ZFXW_LAXX.CFJDSJ is not null THEN to_char(ZFXW_LAXX.CFJDSJ, 'yyyy-mm-dd') ELSE '' END) AS PUNISHMENT_DATE,
+            (case WHEN ZFXW_CFJDXX.SDRQ is not null THEN to_char(ZFXW_CFJDXX.SDRQ, 'yyyy-mm-dd') ELSE to_char(ZFXW_LAXX.JASJ, 'yyyy-mm-dd') END) AS PD_SENT_DATE,
+
+            (case WHEN ZFWS_FSSRJKS.TZRQ is not null THEN to_char(ZFWS_FSSRJKS.TZRQ, 'yyyy-mm-dd') ELSE '' END)  AS PP_SENT_DATE,
+            (CASE WHEN ZFXW_CFJDXX.SDFS = '直接送达' THEN '01'
+                  WHEN ZFXW_CFJDXX.SDFS = '留置送达' THEN '02'
+                  WHEN ZFXW_CFJDXX.SDFS = '邮寄送达' THEN '04'
+                  WHEN ZFXW_CFJDXX.SDFS = '公告送达' THEN '05'
+                  WHEN ZFXW_CFJDXX.SDFS = '电子送达' THEN '06'  ELSE '01'
+                END)  AS SENT_WAY,
+            (CASE WHEN LOCATE('警告',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_WARN,
+            (CASE WHEN LOCATE('罚款',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_FINE,
+            ZFXW_LAXX.CFJE AS FINE_SUM,
+            (CASE WHEN LOCATE('吊销许可证件',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_REVOKE_LICENSE,
+            (CASE WHEN LOCATE('责令停产停业',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_ORDER_CLOSURE,
+            (case WHEN ZFXW_LAXX.STARTDATE_LIMIT_PRODUCE is not null THEN to_char(ZFXW_LAXX.STARTDATE_LIMIT_PRODUCE, 'yyyy-mm-dd') ELSE '' END)  AS STARTDATE_ORDER_CLOSURE,
+            (case WHEN ZFXW_LAXX.ENDDATE_LIMIT_PRODUCE is not null THEN to_char(ZFXW_LAXX.ENDDATE_LIMIT_PRODUCE, 'yyyy-mm-dd') ELSE '' END)  AS ENDDATE_ORDER_CLOSURE,
+            ZFXW_LAXX.ORDER_CLOSURE_DETAIL     AS ORDER_CLOSURE_DETAIL,
+            '0' AS DTAIN_DAYS,
+            '' AS STARTDATE_DETAIN,
+            '' AS ENDDATE_DETAIN,
+            (CASE WHEN LOCATE('暂扣许可证件',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_TD_LICENSE,
+            ZFXW_LAXX.DETAIN_PERMIT_DAYS AS DETAIN_PERMIT_DAYS,
+            (case WHEN ZFXW_LAXX.STARTDATE_WITHHOLD is not null THEN to_char(ZFXW_LAXX.STARTDATE_WITHHOLD, 'yyyy-mm-dd') ELSE '' END) AS STARTDATE_WITHHOLD,
+            (case WHEN ZFXW_LAXX.ENDDATE_WITHHOLD is not null THEN to_char(ZFXW_LAXX.ENDDATE_WITHHOLD, 'yyyy-mm-dd') ELSE '' END) AS ENDDATE_WITHHOLD,
+            (CASE WHEN LOCATE('没收违法所得',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_CONFISCATE,
+            ZFXW_LAXX.MSFF_MONEY AS CONFISCATE_MONEY,
+            (CASE WHEN LOCATE('没收非法财物',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_CONFIS_PROPERTY,
+            '' AS CONFISCATE_DETAIL,
+            ZFXW_LAXX.CONFISCATE_PRO_MON AS CONFISCATE_PRO_MON,
+            '0' AS IS_FORCE,
+            '0' AS IS_LIMIT_FREE,
+            '0' AS IS_DISTRESS,
+            '0' AS IS_DTAIN_PROPERTY,
+            '0' AS IS_FRESS,
+            '0' AS IS_ORTHER_FORCE,
+            (case when ZFXW_LAXX.ANJGBH NOT IN ('CFJA','BYCFJA') THEN 1 ELSE 0 END) AS IS_OTHER,
+            '' AS OTHER_DETAIL_CONTENT,
+            (CASE WHEN LOCATE('通报批评',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_REPORT_CRITICISM,
+            (CASE WHEN LOCATE('降低资质',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_LOWER_GRADE,
+            ZFXW_LAXX.LOWER_GRADE_HIS AS LOWER_GRADE_HIS,
+            ZFXW_LAXX.LOWER_GRADE_NEW AS LOWER_GRADE_NEW,
+            (CASE WHEN ZFXW_LAXX.LIMIT_PRO_START_DAYS is not null THEN to_char(ZFXW_LAXX.LIMIT_PRO_START_DAYS, 'yyyy-mm-dd') ELSE '' END) AS STARTDATE_LIMIT_PRODUCE,
+            (CASE WHEN ZFXW_LAXX.LIMIT_PRO_END_DAYS is not null THEN to_char(ZFXW_LAXX.LIMIT_PRO_END_DAYS, 'yyyy-mm-dd') ELSE '' END) AS ENDDATE_LIMIT_PRODUCE,
+            ZFXW_LAXX.REVOKE_REGISTER_REASON AS REVOKE_REGISTER_REASON,
+            (CASE WHEN ZFXW_LAXX.CXLARQ is not null THEN to_char(ZFXW_LAXX.CXLARQ, 'yyyy-mm-dd') ELSE '' END) AS REVOKE_REGISTER_DATE,
+            (CASE WHEN ZFXW_LAXX.END_DATE is not null THEN to_char(ZFXW_LAXX.END_DATE, 'yyyy-mm-dd') ELSE '' END) AS END_DATE,
+            ZFXW_LAXX.END_REASON AS END_REASON,
+            (CASE WHEN ZFXW_LAXX.JDZZDJ_QSRQ is not null THEN to_char(ZFXW_LAXX.JDZZDJ_QSRQ, 'yyyy-mm-dd') ELSE '' END) AS LOWER_GRADE_DATE,
+            (CASE WHEN LOCATE('责令关闭',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_ORDER_SHUT,
+            (CASE WHEN ZFXW_LAXX.ZLGBRQ is not null THEN to_char(ZFXW_LAXX.ZLGBRQ, 'yyyy-mm-dd') ELSE '' END) AS ORDER_SHUT_DATE,
+            (CASE WHEN LOCATE('限制开展生产经营活动',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_LIMIT_PRODUCE,
+            '限制开展生产经营活动' AS LIMIT_PRODUCE_DETAIL,
+            (CASE WHEN LOCATE('限制从业',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_LIMIT_BUSINESS,
+            (CASE WHEN ZFXW_LAXX.XZCYQSRQ is not null THEN to_char(ZFXW_LAXX.XZCYQSRQ, 'yyyy-mm-dd') ELSE '' END)       AS STARTDATE_LIMIT_BUSINESS,
+            (CASE WHEN ZFXW_LAXX.XZCYJZRQ is not null THEN to_char(ZFXW_LAXX.XZCYJZRQ, 'yyyy-mm-dd') ELSE '' END)   AS ENDDATE_LIMIT_BUSINESS  ,
+            ZFXW_LAXX.XZCY   AS LIMIT_BUSINESS_DETAIL   ,
+            (CASE WHEN ZFXW_LAXX.TZBM = '02' THEN 1 ELSE 0 end) AS IS_HEARING,
+            ZFXW_TZXX.TZJXRQ    AS HEARING_DATE,
+            ZFXW_TZXX.TZTZSDRQ  AS HEARING_INFORM_DATE,
+            ZFXW_TZXX.TZGGFBRQ  AS HEARING_TICE_DATE,
+            ZFXW_LAXX.TZRQ      AS HEARING_HOLD_DATE,
+            ZFXW_TZXX.ZCR       AS HEARING_HOST,
+            ZFXW_TZXX.CJR       AS HEARING_PARTICIPANTS,
+            (case when ZFXW_LAXX.SFJTTL = '是' then 1 else 0 end)    AS IS_COLLECTIVE_DISCUSSION,
+            ZFXW_LAXX.JTTLRQ    AS COLLECTIVE_DISCUSSION_DATE,
+            ZFXW_LAXX.SFYSSFJG  AS IS_TRANSFER,
+            ZFXW_LAXX.YSBM      AS TRANSFER_ORGAN,
+            ZFXW_AJLY_DETAIL.ORGANMOVE_ITEM AS TRANSFER_REASON,
+            ZFXW_LAXX.ZLZGRQ AS ORDERCORRECT_TIC_DATE,
+            ZFXW_ZLZGXX.ZGKSRQ AS ORDERCORRECT_HOST_RECEIPT_DATE,
+            ZFXW_ZLZGXX.ZGJSRQ AS ORDERCORRECT_LIMI_CORRECT_DATE,
+            --   1  AS IS_PARTY_EXECUTION,
+            (case WHEN ZFXW_CFZX.ZXFS is null THEN 0 WHEN ZFXW_CFZX.ZXFS='主动履行' THEN 1 else 0 END)  AS IS_PARTY_EXECUTION,
+            (case WHEN ZFXW_CFZX.ZXWCRQ is not null THEN to_char(ZFXW_CFZX.ZXWCRQ, 'yyyy-mm-dd') ELSE '' END)  AS PARTY_ACTIVE_PERFOR_DATE,
+            (case WHEN ZFXW_CFZX.ZXFS is null THEN 0 WHEN ZFXW_CFZX.ZXFS='申请法院强制执行' THEN 1 else 0 END)  AS IS_PEOPLECOURT_ACTUAL_EXEC,
+            (case WHEN ZFXW_CFZX.ZXWCRQ is not null THEN to_char(ZFXW_CFZX.ZXWCRQ, 'yyyy-mm-dd') ELSE '' END)  AS COURT_ACTUAL_EXE_DATE,
+            (case WHEN ZFXW_CFZX.ZXFS is null THEN 0 WHEN ZFXW_CFZX.ZXFS='行政机关执行' THEN 1 else 0 END)  AS IS_ORGAN_ENFORCE,
+            (case WHEN ZFXW_CFZX.ZXWCRQ is not null THEN to_char(ZFXW_CFZX.ZXWCRQ, 'yyyy-mm-dd') ELSE '' END)  AS ORGAN_ENFORCEMENT_DATE,
+            (case WHEN (select COUNT(1) from GXSJSJ.ZFXW_JAXX where AJID = ZFXW_LAXX.AJID  LIMIT 1)>0 then 1 else 0 end) as IS_END_CASE,
+            --(select ZFXW_JAXX.JASJ from GXSJSJ.ZFXW_JAXX As ZFXW_JAXX where AJID = ZFXW_LAXX.AJID  LIMIT 1) AS  CLOSED_DATE,
+            ZFXW_LAXX.JASJ AS  CLOSED_DATE,
+            ZFXW_LAXX.CJSJ AS CREATE_DATE,
+            (case WHEN (select count(*) from GXSJSJ.ZFXW_ZLZGXX where AJID = ZFXW_LAXX.ajid) > 0 THEN 1 ELSE 0 END) AS IS_ORDER_CORRECT,
+            --ZFXW_LAXX.SFJZLZG AS IS_ORDER_CORRECT,
+            ZFXW_LAXX.AJBH AS FILING_NUMBER,
+            ZFXW_XZCFSXGZ.SDRQ    AS INFORMINGBOOK_DELIVERY_DATE,
+            ZFXW_XZCF_DCXX.DCRQ   AS SURVEY_END_DATE,
+            (CASE WHEN ZFXW_LAXX.AJLYBH ='JCAJ' THEN 1
+                WHEN ZFXW_LAXX.AJLYBH ='TSAJ' THEN 2
+--              WHEN ZFXW_LAXX.AJLYBH ='TSAJ' THEN 3
+                WHEN ZFXW_LAXX.AJLYBH = 'LDJB' THEN 4
+                WHEN ZFXW_LAXX.AJLYBH in ('AJYS','WNYJ') THEN 5
+                WHEN ZFXW_LAXX.AJLYBH ='MTBG' THEN 6
+                WHEN ZFXW_LAXX.AJLYBH in ('FXCZF','WSJC') THEN 0
+                WHEN ZFXW_LAXX.AJLYBH in ('QTLY') THEN 7
+                ELSE 7
+                end) AS CASE_SOURCE,
+            (case WHEN ZFXW_LAXX.YSSJ is not null THEN to_char(ZFXW_LAXX.YSSJ, 'yyyy-mm-dd') ELSE to_char(ZFXW_LAXX.JCKSSJ, 'yyyy-mm-dd') END)  AS  ORGANMOVE_DATE,
+            ZFXW_LAXX.YJ_MATTER_NAME as YJ_MATTER_NAME,
+            ZFXW_LAXX.LASJ AS FILING_DATE,
+            ZFXW_LAXX.LASJ AS APPROVED_DATE,
+            ZFXW_CFJDXX.WFSS  AS  ILLEGAL_FACTS,
+            ZFXW_CFJDXX.WFYJ  AS  ILLEGAL_EVIDENCE,
+            ZFXW_XZCFZJXX.ZJLX AS ILLEGAL_EVIDENCE_TYPE ,
+            ZFXW_ZLZGXX.ZLZGLX  AS CORRECT_TYPE,
+            ZFXW_ZLZGXX.ZLZGLX  AS CORRECT_TYPE_EXECTION,
+            ZFXW_ZLZGXX.ZGKSRQ  AS CORRECT_STARTDATE,
+            ZFXW_ZLZGXX.ZGJSRQ  AS CORRECT_ENDDATE,
+            ZFXW_ZLZGXX.ZGFCRQ   AS CORRECT_DATE,
+            -- ZFXW_CFJDXX.FZSHRQ   AS LEGAL_EXAMINA_DATE,
+            (select legal_examina_date from GXZFZD.TBL_CASE_COMMON_STAFF_FZSH where case_id = ZFXW_LAXX.AJID limit 1) AS LEGAL_EXAMINA_DATE,
+                                                                                  (CASE WHEN ZFXW_LAXX.JCJG in('处罚结案','约谈结案','责改合格结案','批评教育结案') THEN '01'
+            WHEN ZFXW_LAXX.JCJG = '撤销立案' THEN '02'
+            WHEN ZFXW_LAXX.JCJG = '案件移送后调查终结' THEN '03'
+            WHEN ZFXW_LAXX.JCJG = '不予处罚结案' THEN '04'
+            WHEN ZFXW_LAXX.JCJG = '撤销处罚决定' THEN '05'
+            WHEN ZFXW_LAXX.JCJG = '终止调查' THEN '06' ELSE '01' END) AS CLOSED_STATE,
+            (CASE WHEN(select count(case_id)from GXZFZD.TBL_CASE_COMMON_STAFF_FZSH where case_id = ZFXW_LAXX.AJID)>0 THEN 1 ELSE 0 END) AS is_Legal_Review,
+            (select collective_discussion_result from GXZFZD.TBL_CASE_COMMON_STAFF_FZSH where case_id = ZFXW_LAXX.AJID  and collective_discussion_result is not null limit 1) AS  LEGAL_EXAMINA_RESULT,
+            (case WHEN ZFXW_LAXX.GXSJ is not null THEN to_char(ZFXW_LAXX.GXSJ, 'yyyy-mm-dd') ELSE '' END)  AS UPDATE_DATE,
+            '1' AS UPDATE_FLAG,
+            (CASE WHEN ZFXW_LAXX.IS_INTERNET is null THEN 0 ELSE ZFXW_LAXX.IS_INTERNET END) AS IS_INTERNET,
+            (CASE WHEN ZFXW_LAXX.IS_BUREAU is null THEN 0 ELSE ZFXW_LAXX.IS_BUREAU END)  AS IS_BUREAU,
+            (CASE WHEN ZFXW_LAXX.IS_INTERENT_TRUE_FALSE is null THEN 1 ELSE ZFXW_LAXX.IS_INTERENT_TRUE_FALSE END) AS IS_INTERENT_TRUE_FALSE,
+            (CASE WHEN ZFXW_LAXX.IS_BUREAU_TRUE_FALSE is null THEN 1 ELSE ZFXW_LAXX.IS_BUREAU_TRUE_FALSE END) AS IS_BUREAU_TRUE_FALSE,
+            ZFXW_LAXX.IS_MOBILE                AS IS_MOBILE,
+            ZFXW_LAXX.MOBILE_NO                AS MOBILE_NO,
+            ZFXW_LAXX.JCDDJWZBJD               AS LONGITUDE,
+            ZFXW_LAXX.JCDDJWZBWD               AS LATITUDE,
+            0 AS ADMINISTRATION,
+            'DMQZJ' AS SOURCE_CODE,
+            ZFXW_LAXX.WFXW,
+            ZFXW_LAXX.ZQBH,
+            (select law_number from GXSJSJ.sys_user where id = ZFXW_LAXX.ZFRY1ID) As ZFRY1ID,
+            ZFXW_LAXX.ZFRY1MC,
+            (select law_number from GXSJSJ.sys_user where id = ZFXW_LAXX.ZFRY2ID) As ZFRY2ID,
+            ZFXW_LAXX.ZFRY2MC,
+            ZFXW_LAXX.TSDH,
+            ZFXW_LAXX.CHECK_CASE_ID,
+            ZFXW_LAXX.DDMC AS NSJGMC,
+            ZFXW_LAXX.DDID AS NSJGID
+        from GXSJSJ.ZFXW_LAXX AS ZFXW_LAXX
+            left JOIN GXSJSJ.ZFXW_DSRXX AS ZFXW_DSRXX on ZFXW_LAXX.AJID = ZFXW_DSRXX.AJID
+            left JOIN GXSJSJ.ZFXW_CFJDXX AS ZFXW_CFJDXX on ZFXW_LAXX.AJID = ZFXW_CFJDXX.AJID
+            left JOIN GXSJSJ.ZFWS_FSSRJKS AS ZFWS_FSSRJKS on ZFXW_LAXX.AJID = ZFWS_FSSRJKS.case_id
+            left JOIN GXSJSJ.ZFXW_TZXX AS ZFXW_TZXX on ZFXW_LAXX.AJID = ZFXW_TZXX.AJID
+            left JOIN GXSJSJ.ZFXW_AJLY_DETAIL AS ZFXW_AJLY_DETAIL on ZFXW_LAXX.AJID = ZFXW_AJLY_DETAIL.CASE_ID
+            left JOIN GXSJSJ.ZFXW_ZLZGXX AS ZFXW_ZLZGXX on ZFXW_LAXX.AJID = ZFXW_ZLZGXX.AJID
+            left JOIN GXSJSJ.ZFXW_CFZX AS ZFXW_CFZX on ZFXW_LAXX.AJID = ZFXW_CFZX.AJID
+            left join GXSJSJ.ZFXW_XZCFSXGZ ZFXW_XZCFSXGZ on ZFXW_LAXX.AJID = ZFXW_XZCFSXGZ.AJID
+            left join GXSJSJ.ZFXW_XZCF_DCXX ZFXW_XZCF_DCXX on ZFXW_LAXX.AJID = ZFXW_XZCF_DCXX.AJID
+            left join GXSJSJ.ZFXW_XZCFZJXX ZFXW_XZCFZJXX on ZFXW_LAXX.AJID = ZFXW_XZCFZJXX.AJID
+            left join GXSJSJ.ZFXW_JAXX ZFXW_JAXX on ZFXW_LAXX.AJID = ZFXW_JAXX.AJID
+        where
+            ZFXW_LAXX.JCKSSJ >= #{jckssj}
+          AND ZFXW_LAXX.AJZTBM in ('JABG','BJ',	'GD','GDZ','YBJ')
+          AND ZFXW_LAXX.NEW_AJZTBM != 'JCJD'
+          AND ZFXW_LAXX.SYS_CODE = 'ZFXTBAXT'
+          and ZFXW_LAXX.zdid not in ('732','734','735','736','739')
+          AND ZFXW_LAXX.AJLX in('一般程序警告','一般案件','重大案件','普通程序')
+          AND EXISTS(SELECT ID FROM GXZFZD.TBL_CASE_COMMON_BASIC AS basic
+            WHERE ZFXW_LAXX.AJID = basic.ID and basic.is_delete = 0  and ret_flag != '200' and ret_des like CONCAT('%',#{erroMsg},'%'))
+    </select>
+
+    <select id="pushGxsjsjCaseByCaseId" resultType="java.util.Map">
+        <include refid="selectSql">
+        </include>
+        AND ZFXW_LAXX.AJBH = #{dddh}
+    </select>
+
+    <sql id="selectSql">
+        select
+            ZFXW_LAXX.AJID AS ID,
+            ZFXW_LAXX.AJBH AS CASE_CODE,
+            (CASE WHEN ZFXW_LAXX.sys_code = 'WLYYCZQCJGFWXT' THEN 2  ELSE  3 end)AS INFO_SOURCE,
+            ZFXW_LAXX.ZDID AS ORGAN_ID,
+            ZFXW_LAXX.ZDMC AS ORGAN_NAME,
+            (CASE WHEN ZFXW_LAXX.AJZTBM = 'LASP' THEN '01'
+                  WHEN ZFXW_LAXX.AJZTBM = 'DCQZ' THEN '02'
+                  WHEN ZFXW_LAXX.AJZTBM = 'SCJD' THEN '03'
+                  WHEN ZFXW_LAXX.AJZTBM = 'SDZX' THEN '04'
+                  WHEN ZFXW_LAXX.AJZTBM in('JABG','BJ','GD','GDZ','YBJ') THEN '05'
+                END) AS CURRENT_STATE,
+            ZFXW_LAXX.ZFRY1MC AS REGISTRANT,
+            (case WHEN ZFXW_LAXX.JCKSSJ  is not null THEN to_char(ZFXW_LAXX.JCKSSJ , 'yyyy-mm-dd') ELSE '' END) AS ENFORCEMENT_DATE,
+            (case WHEN ZFXW_LAXX.CJSJ  is not null THEN to_char(ZFXW_LAXX.CJSJ , 'yyyy-mm-dd') ELSE '' END) AS REGISTRANT_DATE,
+            ZFXW_LAXX.DSRMC   AS NAME,
+            (CASE WHEN ZFXW_DSRXX.DSRLXBM = 'GR' THEN '1'
+                  WHEN ZFXW_DSRXX.DSRLXBM = 'QY' THEN '2'
+                  WHEN ZFXW_DSRXX.DSRLXBM = 'NON_COR_ORG' THEN '3'
+                  WHEN ZFXW_DSRXX.DSRLXBM = 'INDIV_BUSI' THEN '4'
+                  ELSE '9' END) AS PARTY_TYPE,
+            ZFXW_DSRXX.DSRMC AS CITIZEN_NAME,
+            ZFXW_DSRXX.DSRSFZJLX   AS CITIZEN_CARD_TYPE,
+            ZFXW_DSRXX.DSRZJHM     AS CITIZEN_CARD_CODE,
+            ZFXW_DSRXX.DWMC        AS CITIZEN_COMPANY,
+            ZFXW_DSRXX.ZS          AS CITIZEN_ADDRESS,
+            ZFXW_DSRXX.DWMC        AS COMPANY_NAME,
+            ZFXW_DSRXX.FDDBR       AS PRINCIPAL,
+            ZFXW_DSRXX.TYSHXYDM    AS ORGANIZATION_CODE,
+            ZFXW_DSRXX.ZCXSBM      AS ZCXSBM  ,
+            ZFXW_DSRXX.FDDBR       AS OTHER_ORGAN_NAME,
+            ZFXW_DSRXX.DSRLXDH     AS OTHER_ORGAN_PHONE_NUM,
+            ZFXW_DSRXX.DWMC        AS OTHER_ORGAN_COMPANY_NAME,
+            ZFXW_DSRXX.TYSHXYDM    AS OTHER_ORGAN_CODE,
+            ZFXW_DSRXX.DWDZ        AS OTHER_ORGAN_ADDRESS,
+            ZFXW_DSRXX.DWDZ        AS ADDRESS,
+            ZFXW_DSRXX.DSRLXDH     AS CONTACT_PHONE_CITIZEN,
+            ZFXW_DSRXX.DSRLXDH    AS CONTACT_PHONE_LEGALPERSON,
+            ZFXW_DSRXX.DSRMC       AS SELFEMPLOYED_NAME,
+            ZFXW_DSRXX.TYSHXYDM    AS SELFEMPLOYED_CHARTERED_CODE,
+            ZFXW_DSRXX.DWDZ        AS SELFEMPLOYED_ADDRESS,
+            ZFXW_DSRXX.JYFSBM        AS SELFEMPLOYED_TYPE,
+            ZFXW_DSRXX.DSRMC       AS SELFEMPLOYED_MANAGER,
+            ZFXW_DSRXX.DSRLXDH     AS SELFEMPLOYED_CONTACT_WAY,
+            ZFXW_LAXX.JCJTDZ        AS INSPECTION_ADDRESS,
+            ZFXW_LAXX.JCKSSJ  AS ENFORCEMENT_DATE,
+            ZFXW_LAXX.AJBH      AS PUNISHMENT_CODE,
+            (case WHEN ZFXW_LAXX.CFJDSJ is not null THEN to_char(ZFXW_LAXX.CFJDSJ, 'yyyy-mm-dd') ELSE '' END) AS PUNISHMENT_DATE,
+            (case WHEN ZFXW_CFJDXX.SDRQ is not null THEN to_char(ZFXW_CFJDXX.SDRQ, 'yyyy-mm-dd') ELSE to_char(ZFXW_LAXX.JASJ, 'yyyy-mm-dd') END) AS PD_SENT_DATE,
+
+            (case WHEN ZFWS_FSSRJKS.TZRQ is not null THEN to_char(ZFWS_FSSRJKS.TZRQ, 'yyyy-mm-dd') ELSE '' END)  AS PP_SENT_DATE,
+            (CASE WHEN ZFXW_CFJDXX.SDFS = '直接送达' THEN '01'
+                  WHEN ZFXW_CFJDXX.SDFS = '留置送达' THEN '02'
+                  WHEN ZFXW_CFJDXX.SDFS = '邮寄送达' THEN '04'
+                  WHEN ZFXW_CFJDXX.SDFS = '公告送达' THEN '05'
+                  WHEN ZFXW_CFJDXX.SDFS = '电子送达' THEN '06'  ELSE '01'
+                END)  AS SENT_WAY,
+            (CASE WHEN LOCATE('警告',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_WARN,
+            (CASE WHEN LOCATE('罚款',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_FINE,
+            ZFXW_LAXX.CFJE AS FINE_SUM,
+            (CASE WHEN LOCATE('吊销许可证件',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_REVOKE_LICENSE,
+            (CASE WHEN LOCATE('责令停产停业',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_ORDER_CLOSURE,
+            (case WHEN ZFXW_LAXX.STARTDATE_LIMIT_PRODUCE is not null THEN to_char(ZFXW_LAXX.STARTDATE_LIMIT_PRODUCE, 'yyyy-mm-dd') ELSE '' END)  AS STARTDATE_ORDER_CLOSURE,
+            (case WHEN ZFXW_LAXX.ENDDATE_LIMIT_PRODUCE is not null THEN to_char(ZFXW_LAXX.ENDDATE_LIMIT_PRODUCE, 'yyyy-mm-dd') ELSE '' END)  AS ENDDATE_ORDER_CLOSURE,
+            ZFXW_LAXX.ORDER_CLOSURE_DETAIL     AS ORDER_CLOSURE_DETAIL,
+            '0' AS DTAIN_DAYS,
+            '' AS STARTDATE_DETAIN,
+            '' AS ENDDATE_DETAIN,
+            (CASE WHEN LOCATE('暂扣许可证件',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_TD_LICENSE,
+            ZFXW_LAXX.DETAIN_PERMIT_DAYS AS DETAIN_PERMIT_DAYS,
+            (case WHEN ZFXW_LAXX.STARTDATE_WITHHOLD is not null THEN to_char(ZFXW_LAXX.STARTDATE_WITHHOLD, 'yyyy-mm-dd') ELSE '' END) AS STARTDATE_WITHHOLD,
+            (case WHEN ZFXW_LAXX.ENDDATE_WITHHOLD is not null THEN to_char(ZFXW_LAXX.ENDDATE_WITHHOLD, 'yyyy-mm-dd') ELSE '' END) AS ENDDATE_WITHHOLD,
+            (CASE WHEN LOCATE('没收违法所得',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_CONFISCATE,
+            ZFXW_LAXX.MSFF_MONEY AS CONFISCATE_MONEY,
+            (CASE WHEN LOCATE('没收非法财物',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_CONFIS_PROPERTY,
+            '' AS CONFISCATE_DETAIL,
+            ZFXW_LAXX.CONFISCATE_PRO_MON AS CONFISCATE_PRO_MON,
+            '0' AS IS_FORCE,
+            '0' AS IS_LIMIT_FREE,
+            '0' AS IS_DISTRESS,
+            '0' AS IS_DTAIN_PROPERTY,
+            '0' AS IS_FRESS,
+            '0' AS IS_ORTHER_FORCE,
+            (case when ZFXW_LAXX.ANJGBH NOT IN ('CFJA','BYCFJA') THEN 1 ELSE 0 END) AS IS_OTHER,
+            '' AS OTHER_DETAIL_CONTENT,
+            (CASE WHEN LOCATE('通报批评',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_REPORT_CRITICISM,
+            (CASE WHEN LOCATE('降低资质',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_LOWER_GRADE,
+            ZFXW_LAXX.LOWER_GRADE_HIS AS LOWER_GRADE_HIS,
+            ZFXW_LAXX.LOWER_GRADE_NEW AS LOWER_GRADE_NEW,
+            (CASE WHEN ZFXW_LAXX.LIMIT_PRO_START_DAYS is not null THEN to_char(ZFXW_LAXX.LIMIT_PRO_START_DAYS, 'yyyy-mm-dd') ELSE '' END) AS STARTDATE_LIMIT_PRODUCE,
+            (CASE WHEN ZFXW_LAXX.LIMIT_PRO_END_DAYS is not null THEN to_char(ZFXW_LAXX.LIMIT_PRO_END_DAYS, 'yyyy-mm-dd') ELSE '' END) AS ENDDATE_LIMIT_PRODUCE,
+            ZFXW_LAXX.REVOKE_REGISTER_REASON AS REVOKE_REGISTER_REASON,
+            (CASE WHEN ZFXW_LAXX.CXLARQ is not null THEN to_char(ZFXW_LAXX.CXLARQ, 'yyyy-mm-dd') ELSE '' END) AS REVOKE_REGISTER_DATE,
+            (CASE WHEN ZFXW_LAXX.END_DATE is not null THEN to_char(ZFXW_LAXX.END_DATE, 'yyyy-mm-dd') ELSE '' END) AS END_DATE,
+            ZFXW_LAXX.END_REASON AS END_REASON,
+            (CASE WHEN ZFXW_LAXX.JDZZDJ_QSRQ is not null THEN to_char(ZFXW_LAXX.JDZZDJ_QSRQ, 'yyyy-mm-dd') ELSE '' END) AS LOWER_GRADE_DATE,
+            (CASE WHEN LOCATE('责令关闭',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_ORDER_SHUT,
+            (CASE WHEN ZFXW_LAXX.ZLGBRQ is not null THEN to_char(ZFXW_LAXX.ZLGBRQ, 'yyyy-mm-dd') ELSE '' END) AS ORDER_SHUT_DATE,
+            (CASE WHEN LOCATE('限制开展生产经营活动',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_LIMIT_PRODUCE,
+            '限制开展生产经营活动' AS LIMIT_PRODUCE_DETAIL,
+            (CASE WHEN LOCATE('限制从业',ZFXW_LAXX.CFFS) > 0 THEN 1 ELSE 0 END) AS IS_LIMIT_BUSINESS,
+            (CASE WHEN ZFXW_LAXX.XZCYQSRQ is not null THEN to_char(ZFXW_LAXX.XZCYQSRQ, 'yyyy-mm-dd') ELSE '' END)       AS STARTDATE_LIMIT_BUSINESS,
+            (CASE WHEN ZFXW_LAXX.XZCYJZRQ is not null THEN to_char(ZFXW_LAXX.XZCYJZRQ, 'yyyy-mm-dd') ELSE '' END)   AS ENDDATE_LIMIT_BUSINESS  ,
+            ZFXW_LAXX.XZCY   AS LIMIT_BUSINESS_DETAIL   ,
+            (CASE WHEN ZFXW_LAXX.TZBM = '02' THEN 1 ELSE 0 end) AS IS_HEARING,
+            ZFXW_TZXX.TZJXRQ    AS HEARING_DATE,
+            ZFXW_TZXX.TZTZSDRQ  AS HEARING_INFORM_DATE,
+            ZFXW_TZXX.TZGGFBRQ  AS HEARING_TICE_DATE,
+            ZFXW_LAXX.TZRQ      AS HEARING_HOLD_DATE,
+            ZFXW_TZXX.ZCR       AS HEARING_HOST,
+            ZFXW_TZXX.CJR       AS HEARING_PARTICIPANTS,
+            (case when ZFXW_LAXX.SFJTTL = '是' then 1 else 0 end)    AS IS_COLLECTIVE_DISCUSSION,
+            ZFXW_LAXX.JTTLRQ    AS COLLECTIVE_DISCUSSION_DATE,
+            ZFXW_LAXX.SFYSSFJG  AS IS_TRANSFER,
+            ZFXW_LAXX.YSBM      AS TRANSFER_ORGAN,
+            ZFXW_AJLY_DETAIL.ORGANMOVE_ITEM AS TRANSFER_REASON,
+            ZFXW_LAXX.ZLZGRQ AS ORDERCORRECT_TIC_DATE,
+            ZFXW_ZLZGXX.ZGKSRQ AS ORDERCORRECT_HOST_RECEIPT_DATE,
+            ZFXW_ZLZGXX.ZGJSRQ AS ORDERCORRECT_LIMI_CORRECT_DATE,
+            --   1  AS IS_PARTY_EXECUTION,
+            (case WHEN ZFXW_CFZX.ZXFS is null THEN 0 WHEN ZFXW_CFZX.ZXFS='主动履行' THEN 1 else 0 END)  AS IS_PARTY_EXECUTION,
+            (case WHEN ZFXW_CFZX.ZXWCRQ is not null THEN to_char(ZFXW_CFZX.ZXWCRQ, 'yyyy-mm-dd') ELSE '' END)  AS PARTY_ACTIVE_PERFOR_DATE,
+            (case WHEN ZFXW_CFZX.ZXFS is null THEN 0 WHEN ZFXW_CFZX.ZXFS='申请法院强制执行' THEN 1 else 0 END)  AS IS_PEOPLECOURT_ACTUAL_EXEC,
+            (case WHEN ZFXW_CFZX.ZXWCRQ is not null THEN to_char(ZFXW_CFZX.ZXWCRQ, 'yyyy-mm-dd') ELSE '' END)  AS COURT_ACTUAL_EXE_DATE,
+            (case WHEN ZFXW_CFZX.ZXFS is null THEN 0 WHEN ZFXW_CFZX.ZXFS='行政机关执行' THEN 1 else 0 END)  AS IS_ORGAN_ENFORCE,
+            (case WHEN ZFXW_CFZX.ZXWCRQ is not null THEN to_char(ZFXW_CFZX.ZXWCRQ, 'yyyy-mm-dd') ELSE '' END)  AS ORGAN_ENFORCEMENT_DATE,
+
+            (case WHEN (select COUNT(1) from GXSJSJ.ZFXW_JAXX where AJID = ZFXW_LAXX.AJID  LIMIT 1)>0 then 1 else 0 end) as IS_END_CASE,
+--(select ZFXW_JAXX.JASJ from GXSJSJ.ZFXW_JAXX As ZFXW_JAXX where AJID = ZFXW_LAXX.AJID  LIMIT 1) AS  CLOSED_DATE,
+            ZFXW_LAXX.JASJ AS  CLOSED_DATE,
+            ZFXW_LAXX.CJSJ AS CREATE_DATE,
+            (case WHEN (select count(*) from GXSJSJ.ZFXW_ZLZGXX where AJID = ZFXW_LAXX.ajid) > 0 THEN 1 ELSE 0 END) AS IS_ORDER_CORRECT,
+--             ZFXW_LAXX.SFJZLZG AS IS_ORDER_CORRECT,
+            ZFXW_LAXX.AJBH AS FILING_NUMBER,
+            ZFXW_XZCFSXGZ.SDRQ    AS INFORMINGBOOK_DELIVERY_DATE,
+            ZFXW_XZCF_DCXX.DCRQ   AS SURVEY_END_DATE,
+            (CASE WHEN ZFXW_LAXX.AJLYBH ='JCAJ' THEN 1
+                WHEN ZFXW_LAXX.AJLYBH ='TSAJ' THEN 2
+--                 WHEN ZFXW_LAXX.AJLYBH ='TSAJ' THEN 3
+                WHEN ZFXW_LAXX.AJLYBH = 'LDJB' THEN 4
+                WHEN ZFXW_LAXX.AJLYBH in ('AJYS','WNYJ') THEN 5
+                WHEN ZFXW_LAXX.AJLYBH ='MTBG' THEN 6
+                WHEN ZFXW_LAXX.AJLYBH in ('FXCZF','WSJC') THEN 0
+                WHEN ZFXW_LAXX.AJLYBH in ('QTLY') THEN 7
+                ELSE 7
+                end) AS CASE_SOURCE,
+            (case WHEN ZFXW_LAXX.YSSJ is not null THEN to_char(ZFXW_LAXX.YSSJ, 'yyyy-mm-dd') ELSE to_char(ZFXW_LAXX.JCKSSJ, 'yyyy-mm-dd') END)  AS  ORGANMOVE_DATE,
+            ZFXW_LAXX.YJ_MATTER_NAME as YJ_MATTER_NAME,
+            ZFXW_LAXX.LASJ AS FILING_DATE,
+            ZFXW_LAXX.LASJ AS APPROVED_DATE,
+            ZFXW_CFJDXX.WFSS  AS  ILLEGAL_FACTS,
+            ZFXW_CFJDXX.WFYJ  AS  ILLEGAL_EVIDENCE,
+            ZFXW_XZCFZJXX.ZJLX AS ILLEGAL_EVIDENCE_TYPE ,
+            ZFXW_ZLZGXX.ZLZGLX  AS CORRECT_TYPE,
+            ZFXW_ZLZGXX.ZLZGLX  AS CORRECT_TYPE_EXECTION,
+            ZFXW_ZLZGXX.ZGKSRQ  AS CORRECT_STARTDATE,
+            ZFXW_ZLZGXX.ZGJSRQ  AS CORRECT_ENDDATE,
+            ZFXW_ZLZGXX.ZGFCRQ   AS CORRECT_DATE,
+            -- ZFXW_CFJDXX.FZSHRQ   AS LEGAL_EXAMINA_DATE,
+            (select legal_examina_date from GXZFZD.TBL_CASE_COMMON_STAFF_FZSH where case_id = ZFXW_LAXX.AJID limit 1) AS LEGAL_EXAMINA_DATE,
+            (CASE WHEN ZFXW_LAXX.JCJG in('处罚结案','约谈结案','责改合格结案','批评教育结案') THEN '01'
+            WHEN ZFXW_LAXX.JCJG = '撤销立案' THEN '02'
+            WHEN ZFXW_LAXX.JCJG = '案件移送后调查终结' THEN '03'
+            WHEN ZFXW_LAXX.JCJG = '不予处罚结案' THEN '04'
+            WHEN ZFXW_LAXX.JCJG = '撤销处罚决定' THEN '05'
+            WHEN ZFXW_LAXX.JCJG = '终止调查' THEN '06' ELSE '01' END) AS CLOSED_STATE,
+            (CASE WHEN(select count(case_id)from GXZFZD.TBL_CASE_COMMON_STAFF_FZSH where case_id = ZFXW_LAXX.AJID)>0 THEN 1 ELSE 0 END) AS is_Legal_Review,
+            (select collective_discussion_result from GXZFZD.TBL_CASE_COMMON_STAFF_FZSH where case_id = ZFXW_LAXX.AJID and collective_discussion_result is not null limit 1) AS  LEGAL_EXAMINA_RESULT,
+            (case WHEN ZFXW_LAXX.GXSJ is not null THEN to_char(ZFXW_LAXX.GXSJ, 'yyyy-mm-dd') ELSE '' END)  AS UPDATE_DATE,
+            '1' AS UPDATE_FLAG,
+            (CASE WHEN ZFXW_LAXX.IS_INTERNET is null THEN 0 ELSE ZFXW_LAXX.IS_INTERNET END) AS IS_INTERNET,
+            (CASE WHEN ZFXW_LAXX.IS_BUREAU is null THEN 0 ELSE ZFXW_LAXX.IS_BUREAU END)  AS IS_BUREAU,
+            (CASE WHEN ZFXW_LAXX.IS_INTERENT_TRUE_FALSE is null THEN 1 ELSE ZFXW_LAXX.IS_INTERENT_TRUE_FALSE END) AS IS_INTERENT_TRUE_FALSE,
+            (CASE WHEN ZFXW_LAXX.IS_BUREAU_TRUE_FALSE is null THEN 1 ELSE ZFXW_LAXX.IS_BUREAU_TRUE_FALSE END) AS IS_BUREAU_TRUE_FALSE,
+            ZFXW_LAXX.IS_MOBILE                AS IS_MOBILE,
+            ZFXW_LAXX.MOBILE_NO                AS MOBILE_NO,
+            ZFXW_LAXX.JCDDJWZBJD               AS LONGITUDE,
+            ZFXW_LAXX.JCDDJWZBWD               AS LATITUDE,
+            0 AS ADMINISTRATION,
+            'DMQZJ' AS SOURCE_CODE,
+            ZFXW_LAXX.WFXW,
+            ZFXW_LAXX.ZQBH,
+            (select law_number from GXSJSJ.sys_user where id = ZFXW_LAXX.ZFRY1ID) As ZFRY1ID,
+            ZFXW_LAXX.ZFRY1MC,
+            (select law_number from GXSJSJ.sys_user where id = ZFXW_LAXX.ZFRY2ID) As ZFRY2ID,
+            ZFXW_LAXX.ZFRY2MC,
+            ZFXW_LAXX.TSDH,
+            ZFXW_LAXX.CHECK_CASE_ID,
+            ZFXW_LAXX.DDMC AS NSJGMC,
+            ZFXW_LAXX.DDID AS NSJGID
+        from GXSJSJ.ZFXW_LAXX AS ZFXW_LAXX
+            left JOIN GXSJSJ.ZFXW_DSRXX AS ZFXW_DSRXX on ZFXW_LAXX.AJID = ZFXW_DSRXX.AJID
+            left JOIN GXSJSJ.ZFXW_CFJDXX AS ZFXW_CFJDXX on ZFXW_LAXX.AJID = ZFXW_CFJDXX.AJID
+            left JOIN GXSJSJ.ZFWS_FSSRJKS AS ZFWS_FSSRJKS on ZFXW_LAXX.AJID = ZFWS_FSSRJKS.case_id
+            left JOIN GXSJSJ.ZFXW_TZXX AS ZFXW_TZXX on ZFXW_LAXX.AJID = ZFXW_TZXX.AJID
+            left JOIN GXSJSJ.ZFXW_AJLY_DETAIL AS ZFXW_AJLY_DETAIL on ZFXW_LAXX.AJID = ZFXW_AJLY_DETAIL.CASE_ID
+            left JOIN GXSJSJ.ZFXW_ZLZGXX AS ZFXW_ZLZGXX on ZFXW_LAXX.AJID = ZFXW_ZLZGXX.AJID
+            left JOIN GXSJSJ.ZFXW_CFZX AS ZFXW_CFZX on ZFXW_LAXX.AJID = ZFXW_CFZX.AJID
+            left join GXSJSJ.ZFXW_XZCFSXGZ ZFXW_XZCFSXGZ on ZFXW_LAXX.AJID = ZFXW_XZCFSXGZ.AJID
+            left join GXSJSJ.ZFXW_XZCF_DCXX ZFXW_XZCF_DCXX on ZFXW_LAXX.AJID = ZFXW_XZCF_DCXX.AJID
+            left join GXSJSJ.ZFXW_XZCFZJXX ZFXW_XZCFZJXX on ZFXW_LAXX.AJID = ZFXW_XZCFZJXX.AJID
+            left join GXSJSJ.ZFXW_JAXX ZFXW_JAXX on ZFXW_LAXX.AJID = ZFXW_JAXX.AJID
+        where
+            ZFXW_LAXX.JCKSSJ >= #{jckssj}
+          AND ZFXW_LAXX.AJZTBM in ('JABG','BJ',	'GD','GDZ','YBJ')
+          AND ZFXW_LAXX.NEW_AJZTBM != 'JCJD'
+          AND ZFXW_LAXX.SYS_CODE = 'ZFXTBAXT'
+          and ZFXW_LAXX.zdid not in ('732','734')
+          AND ZFXW_LAXX.AJLX in('一般程序警告','一般案件','重大案件','普通程序')
+          AND NOT EXISTS(SELECT ID FROM GXZFZD.TBL_CASE_COMMON_BASIC AS basic
+            WHERE ZFXW_LAXX.AJID = basic.ID and basic.is_delete = 0  and ret_flag = '200')
+    </sql>
+</mapper>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.qiAnAn.mapper.GxsjsjMapper">
+
+    <select id="getJcdGxxx" resultType="com.bdsoft.qiAnAn.model.JcdGxxxModel">
+      select
+      	jbxx.id          as checklistId  ,
+        jcx.ITEMID          as checkItemId  ,
+        jcnrCode.DETAILTEXT as checkItemInfo,
+        jcjl.XZJCJG         as checkStatus  ,
+        '3'       as sourceCode   ,
+        '市交通委'       as sourceName   ,
+        jcnr.ZLZGLX                         ,
+        concat(ZGKSRQ, '-', ZGJSRQ) as rectifyLimitTime
+    from GXSJSJ.zfjc_jcjbxx jbxx
+
+    left join GXSJSJ.ZFJC_JCX_CODE jcx
+    on
+          jbxx.LISTID = jcx.LISTID
+    left join GXSJSJ.ZFJC_JCJLXX jcjl
+    on
+            jbxx.CASE_ID=jcjl.case_ID
+    left join GXSJSJ.ZFJC_JCNRXX jcnr
+    on
+            jbxx.case_ID =jcnr.case_id
+    left join GXSJSJ.ZFJC_JCNR_CODE jcnrCode
+    on
+            jcnr.NRBS =jcnrCode.DETAILID
+    where
+            jbxx.cjsj>=#{Date} and jbxx.SYS_CODE='YDZHZFGLZXT' and jbxx.special_type_code='ACQS'
+    </select>
+
+    <select id="getJcdGxyhzgxx" resultType="com.bdsoft.qiAnAn.model.GxyhzgModel">
+        select
+            jbxx.id                   as checklistId ,
+            jcx.ITEMID                as checkItemId ,
+            '3' as sourceCode,
+            '市交通委' as sourceName,
+            jcnr.ZLZGJG as rectifyStatus
+
+        from
+          GXSJSJ.zfjc_jcjbxx jbxx
+        left join GXSJSJ.ZFJC_JCX_CODE jcx
+        on
+          jbxx.listid=jcx.LISTID
+        left join GXSJSJ.ZFJC_JCNRXX jcnr on jbxx.CASE_ID=jcnr.CASE_ID
+        where
+          jbxx.SYS_CODE='YDZHZFGLZXT' and jbxx.cjsj>=#{Date}
+         group by
+            jbxx.id                  ,
+            jcx.ITEMID                 ,
+            '3' ,
+            '市交通委' ,
+            jcnr.ZLZGJG
+          limit 10
+    </select>
+
+    <select id="getjcdNrxx" resultType="com.bdsoft.qiAnAn.model.JcdNrxxModel">
+     select
+           distinct CASE_ID           as checklistId ,
+            nrbs as checkItemId,
+            ( select detailtext from ZFJC_JCNR_CODE where detailid= nrbs limit 1)as checkItemInfo，
+            ZLZGLX                         as rectifyType,
+            concat(ZGKSRQ, '-', ZGJSRQ) as rectifyLimitTime,
+            '3' as sourceCode,
+            '市交通委' as sourceName,
+            NRJCJG as checkStatus
+    from
+          zfjc_jcnrxx JCNR
+    where
+        JCNR.xbs in('81577dac-cdf4-494a-9ac8-e68ba9e2b40d', 'b3679675-f5e6-4b4b-8b4c-93c5417e0165', '6ef7938d-d214-4ee4-88ec-361d0f893277', 'fc407e94-bfae-4896-b365-f3af8c516730', '81fc971b-0fcb-47aa-841c-31003438c2d2', '9e59ff8e-1ed9-4436-aa2c-debac3ccaa3e', '686bfd6e-c4e2-4f43-ae6f-cd21a7865596', '86ef961b-b055-4425-bfaa-baed66d3252e', 'c590aba9-3009-4ec8-ad8d-23d4812bf3ed', '0beb33f5-9e69-472f-afc4-c6ec1d433946', '1b0c371c-499d-44f5-be4a-d715f38ef665', '1cdbed02-9971-4b51-bd16-9aff3b10d6a5', '0eaf623d-9e00-487b-a7e9-355299847ac2', '44f3c69a-37df-4bb4-ac67-a084e4567881', '501fb818-0718-4165-b10a-e0f29f25fab6', '8d13df35-db08-44ca-8362-59e9063ef1c8')
+         and CJSJ>=#{strDate}  and  <![CDATA[ CJSJ <= #{endDate}]]> and SYS_CODE='YDZHZFGLZXT'
+    </select>
+
+    <select id="getJcjlxx" resultType="java.util.Map">
+         select CASE_ID,XZJCJG from ZFJC_JCJLXX where xgsj>=#{strDate}  and  <![CDATA[ xgsj <= #{endDate}]]>  and sys_code='YDZHZFGLZXT'
+    </select>
+
+    <select id="getaaaa" resultType="com.bdsoft.qiAnAn.model.JcdNrxxModel">
+        select * from GXSJSJ.aaaa
+    </select>
+</mapper>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.hbTicketingData.mapper.PwzhifaMapper">
+
+    <select id="getzhifa_ad_bill_flow" resultType="com.bdsoft.hbTicketingData.entity.PwzhifaAdBillFlowV">
+        select * from ttp_admin.zhifa_ad_bill_flow_v
+        <where>
+            id > #{maxNum}
+        </where>
+    </select>
+
+    <select id="getzhifa_ad_bus_stop" resultType="com.bdsoft.hbTicketingData.entity.PwzhifaAdBusStopV">
+        select * from ttp_admin.zhifa_ad_bus_stop_v
+        <where>
+            stop_id > #{maxNum}
+        </where>
+    </select>
+
+    <select id="getzhifa_ad_bus" resultType="com.bdsoft.hbTicketingData.entity.PwzhifaAdBusV">
+        select * from ttp_admin.zhifa_ad_bus_v
+        <where>
+            bus_id > #{maxNum}
+        </where>
+    </select>
+
+    <select id="getzhifa_ad_carrier" resultType="com.bdsoft.hbTicketingData.entity.PwzhifaAdCarrierV">
+        select * from ttp_admin.zhifa_ad_carrier_v
+        <where>
+            carrier_id > #{maxNum}
+        </where>
+    </select>
+
+    <select id="getzhifa_ad_print_bill" resultType="com.bdsoft.hbTicketingData.entity.PwzhifaAdPrintBillV">
+        select * from ttp_admin.zhifa_ad_print_bill_v
+        <where>
+            bill_id > #{maxNum}
+        </where>
+    </select>
+
+    <select id="getzhifa_ad_route_price_stop" resultType="com.bdsoft.hbTicketingData.entity.PwzhifaAdRoutePriceStopV">
+        select * from ttp_admin.zhifa_ad_route_price_stop_v
+        <where>
+            id > #{maxNum}
+        </where>
+    </select>
+
+    <select id="getzhifa_ad_route_price" resultType="com.bdsoft.hbTicketingData.entity.PwzhifaAdRoutePriceV">
+        select * from ttp_admin.zhifa_ad_route_price_v
+        <where>
+            route_price_id > #{maxNum}
+        </where>
+    </select>
+
+    <select id="getzhifa_ad_route" resultType="com.bdsoft.hbTicketingData.entity.PwzhifaAdRouteV">
+        select * from ttp_admin.zhifa_ad_route_v
+        <where>
+            route_id > #{maxNum}
+        </where>
+    </select>
+
+    <select id="getzhifa_ad_sch_plan_stop" resultType="com.bdsoft.hbTicketingData.entity.PwzhifaAdSchPlanStopV">
+        select * from ttp_admin.zhifa_ad_sch_plan_stop_v
+        <where>
+            id > #{maxNum}
+        </where>
+    </select>
+
+    <select id="getzhifa_ad_sch_plan" resultType="com.bdsoft.hbTicketingData.entity.PwzhifaAdSchPlanV">
+        select * from ttp_admin.zhifa_ad_sch_plan_v
+        <where>
+            plan_id > #{maxNum}
+        </where>
+    </select>
+
+    <select id="getzhifa_ad_schedule" resultType="com.bdsoft.hbTicketingData.entity.PwzhifaAdScheduleV">
+        select * from ttp_admin.zhifa_ad_schedule_v
+        <where>
+            sch_id > #{maxNum}
+        </where>
+    </select>
+
+    <select id="getzhifa_ad_station" resultType="com.bdsoft.hbTicketingData.entity.PwzhifaAdStationV">
+        select * from ttp_admin.zhifa_ad_station_v
+        <where>
+            id > #{maxNum}
+        </where>
+    </select>
+
+    <select id="getzhifa_sy_serv_dict_item" resultType="com.bdsoft.hbTicketingData.entity.PwzhifaSyServDictItemV">
+        select * from ttp_admin.zhifa_sy_serv_dict_item_v
+    </select>
+
+    <select id="getzhifa_sa_ticket" resultType="com.bdsoft.hbTicketingData.entity.PwzhifaSaTicketV">
+        select * from ttp_sale.zhifa_sa_ticket_v
+        <where>
+            ticket_id > #{maxNum}
+        </where>
+    </select>
+
+
+
+</mapper>

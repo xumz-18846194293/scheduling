@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.caseShare.mapper.WlQueryMapper">
+    <!-- 查询已办结且处罚决定时间在范围内的案件 -->
+    <select id="getYbjList" resultType="com.bdsoft.caseShare.entity.wl.PunishWlCaseFeedback">
+        select a.case_num                               as caseId,
+               cast(a.punish_decision_time as datetime) as punishDecisionTime,
+               a.sys_code                               as sysCode,
+               a.sys_name                               as sysName
+        from punish_case_info a
+        where a.punish_decision_time &gt;= #{startDate}
+          and a.punish_decision_time &lt;= #{endDate}
+          and exists(select case_id
+                     from gxsjsj.zfxw_laxx@links
+                     where ajztbm = 'YBJ' and anjg = 'CFJA' and ajid = a.case_num and sys_code='ZFXTBAXT')
+          and not exists(select case_id from punish_wl_case_feedback where case_id = a.case_num)
+          and a.enforce_organ_name not like '%区交通局%'
+          and a.enforce_organ_id not in ('732','733','734','735','736','737','738','739','740','741','742')
+    </select>
+
+    <sql id="select_insert_wl">
+        SELECT b.case_num AS id,
+        CASE
+
+        WHEN b.PARTY_TYPE_CODE = 'GR' THEN
+        c.DSRMC
+        WHEN 'QY' THEN
+        c.DWMC
+        WHEN 'INDIV_BUSI' THEN
+        c.DSRMC
+        WHEN 'NON_COR_ORG' THEN
+        c.DWMC
+        ELSE ''
+        END AS cfXdrMc,
+        CASE
+
+        WHEN b.PARTY_TYPE_CODE = 'GR' THEN
+        '自然人'
+        WHEN b.PARTY_TYPE_CODE = 'QY' THEN
+        '法人及非法人组织'
+        WHEN b.PARTY_TYPE_CODE = 'NON_COR_ORG' THEN
+        '法人及非法人组织'
+        WHEN b.PARTY_TYPE_CODE = 'INDIV_BUSI' THEN
+        '个体工商户'
+        ELSE ''
+        END AS cfXdrLb,
+        CASE
+
+        WHEN b.PARTY_TYPE_CODE = 'QY' THEN
+        c.TYSHXYDM
+        WHEN b.PARTY_TYPE_CODE = 'INDIV_BUSI' THEN
+        c.TYSHXYDM
+        WHEN b.PARTY_TYPE_CODE = 'NON_COR_ORG' THEN
+        c.TYSHXYDM
+        ELSE ''
+        END AS cfXdrShxym,
+        CASE
+
+        WHEN b.PARTY_TYPE_CODE = 'QY' THEN
+        c.FDDBR
+        WHEN b.PARTY_TYPE_CODE = 'NON_COR_ORG' THEN
+        c.FDDBR
+        WHEN b.PARTY_TYPE_CODE = 'INDIV_BUSI' THEN
+        c.DSRMC
+        ELSE ''
+        END AS cfFrdb,
+        b.bdbh AS cfWsh,
+        to_date(LEFT ( punish_decision_time, 8 ), 'yyyy-mm-dd') AS cfJdrq,
+        '北京市交通委员会' AS cfCfjg,
+        CASE
+        WHEN b.PARTY_TYPE_CODE = 'GR' THEN
+        c.DSRZJHM
+        ELSE ''
+        END AS cfXdrZjhm,
+        b.Illegal_activities AS cfWfxw,
+        CASE
+        WHEN b.PARTY_TYPE_CODE in ('INDIV_BUSI', 'QY', 'NON_COR_ORG') THEN
+        ''
+        WHEN c.DSRSFZJLX = '01' THEN
+        '身份证'
+        WHEN c.DSRSFZJLX = '04' THEN
+        '港澳居民往来内地通行证'
+        WHEN c.DSRSFZJLX = '05' THEN
+        '台湾居民往来大陆通行证'
+        END AS cfXdrZjlx,
+
+        <!--yibao.CF_YJ                                             AS cfYj,-->
+        <!--ajclsp.CBRYJ                                            AS cfNr,-->
+        b.sys_code as sysCode,
+        b.sys_name as sysName,
+        jds.cfyj as cfYj,
+        jds.doc_content as cfNr
+        FROM PUNISH_CASE_INFO b
+        LEFT JOIN PUNISH_CASE_PARTY c ON b.CASE_NUM = c.CASE_NUM
+        <!--LEFT JOIN Gxsjsj.ZFXW_GX_SGSXX@links yibao on b.case_num = yibao.AJID-->
+        <!--LEFT JOIN gxsjsj.ZFWS_AJCLSP@links ajclsp on b.case_num = ajclsp.case_id-->
+        LEFT JOIN gxsjsj.ZFWS_XZCFJDS@links jds on b.case_num = jds.case_id
+    </sql>
+
+    <!-- 查询待推送数据 -->
+    <select id="selectInsertWlCase" resultType="com.bdsoft.caseShare.entity.wl.TPenaltyTemplate">
+        <include refid="select_insert_wl"></include>
+        <where>
+            b.case_num in
+            <foreach collection="list" item="item" index="index" open="(" separator="," close=")">
+                #{item,jdbcType=VARCHAR}
+            </foreach>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,639 @@
+#执行的类或对象方法所在包的名字
+#需要执行的类名和方法名  化危电子运单
+[com.bdsoft.commissionTransport.controller]
+HazardousChemicalOrderController.timedTask =0 0/30 * * * ?
+#HazardousChemicalOrderController.timedTask =*/10 * * * * *
+
+#驾培企业-人员信息
+[com.bdsoft.coachMessage.controller]
+Bfaa03DrvnTrainnCoachController.timedTask =0 0 0 * * ?
+#Bfaa03DrvnTrainnCoachController.timedTask =*/10 * * * * *
+
+#驾培企业—车辆信息
+[com.bdsoft.coachCarMessage.controller]
+Bfaa04DrvnTrainnVehicController.timedTask =0 11 0 * * ?
+#Bfaa04DrvnTrainnVehicController.timedTask =*/10 * * * * *
+
+#驾培企业-企业信息
+[com.bdsoft.drivingorgan.controller]
+Bfaa06DrvnTrainnYehuController.timedTask =0 21 0 * * ?
+#Bfaa06DrvnTrainnYehuController.timedTask =*/10 * * * * *
+
+#公交车辆基础信息
+[com.bdsoft.carBasicsMessage.controller]
+SdCdcxsjCljcxxbController.timedTask=0 31 0 * * ?
+#SdCdcxsjCljcxxbController.timedTask =*/10 * * * * *
+
+#空驶运单信息
+[com.bdsoft.emptyDriveNumber.controller]
+KsNumberController.timedTask=0 41 0 * * ?
+#KsNumberController.timedTask =*/10 * * * * *
+
+#团队详细信息
+#[com.bdsoft.TeamMessage.controller]
+#TeamCaseController.timedTask=0 51 0 * * ?
+#TeamCaseController.timedTask =0 */2 * * * *
+
+#北京市导游基本信息
+#[com.bdsoft.tourGuide.controller]
+#TourGuideCaseController.timedTask=0 0 0 1/1 * ?
+#TourGuideCaseController.timedTask =0 */2 * * * *
+
+#北京市旅行社基本信息
+#[com.bdsoft.TravelMass.controller]
+#TravelBasicCaseController.timedTask=0 0 0 1/1 * ?
+#TravelBasicCaseController.timedTask =0 */2 * * * *
+
+#巡游车订单
+[com.bdsoft.cruiseCarOrder.controller]
+CruiseCarOrderController.timedTask=0 30 12,23 * * ? *
+#CruiseCarOrderController.timedTask =0 */2 * * * *
+
+#长途汽车班次线路信息
+[com.bdsoft.longDistanceCar.controller]
+LongdistanceCarController.timedTask=0 51 0 * * ?
+#LongdistanceCarController.timedTask =0 */2 * * * *
+
+#长途汽车票务数据信息
+[com.bdsoft.longDistanceCarFare.controller]
+LongdistanceCarFareController.timedTask=0 0 1 * * ?
+#LongdistanceCarFareController.timedTask =0 */2 * * * *
+
+#长途客运报班数据信息
+[com.bdsoft.longdistancebus.controller]
+LongdistanceBusController.timedTask=0 30 1 * * ?
+#LongdistanceBusController.timedTask =0 */2 * * * *
+
+#长途客运排班数据信息
+[com.bdsoft.longdistancebusfare.controller]
+LongdistanceBusFareController.timedTask=0 50 1 * * ?
+#LongdistanceBusFareController.timedTask =0 */2 * * * *
+
+
+#公交线路站点信息
+[com.bdsoft.busLineStopMessage.controller]
+BusLineStopController.timedTask=0 0 2 * * ?
+#BusLineStopController.timedTask =*/10 * * * * *
+
+#区域高峰指数
+[com.bdsoft.regionalPeakIndex.controller]
+RegionalPeakIndexController.timedTask=0 0 * * * ?
+#RegionalPeakIndexController.timedTask =0 */2 * * * *
+
+#轨道站点客流
+[com.bdsoft.trackStopKeliu.controller]
+TrackStopKeliuController.timedTask=0 0 0 1/7 * ?
+#TrackStopKeliuController.timedTask =0 */2 * * * *
+
+#轨道客流数据
+[com.bdsoft.passengerFlow.controller]
+TrackPassengerFlowController.timedTask=0 0 0/1 * * ?
+#TrackPassengerFlowController.timedTask =*/30 * * * * *
+
+#公交客流数据
+[com.bdsoft.passengerFlow.controller]
+BusPassengerFlowController.timedTask=0 20 2 * * ?
+#BusPassengerFlowController.timedTask =*/30 * * * * *
+
+#出租车客流数据
+[com.bdsoft.passengerFlow.controller]
+TaxiPassengerFlowController.timedTask=0 30 2 * * ?
+#TaxiPassengerFlowController.timedTask =*/30 * * * * *
+
+#网约车企业信息
+[com.bdsoft.onlineCarHailing.controller]
+OnlineCarHailingEnterpriseController.timedTask=0 40 2 * * ?
+#OnlineCarHailingEnterpriseController.timedTask =*/30 * * * * *
+
+#网约车驾驶人信息
+[com.bdsoft.onlineCarHailing.controller]
+OnlineCarHailingPeopleController.timedTask=0 50 2 * * ?
+#OnlineCarHailingPeopleController.timedTask =*/30 * * * * *
+
+#网约车车辆信息
+[com.bdsoft.onlineCarHailing.controller]
+OnlineCarHailingVehicleController.timedTask=0 0 3 * * ?
+#OnlineCarHailingVehicleController.timedTask =*/30 * * * * *
+
+#长途大巴-前一天到岗客流信息
+[com.bdsoft.coach.controller]
+CoachPreviousDayController.timedTask=0 10 3 * * ?
+#CoachPreviousDayController.timedTask =*/30 * * * * *
+
+#高速公路车流量客流数据信息
+[com.bdsoft.expressway.controller]
+ExpresswayTrafficFlowController.timedTask=0 20 3 * * ?
+#ExpresswayTrafficFlowController.timedTask =*/30 * * * * *
+
+#交管局人违法信息
+[com.bdsoft.trafficManagementBureau.controller]
+TrafficManagementBureauPeopleController.timedTask=0 30 3 * * ?
+#TrafficManagementBureauPeopleController.timedTask =*/30 * * * * *
+
+#交管局车违法信息
+[com.bdsoft.trafficManagementBureau.controller]
+TrafficManagementBureauVehicleController.timedTask=0 40 3 * * ?
+#TrafficManagementBureauVehicleController.timedTask =*/30 * * * * *
+
+#公交车辆线路关联数据信息
+[com.bdsoft.busLineStopMessage.controller]
+TransitVehicleLineController.timedTask=0 50 3 * * ?
+#TransitVehicleLineController.timedTask =*/30 * * * * *
+
+#市场监管局企业信息
+[com.bdsoft.regulatoryAuthority.controller]
+ZfzdJxwScjdglqydjzcjbxxController.timedTask=0 0 4 * * ?
+#ZfzdJxwScjdglqydjzcjbxxController.timedTask =*/30 * * * * *
+
+#市场监管局人员信息
+[com.bdsoft.regulatoryAuthority.controller]
+ZfzdJxwScjdglgtgshxxController.timedTask=0 10 4 * * ?
+#ZfzdJxwScjdglgtgshxxController.timedTask=*/30 * * * * *
+
+#行政许可信用公示信息、路政行政许可数据信息
+[com.bdsoft.administrationMessage.controller]
+XzxkxygsxxLzxzxksjController.timedTask=0 20 4 * * ?
+#XzxkxygsxxLzxzxksjController.timedTask=*/30 * * * * *
+
+#知识库信息
+[com.bdsoft.knowledgeBaseMessage.controller]
+KnowledgeBaseController.timedTask=0 30 4 * * ?
+#KnowledgeBaseController.timedTask=*/30 * * * * *
+
+#公路阻断信息
+[com.bdsoft.roadBlockMessage.controller]
+RoadBlockController.timedTask=0 40 4 * * ?
+#RoadBlockController.timedTask=*/30 * * * * *
+
+#站点信息
+[com.bdsoft.siteMessage.controller]
+SiteMessageController.timedTask=0 50 4 * * ?
+#SiteMessageController.timedTask=*/30 * * * * *
+
+#外埠进京客车基本信息
+[com.bdsoft.foreignPortPassengerCar.controller]
+ForeignPortPassengerCarController.timedTask=0 0 5 * * ?
+#ForeignPortPassengerCarController.timedTask=*/30 * * * * *
+
+#共享单车企业信息
+[com.bdsoft.bikeSharing.controller]
+BikeSharingEnterpriseController.timedTask=0 10 5 * * ?
+#BikeSharingEnterpriseController.timedTask=*/30 * * * * *
+
+#共享自行车禁停区信息
+[com.bdsoft.bikeSharing.controller]
+BikeSharingNoParkingAreaController.timedTask=0 20 5 * * ?
+#BikeSharingNoParkingAreaController.timedTask=*/30 * * * * *
+
+#共享自行车停放区信息
+[com.bdsoft.bikeSharing.controller]
+BikeSharingParkingAreaController.timedTask=0 30 5 * * ?
+#BikeSharingParkingAreaController.timedTask=*/30 * * * * *
+
+#共享自行车车辆信息
+[com.bdsoft.bikeSharing.controller]
+BikeSharingVehicleController.timedTask=0 40 5 * * ?
+#BikeSharingVehicleController.timedTask=*/30 * * * * *
+
+#交管卡口数据信息
+[com.bdsoft.trafficControlBayonet.controller]
+TrafficControlBayonetController.timedTask=0 50 5 * * ?
+#TrafficControlBayonetController.timedTask=*/30 * * * * *
+
+
+#网约车平台数据接口定时任务
+[com.bdsoft.onlineCarHailing.controller]
+OnlineCarHailingController.timedTask=0 10 6 * * ?
+#OnlineCarHailingController.timedTask=*/30 * * * * *
+
+#外埠包车备案信息接口定时任务
+[com.bdsoft.foreignPortCharteredCar.controller]
+ForeignPortCharteredCarController.timedTask=0 50 6 * * ?
+#ForeignPortCharteredCarController.timedTask=*/30 * * * * *
+
+#路政行政许可申请书
+[com.bdsoft.administrativeLicense.controller]
+AdministrativeLicenseApplicationController.timedTask=0 0 1 * * ?
+#LongdistanceCarFareController.timedTask =0 */2 * * * *
+
+#-----------------------------------------------------------
+#大屏抽取初始化
+[com.bdsoft.bigScreenExtract.common.controller]
+DpCommonController.timedTask=0 0 7 1-31 * ?
+
+#大屏时空规律指标抽取
+[com.bdsoft.bigScreenExtract.skgl.controller]
+#DpskglNxsnrController.timedTask=0 0 6-6 1-31 * ?
+DpskglNxsnrController.timedTask =0 5 7 1-31 * ?
+
+#大屏数据资源指标抽取
+[com.bdsoft.bigScreenExtract.sjzy.controller]
+DpSjzyNzbbController.timedTask=0 5 7 1-31 * ?
+
+#大屏首页指标抽取
+[com.bdsoft.bigScreenExtract.sy.controller]
+DpSyNzbbController.timedTask=0 5 7 1-31 * ?
+
+#大屏执法效能指标抽取
+[com.bdsoft.bigScreenExtract.zfxn.controller]
+DpZfxnNzbbController.timedTask=0 5 7 1-31 * ?
+
+#大屏案件审理指标抽取
+[com.bdsoft.bigScreenExtract.ajsl.controller]
+DpAjslRzdbbController.timedTask=0 5 7 1-31 * ?
+
+#大屏法治监督指标抽取
+[com.bdsoft.bigScreenExtract.fzjd.controller]
+DpFzjdNzbbController.timedTask=0 5 7 1-31 * ?
+
+#大屏接诉即办指标抽取
+[com.bdsoft.bigScreenExtract.jsjb.controller]
+DpJsjbController.timedTask=0 5 7 1-31 * ?
+
+#Hbase入库计数数据从redis中定时取出入库保存
+[com.bdsoft.hbase.controller]
+RedisDataPersistController.timedTask=0 59 23 1/1 * ? *
+
+#双公示案件数据共享-推送案件到前置机-每天6点执行一次
+[com.bdsoft.caseShare.controller]
+#CaseSjtwPunishController.timedTask=0 30 * * * ? *
+#CaseSjtwPunishController.timedTask=0 30 6 1-31 * ?
+CaseSjtwPunishController.timedTask=0 0 6 1-31 * ?
+
+#双公示案件数据共享-同步需要推送至前置机的案件-每天5点执行一次
+[com.bdsoft.caseShare.controller]
+#CaseSjtwPunishController.timedTask2=0 10 * * * ? *
+CaseSjtwPunishController.timedTask2=0 0 5 1-31 * ?
+
+#双公示案件数据共享-同步双公示反馈状态-每小时的40min
+[com.bdsoft.caseShare.controller]
+CaseSjtwPunishController.timedTask3=0 40 * * * ? *
+
+#交通部案件数据共享-推送新案件到前置机-简易案件DC0001-每小时的40min
+[com.bdsoft.caseShare.controller]
+CaseJtbController.timedTask11=0 40 * * * ? *
+
+#交通部案件数据共享-推送新案件到前置机-一般案件DC0002-每小时的45min
+[com.bdsoft.caseShare.controller]
+CaseJtbController.timedTask21=0 45 * * * ? *
+
+#交通部案件数据共享-推送新案件到前置机-一般案件DC0003-每小时的50min
+[com.bdsoft.caseShare.controller]
+CaseJtbController.timedTask22=0 50 * * * ? *
+
+#交通部案件数据共享-推送新案件到前置机-一般案件DC0004-每小时的55min
+[com.bdsoft.caseShare.controller]
+CaseJtbController.timedTask23=0 55 * * * ? *
+
+#交通部案件数据共享-同步交通部反馈状态-每小时的30min
+[com.bdsoft.caseShare.controller]
+CaseJtbController.timedTask3=0 30 * * * ? *
+
+#交通部案件数据共享-同步需要推送至前置机的案件-每小时的10min
+[com.bdsoft.caseShare.controller]
+CaseJtbController.timedTask00=0 10 * * * ? *
+
+#委里处罚案件共享-更新需要推送的案件-每小时的35min
+[com.bdsoft.caseShare.controller]
+CaseWlPunishController.timedTask2=0 35 * * * ? *
+
+#执行委里处罚案件共享-插入新增数据-每小时的15min
+[com.bdsoft.caseShare.controller]
+CaseWlPunishController.timedTask=0 15 * * * ? *
+
+#共享司法局-简易案件数据
+[com.bdsoft.caseShare.controller]
+CaseSimpleController.timedTask=0 30 12,15,19 1-31 * ?
+
+#共享司法局-一般案件案件数据
+#[com.bdsoft.caseShare.controller]
+#CaseCommonController.timedTask=0 30 13,16,20 1-31 * ?
+
+#共享司法局-一般案件案件数据
+[com.bdsoft.pushGxsjsjCaseToSfj.controller]
+PushGxsjsjCaseToSfjController.timedTask=0 0 12 * * ?
+#PushGxsjsjCaseToSfjController.timedTask=0 30 13,16,20 1-31 * ?
+
+#共享四包考核评价数据
+[com.bdsoft.evaluationIndexShare.controller]
+TblGxKxzbController.timedTask=0 30 10,16 1-31 * ?
+
+#投诉举报地址转经纬度定时任务
+[com.bdsoft.addressTranslation.controller]
+PunishCaseInfoZhController.timedTask=0 0 1/1 * * ?
+#PunishCaseInfoZhController.timedTask=0 0 0 1/1 * ?
+#PunishCaseInfoZhController.timedTask=0 0 1/1 * * ?
+
+#低速慢行定时任务
+#[com.bdsoft.vulgarAndSlow.controller]
+#Bcab16TaxiKyclkController.timedTask=0 0 1/1 * * ?
+#Bcab16TaxiKyclkController.timedTask=*/30 * * * * *
+
+#执法人员、车辆点位信息时任务
+[com.bdsoft.LawEnforcementInspection.controller]
+EnforceTheLawController.timedTask=0 0/2 * * * ?
+#EnforceTheLawController.timedTask=*/30 * * * * *
+
+#------------数据实时对接接口定时任务配置------------
+#执法要素——执法情形定时任务
+[com.bdsoft.dataTransformation.codeTable.controller]
+WfqxController.timedTask=0 1/10 * * * ?
+#WfqxController.timedTask=*/30 * * * * *
+
+#执法要素——违法行为定时任务
+[com.bdsoft.dataTransformation.codeTable.controller]
+#WfxwController.timedTask=0 2/10 * * * ?
+#WfxwController.timedTask=*/30 * * * * *
+
+#违法行为——违法情形定时任务
+[com.bdsoft.dataTransformation.codeTable.controller]
+WfxwWfqxController.timedTask=0 3/10 * * * ?
+#WfxwWfqxController.timedTask=*/30 * * * * *
+
+#前置机文书相关——行政处罚缴款书定时任务
+[com.bdsoft.dataTransformation.document.controller]
+ZfwsFssrjksController.timedTask=0 4/10 * * * ?
+#ZfwsFssrjksController.timedTask=*/30 * * * * *
+
+#前置机文书相关——结案报告相关定时任务
+[com.bdsoft.dataTransformation.document.controller]
+ZfwsJabgController.timedTask=0 5/10 * * * ?
+#ZfwsJabgController.timedTask=*/30 * * * * *
+
+#前置机文书相关——立案审批定时任务
+[com.bdsoft.dataTransformation.document.controller]
+ZfwsLaspController.timedTask=0 6/10 * * * ?
+#ZfwsLaspController.timedTask=*/30 * * * * *
+
+#前置机执法文书——权利告知书定时任务
+[com.bdsoft.dataTransformation.document.controller]
+ZfwsQlgzsController.timedTask=0 7/10 * * * ?
+#ZfwsQlgzsController.timedTask=*/30 * * * * *
+
+#前置机执法文书——询问笔录定时任务
+[com.bdsoft.dataTransformation.document.controller]
+ZfwsXwblController.timedTask=0 8/10 * * * ?
+#ZfwsXwblController.timedTask=*/30 * * * * *
+
+#前置机执法文书——行政处罚决定书定时任务((AP_DEV_JTW_DATA_ANALYSIS))
+[com.bdsoft.dataTransformation.document.controller]
+ZfwsXzcfjdsController.timedTask=0 9/10 * * * ?
+#ZfwsXzcfjdsController.timedTask=*/30 * * * * *
+
+#前置机执法文书——行政处罚决定书定时任务(GXZFZD)
+[com.bdsoft.dataTransformation.document.controller]
+ZfwsXzcfjdsController.timedTask2=0 10/10 * * * ?
+#ZfwsXzcfjdsController.timedTask2=*/30 * * * * *
+
+#前置机执法文书——行政处罚送达回证定时任务
+[com.bdsoft.dataTransformation.document.controller]
+ZfwsXzcfsdhzController.timedTask=0 1/10 * * * ?
+#ZfwsXzcfsdhzController.timedTask=*/30 * * * * *
+
+#执法检查——检查防疫检查代码定时任务
+[com.bdsoft.dataTransformation.inspect.controller]
+ZfjcFyjcCodeController.timedTask=0 2/10 * * * ? *
+#ZfjcFyjcCodeController.timedTask=*/30 * * * * *
+
+#执法检查——检查防疫结果定时任务
+[com.bdsoft.dataTransformation.inspect.controller]
+ZfjcFyjcjgController.timedTask=0 3/10 * * * ? *
+#ZfjcFyjcjgController.timedTask=*/30 * * * * *
+
+#执法检查_检查办理人员定时任务
+[com.bdsoft.dataTransformation.inspect.controller]
+ZfjcJcblryController.timedTask=0 4/10 * * * ? *
+#ZfjcJcblryController.timedTask=*/30 * * * * *
+
+#执法检查——检查对象定时任务
+[com.bdsoft.dataTransformation.inspect.controller]
+ZfjcJcdxxxController.timedTask=0 5/10 * * * ? *
+#ZfjcJcdxxxController.timedTask=*/30 * * * * *
+
+#执法检查——检查轨迹定时任务
+[com.bdsoft.dataTransformation.inspect.controller]
+ZfjcJcgjxxController.timedTask=0 6/10 * * * ? *
+#ZfjcJcgjxxController.timedTask=*/30 * * * * *
+
+#执法检查_检查公开信息定时任务
+[com.bdsoft.dataTransformation.inspect.controller]
+ZfjcJcgkxxController.timedTask=0 8/10 * * * ? *
+#ZfjcJcgkxxController.timedTask=*/30 * * * * *
+
+#执法检查——检查基本信息定时任务(AP_DEV_JTW_DATA_ANALYSIS)
+[com.bdsoft.dataTransformation.inspect.controller]
+ZfjcJcjbxxController.timedTask=0 7/10 * * * ?
+#ZfjcJcjbxxController.timedTask=*/30 * * * * *
+
+#执法检查——检查基本信息定时任务(GXZFZD)
+[com.bdsoft.dataTransformation.inspect.controller]
+ZfjcJcjbxxController.timedTask2=0 7/22 * * * ?
+#ZfjcJcjbxxController.timedTask2=*/30 * * * * *
+
+#执法检查——检查结论定时任务
+[com.bdsoft.dataTransformation.inspect.controller]
+ZfjcJcjlxxController.timedTask=0 9/10 * * * ? *
+#ZfjcJcjlxxController.timedTask=*/30 * * * * *
+
+#执法检查——检查模板定时任务
+[com.bdsoft.dataTransformation.inspect.controller]
+ZfjcJcmbxxController.timedTask=0 10/10 * * * ? *
+#ZfjcJcmbxxController.timedTask=*/30 * * * * *
+
+#执法检查_检查模块代码定时任务
+[com.bdsoft.dataTransformation.inspect.controller]
+ZfjcJcmkCodeController.timedTask=0 1/10 * * * ? *
+#ZfjcJcmkCodeController.timedTask=*/30 * * * * *
+
+#执法检查_检查内容代码定时任务
+[com.bdsoft.dataTransformation.inspect.controller]
+ZfjcJcnrCodeController.timedTask=0 2/10 * * * ? *
+#ZfjcJcnrCodeController.timedTask=*/30 * * * * *
+
+#执法检查_检查内容定时任务
+[com.bdsoft.dataTransformation.inspect.controller]
+ZfjcJcnrxxController.timedTask=0 3/10 * * * ? *
+#ZfjcJcnrxxController.timedTask=*/30 * * * * *
+
+#执法检查_检查项代码定时任务
+[com.bdsoft.dataTransformation.inspect.controller]
+ZfjcJcxCodeController.timedTask=0 4/10 * * * ? *
+#ZfjcJcxCodeController.timedTask=*/30 * * * * *
+
+#处罚信息暂扣车辆定时任务
+[com.bdsoft.dataTransformation.other.controller]
+TleisMviewParkCar1Controller.timedTask=0 5/10 * * * ? *
+#TleisMviewParkCar1Controller.timedTask=*/30 * * * * *
+
+#出租汽车企业信息定时任务
+[com.bdsoft.dataTransformation.other.controller]
+YsjCzYhController.timedTask=0 6/10 * * * ? *
+#YsjCzYhController.timedTask=*/30 * * * * *
+
+#停车场案件定时任务
+[com.bdsoft.dataTransformation.parkingLot.controller]
+TccAjbController.timedTask=0 7/10 * * * ? *
+#TccAjbController.timedTask=*/30 * * * * *
+
+#停车场相关——车辆出场定时任务
+[com.bdsoft.dataTransformation.parkingLot.controller]
+TccClccbController.timedTask=0 8/10 * * * ? *
+#TccClccbController.timedTask=*/30 * * * * *
+
+#停车场相关——车辆入场定时任务
+[com.bdsoft.dataTransformation.parkingLot.controller]
+TccClrcbController.timedTask=0 9/10 * * * ? *
+#TccClrcbController.timedTask=*/30 * * * * *
+
+#停车场相关——费用结算定时任务
+[com.bdsoft.dataTransformation.parkingLot.controller]
+TccFyjsbController.timedTask=0 10/10 * * * ? *
+#TccFyjsbController.timedTask=*/30 * * * * *
+
+#停车场相关——交接单定时任务
+[com.bdsoft.dataTransformation.parkingLot.controller]
+TccJjdbController.timedTask=0 1/10 * * * ? *
+#TccJjdbController.timedTask=*/30 * * * * *
+
+#停车场——年度预算金额定时任务
+[com.bdsoft.dataTransformation.parkingLot.controller]
+TccNdysjebController.timedTask=0 2/10 * * * ? *
+#TccNdysjebController.timedTask=*/30 * * * * *
+
+#停车场表定时任务
+[com.bdsoft.dataTransformation.parkingLot.controller]
+TccTccbController.timedTask=0 3/10 * * * ? *
+#TccTccbController.timedTask=*/30 * * * * *
+
+#停车场相关——押运人员审核定时任务
+[com.bdsoft.dataTransformation.parkingLot.controller]
+TccYyryshbController.timedTask=0 4/10 * * * ? *
+#TccYyryshbController.timedTask=*/30 * * * * *
+
+#暂扣车辆支队停车场对应表定时任务
+[com.bdsoft.dataTransformation.parkingLot.controller]
+TccZkclzdtccdybController.timedTask=0 5/10 * * * ? *
+#TccZkclzdtccdybController.timedTask=*/30 * * * * *
+
+#处罚案件立案信息定时任务(AP_DEV_JTW_DATA_ANALYSIS)
+[com.bdsoft.dataTransformation.punish.controller]
+PunishCaseInfoController.timedTask=0 7/10 * * * ?
+#PunishCaseInfoController.timedTask=*/30 * * * * *
+
+#处罚案件立案信息定时任务(GXZFZD)
+[com.bdsoft.dataTransformation.punish.controller]
+PunishCaseInfoController.timedTask2=0 7/10 * * * ?
+#PunishCaseInfoController.timedTask2=*/30 * * * * *
+
+#处罚信息——当事人定时任务
+[com.bdsoft.dataTransformation.punish.controller]
+PunishCasePartyController.timedTask=0 7/20 * * * ?
+#PunishCasePartyController.timedTask=*/30 * * * * *
+
+#处罚信息——处罚决定信息定时任务
+[com.bdsoft.dataTransformation.punish.controller]
+ZfxwCfjdxxController.timedTask=0 6/10 * * * ? *
+#ZfxwCfjdxxController.timedTask=*/30 * * * * *
+
+#ZFXW_LAXXB定时任务
+[com.bdsoft.dataTransformation.punish.controller]
+ZfxwLaxxbController.timedTask=0 0/7 * * * ? *
+#ZfxwLaxxbController.timedTask=0 */30 * * * ?
+
+#ZFXW_DSRXXB定时任务
+[com.bdsoft.dataTransformation.punish.controller]
+ZfxwDsrxxbController.timedTask=0 0/7 * * * ? *
+#ZfxwDsrxxbController.timedTask=*/30 * * * * *
+
+#案件归档目录定时任务
+[com.bdsoft.punishCase.controller]
+CaseArchiveDirectoryController.timedTask=0 2/10 * * * ? *
+
+#案件扩展信息定时任务
+[com.bdsoft.punishCase.controller]
+CaseExtractController.timedTask=0 0 1/1 * * ?
+
+#海博票务数据
+[com.bdsoft.hbTicketingData.controller]
+PwzhifaController.timedTask=0 0/10 * * * ?
+#PwzhifaController.timedTask=0 0/2 * * * ?
+
+#---------------数据检测定时任务------------------------
+
+#各包推送数据到前置机需删除记录日志表定时任务
+[com.bdsoft.dataMonitorLog.controller]
+#SysSyncDelLogController.timedTask=0 0 1/1 * * ?
+#SysSyncDelLogController.timedTask=0 0/10 * * * ?
+SysSyncDelLogController.timedTask=0 0 1 * * ? *
+
+#各包到数据中心汇聚日志的监测(SYS_LOG)定时任务
+[com.bdsoft.dataMonitorLog.controller]
+#DataMonitorLogController.timedTask=0 0 1/1 * * ?
+DataMonitorLogController.timedTask=0 0 1/1 * * ?
+
+#各包到数据中心汇聚日志的监测(SYS_SYNC_LOG)定时任务
+[com.bdsoft.dataMonitorLog.controller]
+#SysSyncLogMonitorController.timedTask=0 0 1/1 * * ?
+SysSyncLogMonitorController.timedTask=0 0 1/1 * * ?
+
+#投诉举报地址转经纬度定时任务
+[com.bdsoft.addressTranslation.controller]
+PunishCaseInfoZhController.timedTask=0 0 1/1 * * ?
+#PunishCaseInfoZhController.timedTask=0 0 12,23 1/1 * ?
+#PunishCaseInfoZhController.timedTask=0 0 1/1 * * ?
+
+#投诉登记前置机数据抽取定时任务
+[com.bdsoft.dataTransformation.complaint.controller]
+ZfxwTsdjQzjController.timedTask=0 0 5 1-31 * ?
+
+#老处罚系统投诉登记相关数据抽取定时任务
+[com.bdsoft.dataTransformation.complaint.controller]
+WfxwTsdjbController.timedTask=0 0 5 1-31 * ?
+
+#执法检查——检查基本信息数据对比定时任务
+[com.bdsoft.dataTransformation.inspect.controller]
+ZfjcJcjbxxController.timedTask3=0 10 0 * * ?
+
+#处罚案件立案信息数据对比定时任务
+[com.bdsoft.dataTransformation.punish.controller]
+PunishCaseInfoController.timedTask3=0 10 0 * * ?
+
+----------------企安安数据对接---------------
+
+#企安安检查单数据推送
+[com.bdsoft.qiAnAn.controller]
+JcdxxController.timedTask=0 0 2 1-31 * ?
+
+
+#企安安检查单各项数据推送
+[com.bdsoft.qiAnAn.controller]
+JcdxxController.timedTask2=0 0 1 1-31 * ?
+
+#从四包获取执法人员基本信息
+[com.bdsoft.perdept.controller]
+GetZfryJbxxController.timedTask=0 0 0 1/1 * ?
+
+----------------GXJTW反向推送数据到GXSJSJ--------------
+#推送车辆基本信息到GXSJSJ
+[com.bdsoft.dataToGxsjsj.controller]
+SynDataToGxsjsjController.timedTask=0 0 2 * * ?
+
+#推送车辆许可信息到GXSJSJ
+[com.bdsoft.dataToGxsjsj.controller]
+SynDataToGxsjsjController.timedTask2=0 10 2 * * ?
+
+#推送企业基本信息到GXSJSJ
+[com.bdsoft.dataToGxsjsj.controller]
+SynDataToGxsjsjController.timedTask3=0 20 2 * * ?
+
+#推送企业许可信息到GXSJSJ
+[com.bdsoft.dataToGxsjsj.controller]
+SynDataToGxsjsjController.timedTask4=0 30 2 * * ?
+
+#推送人员基础信息到GXSJSJ
+[com.bdsoft.dataToGxsjsj.controller]
+SynDataToGxsjsjController.timedTask5=0 40 2 * * ?
+
+#推送人员许可信息到GXSJSJ
+[com.bdsoft.dataToGxsjsj.controller]
+SynDataToGxsjsjController.timedTask6=0 50 2 * * ?

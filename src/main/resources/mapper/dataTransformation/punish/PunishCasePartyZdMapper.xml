@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.dataTransformation.punish.mapper.PunishCasePartyZdMapper">
+
+    <delete id="deletePunishCasePartyZd">
+        delete  from  PUNISH_CASE_PARTY
+    </delete>
+    <select id="getTest" resultType="java.util.Map">
+        select * from PUNISH_CASE_PARTY limit 100
+    </select>
+</mapper>

@@ -1,0 +1,24 @@
+server:
+  port: 8080
+  jsp-servlet:
+    init-parameters:
+      development: true
+spring:
+  profiles:
+    active: prod
+
+  # 初始化dispatcherServlet，默认-1未开启，0及以上为开启
+  mvc:
+    servlet:
+      load-on-startup: 1
+    view:
+      suffix: .jsp
+      prefix: /WEB-INF/page/
+logging:
+  config: classpath:config/logback-spring.xml
+
+#配置公共api接口前缀
+#api-url: /api
+#mybatis-plus:
+#  configuration:
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

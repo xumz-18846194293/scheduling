@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.dataMonitorLog.mapper.DataMonitorLogMapper">
+    <!--批量新增sys_monitor_log-->
+    <insert id="batchInsertSysMonitorLog" parameterType="java.util.List">
+        INSERT INTO GXJTW.sys_monitor_log(
+            ID,
+            INTERFACE_NAME,
+            LEVEL,
+            CONTENT,
+            PACKAGE_PATH,
+            CREATE_DATE
+        )VALUES
+        <foreach collection="list" item="item" index="index" open="" close="" separator=",">
+            (
+                #{item.id},
+                #{item.interfaceName},
+                #{item.level},
+                #{item.content},
+                #{item.packagePath},
+                #{item.createDate}
+            )
+        </foreach>
+    </insert>
+</mapper>

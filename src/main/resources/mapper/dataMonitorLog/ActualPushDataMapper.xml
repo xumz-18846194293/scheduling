@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.dataMonitorLog.mapper.ActualPushDataMapper">
+    <select id="selectActualPushData" parameterType="java.util.Map" resultType="string">
+        SELECT
+            ${dataColumn}
+        FROM
+            ${dataSource}
+        WHERE
+            #{dataColumn} IN
+        <foreach collection="ids" item="item" index="index" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

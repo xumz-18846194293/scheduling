@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.dataToGxsjsj.mapper.ArchiveEnterpriseBaseMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.dataToGxsjsj.entity.ArchiveEnterpriseBase">
+        <result column="NAME" property="name"/>
+        <result column="CREDIT_CODE" property="creditCode"/>
+        <result column="LEGAL_PERSON" property="legalPerson"/>
+        <result column="REGIST_ORG" property="registOrg"/>
+        <result column="ESTABLISH_DATE" property="establishDate"/>
+        <result column="BUSINESS_STATUS" property="businessStatus"/>
+        <result column="BUSINESS_CONTENT" property="businessContent"/>
+        <result column="INDUSTRY" property="industry"/>
+        <result column="REGIST_ADDRESS" property="registAddress"/>
+        <result column="BUSINESS_ADDRESS" property="businessAddress"/>
+        <result column="EXPIRATION_DATE" property="expirationDate"/>
+        <result column="LEGAL_PERSON_PHONE" property="legalPersonPhone"/>
+    </resultMap>
+
+    <!-- 巡游企业数据 -->
+    <insert id="pushXyComBaseInfo">
+        INSERT INTO ARCHIVE_ENTERPRISE_BASE (BUSINESS_ADDRESS, BUSINESS_CONTENT, BUSINESS_STATUS,
+                                             CREDIT_CODE, ESTABLISH_DATE, EXPIRATION_DATE,
+                                             INDUSTRY, LEGAL_PERSON, NAME,
+                                             REGIST_ADDRESS, REGIST_ORG)
+        SELECT CAST('' AS VARCHAR(200))   AS BUSINESS_ADDRESS,
+               ECONOMIC_RANGE             AS BUSINESS_CONTENT,
+               STATUS                     AS BUSINESS_STATUS,
+               CREDIT_CODE                AS CREDIT_CODE,
+               CAST(NULL AS DATE)         AS ESTABLISH_DATE,
+               END_DATE         AS EXPIRATION_DATE,
+               '巡游'                     AS INDUSTRY,
+               LEGAL                      AS LEGAL_PERSON,
+               NAME                       AS NAME,
+               OFFICE_ADDR                AS REGIST_ADDRESS,
+               CAST(NULL AS VARCHAR(100)) AS REGIST_ORG
+        FROM GXJTW.AFAB06_TAXI_OWNER
+    </insert>
+
+    <!-- 网约企业数据 -->
+    <insert id="pushWyComBaseInfo">
+        INSERT INTO ARCHIVE_ENTERPRISE_BASE (BUSINESS_ADDRESS, BUSINESS_CONTENT, BUSINESS_STATUS,
+                                             CREDIT_CODE, ESTABLISH_DATE, EXPIRATION_DATE,
+                                             INDUSTRY, LEGAL_PERSON, NAME,
+                                             REGIST_ADDRESS, REGIST_ORG,LEGAL_PERSON_PHONE)
+        SELECT ADDRESS                    AS BUSINESS_ADDRESS,
+               CAST(NULL AS VARCHAR(100)) AS BUSINESS_CONTENT,
+               STATUS                     AS BUSINESS_STATUS,
+               CREDIT_CODE                AS CREDIT_CODE,
+               CREATE_DATE                AS ESTABLISH_DATE,
+               END_DATE         AS EXPIRATION_DATE,
+               '网约'                     AS INDUSTRY,
+               LEGAL                      AS LEGAL_PERSON,
+               NAME                       AS NAME,
+               OFFICE_ADDR                AS REGIST_ADDRESS,
+               BELONG_ORG                 AS REGIST_ORG,
+               LEGAL_PHONE 				  as LEGAL_PERSON_PHONE
+        FROM GXJTW.ONLINE_CAR_HAILING_ENTERPRISE
+    </insert>
+
+    <!-- 货运企业数据 -->
+    <insert id="pushHyComBaseInfo">
+        INSERT INTO ARCHIVE_ENTERPRISE_BASE (BUSINESS_ADDRESS, BUSINESS_CONTENT, BUSINESS_STATUS,
+                                             CREDIT_CODE, ESTABLISH_DATE, EXPIRATION_DATE,
+                                             INDUSTRY, LEGAL_PERSON, NAME,
+                                             REGIST_ADDRESS, REGIST_ORG,LEGAL_PERSON_PHONE)
+        SELECT ADDRESS                    AS BUSINESS_ADDRESS,
+               BUSINESS_SCOPES            AS BUSINESS_CONTENT,
+               OPERATING_STATUS           AS BUSINESS_STATUS,
+               CREDIT_CODE                AS CREDIT_CODE,
+               CREATE_DATE                AS ESTABLISH_DATE,
+               LICENCE_END_TIME         AS EXPIRATION_DATE,
+               '货运'                     AS INDUSTRY,
+               LEGAL_NAME                 AS LEGAL_PERSON,
+               NAME                       AS NAME,
+               ADDRESS			 AS REGIST_ADDRESS,
+               CAST(NULL AS VARCHAR(100)) AS REGIST_ORG,
+               LEGAL_PHONE 				  as LEGAL_PERSON_PHONE
+        FROM GXJTW.KAAD11_FREIGHT_YEHU
+    </insert>
+
+    <!-- 客运企业数据 -->
+    <insert id="pushKyComBaseInfo">
+        INSERT INTO ARCHIVE_ENTERPRISE_BASE (BUSINESS_ADDRESS, BUSINESS_CONTENT, BUSINESS_STATUS,
+                                             CREDIT_CODE, ESTABLISH_DATE, EXPIRATION_DATE,
+                                             INDUSTRY, LEGAL_PERSON, NAME,
+                                             REGIST_ADDRESS, REGIST_ORG)
+        SELECT ADDRESS AS BUSINESS_ADDRESS,
+               BUSINESS_SCOPES            AS BUSINESS_CONTENT,
+               OPERATING_STATUS           AS BUSINESS_STATUS,
+               CREDIT_CODE                AS CREDIT_CODE,
+               CREATE_TIME                AS ESTABLISH_DATE,
+               END_DATE         AS EXPIRATION_DATE,
+               '客运'                     AS INDUSTRY,
+               LEGAL_NAME                 AS LEGAL_PERSON,
+               NAME                       AS NAME,
+               ADDRESS                    AS REGIST_ADDRESS,
+               CERT_AUTH_NAME  AS REGIST_ORG
+        FROM GXJTW.KAAD21_PASSENGER_YEHU
+    </insert>
+
+    <!-- 租赁企业数据 -->
+    <insert id="pushZlComBaseInfo">
+        INSERT INTO ARCHIVE_ENTERPRISE_BASE (BUSINESS_ADDRESS, BUSINESS_CONTENT, BUSINESS_STATUS,
+                                             CREDIT_CODE, ESTABLISH_DATE, EXPIRATION_DATE,
+                                             INDUSTRY, LEGAL_PERSON, NAME,
+                                             REGIST_ADDRESS, REGIST_ORG)
+        SELECT BUSINESS_ADDR              AS BUSINESS_ADDRESS,
+               BIZ                        AS BUSINESS_CONTENT,
+               BUSINESS_STATUS            AS BUSINESS_STATUS,
+               CREDIT_CODE                AS CREDIT_CODE,
+               BUSINESS_REG_TIME          AS ESTABLISH_DATE,
+               RECORD_END_TIME        AS EXPIRATION_DATE,
+               '租赁'                     AS INDUSTRY,
+               CORP_REPRESENTATIVE        AS LEGAL_PERSON,
+               CH_NAME                    AS NAME,
+               REG_ADDR                   AS REGIST_ADDRESS,
+               CERT_AUTH_NAME AS REGIST_ORG
+        FROM GXJTW.KAAD14_LEASE_YEHU
+    </insert>
+
+    <!-- 驾培企业数据 -->
+    <insert id="pushJpComBaseInfo">
+        INSERT INTO ARCHIVE_ENTERPRISE_BASE (BUSINESS_ADDRESS, BUSINESS_CONTENT, BUSINESS_STATUS,
+                                             CREDIT_CODE, ESTABLISH_DATE, EXPIRATION_DATE,
+                                             INDUSTRY, LEGAL_PERSON, NAME,
+                                             REGIST_ADDRESS, REGIST_ORG)
+        SELECT ADDRESS                    AS BUSINESS_ADDRESS,
+               BUSINESS_SCOPE             AS BUSINESS_CONTENT,
+               STATUS                     AS BUSINESS_STATUS,
+               CREDIT_CODE                AS CREDIT_CODE,
+               CREATE_DATE                AS ESTABLISH_DATE,
+               LICENSE_END_TIME         AS EXPIRATION_DATE,
+               '驾培'                     AS INDUSTRY,
+               LEGAL_PERSON               AS LEGAL_PERSON,
+               NAME                       AS NAME,
+               ADDRESS AS REGIST_ADDRESS,
+               CAST(NULL AS VARCHAR(100)) AS REGIST_ORG
+        FROM GXJTW.BFAA06_DRVN_TRAINN_YEHU
+    </insert>
+
+    <!-- 维修企业数据 -->
+    <insert id="pushWxComBaseInfo">
+        INSERT INTO ARCHIVE_ENTERPRISE_BASE (BUSINESS_ADDRESS, BUSINESS_CONTENT, BUSINESS_STATUS,
+                                             CREDIT_CODE, ESTABLISH_DATE, EXPIRATION_DATE,
+                                             INDUSTRY, LEGAL_PERSON, NAME,
+                                             REGIST_ADDRESS, REGIST_ORG,LEGAL_PERSON_PHONE)
+        SELECT CAST(NULL AS VARCHAR(100)) AS BUSINESS_ADDRESS,
+               BUSINESS_SCOPE             AS BUSINESS_CONTENT,
+               STATUS                     AS BUSINESS_STATUS,
+               CREDIT_CODE                AS CREDIT_CODE,
+               CREATE_TIME                AS ESTABLISH_DATE,
+               LICENCE_END_TIME        AS EXPIRATION_DATE,
+               '维修'                     AS INDUSTRY,
+               LEGAL                      AS LEGAL_PERSON,
+               NAME                       AS NAME,
+               ADDRESS                    AS REGIST_ADDRESS,
+               CAST(NULL AS VARCHAR(100)) AS REGIST_ORG,
+               LEGAL_PHONE as LEGAL_PERSON_PHONE
+        FROM GXJTW.KAAD26_REPAIR_YEHU
+    </insert>
+
+    <!-- 水运企业数据 -->
+    <insert id="pushSyComBaseInfo">
+        INSERT INTO ARCHIVE_ENTERPRISE_BASE (BUSINESS_ADDRESS, BUSINESS_CONTENT, BUSINESS_STATUS,
+                                             CREDIT_CODE, ESTABLISH_DATE, EXPIRATION_DATE,
+                                             INDUSTRY, LEGAL_PERSON, NAME,
+                                             REGIST_ADDRESS, REGIST_ORG)
+        SELECT CAST(NULL AS VARCHAR(100)) AS BUSINESS_ADDRESS,
+               CAST(NULL AS VARCHAR(100)) AS BUSINESS_CONTENT,
+               CAST(NULL AS VARCHAR(100)) AS BUSINESS_STATUS,
+               CAST(NULL AS VARCHAR(100)) AS CREDIT_CODE,
+               CAST(NULL AS DATE)         AS ESTABLISH_DATE,
+               CAST(NULL AS DATE)         AS EXPIRATION_DATE,
+               '水运'                     AS INDUSTRY,
+               CAST(NULL AS VARCHAR(100)) AS LEGAL_PERSON,
+               SHIP_OWNER                 AS NAME,
+               CAST(NULL AS VARCHAR(100)) AS REGIST_ADDRESS,
+               CAST(NULL AS VARCHAR(100)) AS REGIST_ORG
+        FROM GXJTW.AFAN04_BASIC_SHIP_SY
+    </insert>
+
+    <!-- 轨道企业数据 -->
+    <insert id="pushGdComBaseInfo">
+        INSERT INTO ARCHIVE_ENTERPRISE_BASE (BUSINESS_ADDRESS, BUSINESS_CONTENT, BUSINESS_STATUS,
+                                             CREDIT_CODE, ESTABLISH_DATE, EXPIRATION_DATE,
+                                             INDUSTRY, LEGAL_PERSON, NAME,
+                                             REGIST_ADDRESS, REGIST_ORG,LEGAL_PERSON_PHONE)
+        SELECT CAST(NULL AS VARCHAR(100)) AS BUSINESS_ADDRESS,
+               CAST(NULL AS VARCHAR(100)) AS BUSINESS_CONTENT,
+               CAST(NULL AS VARCHAR(100)) AS BUSINESS_STATUS,
+               CREDIT_CODE                AS CREDIT_CODE,
+               CREATE_TIME                AS ESTABLISH_DATE,
+               CAST(NULL AS DATE)         AS EXPIRATION_DATE,
+               '轨道'                     AS INDUSTRY,
+               LEGAL_NAME                 AS LEGAL_PERSON,
+               NAME                       AS NAME,
+               ADDRESS                    AS REGIST_ADDRESS,
+               CAST(NULL AS VARCHAR(100)) AS REGIST_ORG,
+               LEGAL_PHONE as LEGAL_PERSON_PHONE
+        FROM GXJTW.KAAD27_TRACK_YEHU
+    </insert>
+</mapper>

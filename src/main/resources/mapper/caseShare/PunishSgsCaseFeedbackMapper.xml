@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.caseShare.mapper.PunishSgsCaseFeedbackMapper">
+
+    <!-- 批量新增 -->
+    <insert id="batchInsert" parameterType="java.util.List">
+        insert into AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO_EX
+        (ID,
+        CASE_ID,
+        SGS_UPLOAD,
+        SGS_NEED_UPLOAD,
+        CREATE_TIME,
+        UPDATE_TIME) values
+        <foreach collection="list" item="item" index="index" open="" close="" separator=",">
+            (
+            GET_UUID(),
+            #{item.caseId,jdbcType=VARCHAR},
+            #{item.sgsUpload,jdbcType=INTEGER},
+            #{item.sgsNeedUpload,jdbcType=INTEGER},
+            #{item.createTime,jdbcType=DATE},
+            #{item.updateTime,jdbcType=DATE}
+            )
+        </foreach>
+    </insert>
+    <update id="batchUpdateUpdateTime" parameterType="java.util.List">
+        <foreach collection="list" item="item" index="index" open="" close="" separator=";">
+            update  AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO_EX
+            <set>
+                UPDATE_TIME =#{item.updateTime}
+            </set>
+            where CASE_ID = #{item.caseId,jdbcType=VARCHAR}
+        </foreach>
+    </update>
+</mapper>

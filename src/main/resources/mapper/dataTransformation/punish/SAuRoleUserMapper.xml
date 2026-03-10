@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.author.dao.SAuRoleUserMapper">
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.bdsoft.dataTransformation.punish.entity.SAuRoleUser">
+        <id column="RECORDID" property="id"/>
+        <result column="ROLEID" property="roleId"/>
+        <result column="USERID" property="userId"/>
+        <result column="NODEID" property="nodeId"/>
+        <result column="CREATEUSER" property="createUser"/>
+        <result column="CREATETIME" property="createTime"/>
+        <result column="UPDATEUSER" property="updateUser"/>
+        <result column="UPDATETIME" property="updateTime"/>
+    </resultMap>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.caseShare.mapper.TblCaseCommonAssignMapper">
+    <select id="getsByGxsjsj" resultType="map">
+        select
+            ASSIGN_NAME AS assignName,
+            ASSIGN_DATE AS assignDate
+        from
+            GXSJSJ.ZFXW_AJLY_DETAIL
+        where CASE_ID = #{id}
+
+    </select>
+</mapper>

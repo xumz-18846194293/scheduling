@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.sharedinterface.mapper.AfabCzPersonPhotoMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.bdsoft.sharedinterface.entity.AfabCzPersonPhoto">
+        <result column="ID" property="id" />
+        <result column="BASIC_STAFF_CZ_ID" property="basicStaffCzId" />
+        <result column="PSN" property="psn" />
+        <result column="PHOTO" property="photo" />
+        <result column="CREATE_DATE" property="createDate" />
+        <result column="UPDATE_DATE" property="updateDate" />
+        <result column="ADDOTHERTIME" property="addothertime" />
+        <result column="EDITOTHERTIME" property="editothertime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        ID, BASIC_STAFF_CZ_ID, PSN, PHOTO, CREATE_DATE, UPDATE_DATE, ADDOTHERTIME, EDITOTHERTIME
+    </sql>
+
+
+    <select id="getPhotoById" resultType="com.bdsoft.sharedinterface.model.TaxiInformationModel">
+        select
+        PEO.ID_CARD,
+        PHTOT.PHOTO
+        from
+        AFAB02_TAXI_EMPLOYEE     AS peo
+        left JOIN AFAB10_CZ_PERSON_PHOTO As phtot
+        ON
+        PEO.ID = PHTOT.BASIC_STAFF_CZ_ID
+        where
+        PEO.ID_CARD = #{idCard}
+    </select>
+
+</mapper>

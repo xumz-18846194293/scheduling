@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.dataTransformation.complaint.mapper.WfxwMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.dataTransformation.complaint.entity.Wfxw">
+            <result property="zdlbbh" column="ZDLBBH" jdbcType="VARCHAR"/>
+            <result property="fid" column="FID" jdbcType="VARCHAR"/>
+            <result property="lbbm" column="LBBM" jdbcType="VARCHAR"/>
+            <result property="lbmc" column="LBMC" jdbcType="VARCHAR"/>
+            <result property="lbms" column="LBMS" jdbcType="VARCHAR"/>
+            <result property="zt" column="ZT" jdbcType="VARCHAR"/>
+            <result property="czrybh" column="CZRYBH" jdbcType="VARCHAR"/>
+            <result property="czsj" column="CZSJ" jdbcType="VARCHAR"/>
+            <result property="ztbz" column="ZTBZ" jdbcType="VARCHAR"/>
+            <result property="tbbz" column="TBBZ" jdbcType="VARCHAR"/>
+            <result property="zdzt" column="ZDZT" jdbcType="VARCHAR"/>
+            <result property="mbgs" column="MBGS" jdbcType="VARCHAR"/>
+            <result property="blmb" column="BLMB" jdbcType="VARCHAR"/>
+            <result property="descId" column="DESC_ID" jdbcType="VARCHAR"/>
+            <result property="bh" column="BH" jdbcType="VARCHAR"/>
+            <result property="pbh" column="PBH" jdbcType="VARCHAR"/>
+            <result property="lbjc" column="LBJC" jdbcType="VARCHAR"/>
+            <result property="lbxz" column="LBXZ" jdbcType="VARCHAR"/>
+            <result property="bz" column="BZ" jdbcType="VARCHAR"/>
+            <result property="newBm" column="NEW_BM" jdbcType="VARCHAR"/>
+            <result property="wfxwCode" column="WFXW_CODE" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ZDLBBH,FID,LBBM,
+        LBMC,LBMS,ZT,
+        CZRYBH,CZSJ,ZTBZ,
+        TBBZ,ZDZT,MBGS,
+        BLMB,DESC_ID,BH,
+        PBH,LBJC,LBXZ,
+        BZ,NEW_BM,WFXW_CODE
+    </sql>
+</mapper>

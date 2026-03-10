@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.bigScreenExtract.ajsl.mapper.DpAjslRzdzbbMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.bigScreenExtract.ajsl.entity.DpAjslRzdzbb">
+        <id property="id" column="ID" jdbcType="BIGINT"/>
+        <result property="tsajl" column="TSAJL" jdbcType="INTEGER"/>
+        <result property="jbajl" column="JBAJL" jdbcType="INTEGER"/>
+        <result property="wsjcl" column="WSJCL" jdbcType="INTEGER"/>
+        <result property="fxczfl" column="FXCZFL" jdbcType="INTEGER"/>
+        <result property="mtbgl" column="MTBGL" jdbcType="INTEGER"/>
+        <result property="qtajlyl" column="QTAJLYL" jdbcType="INTEGER"/>
+        <result property="ajyjl" column="AJYJL" jdbcType="INTEGER"/>
+        <result property="yzbjcgzrl" column="YZBJCGZRL" jdbcType="INTEGER"/>
+        <result property="bjsysgljzrl" column="BJSYSGLJZRL" jdbcType="INTEGER"/>
+        <result property="lyjzrl" column="LYJZRL" jdbcType="INTEGER"/>
+        <result property="gjbwzdzrl" column="GJBWZDZRL" jdbcType="INTEGER"/>
+        <result property="sdglfjzrl" column="SDGLFJZRL" jdbcType="INTEGER"/>
+        <result property="sdjtjzrl" column="SDJTJZRL" jdbcType="INTEGER"/>
+        <result property="gdyydwyjl" column="GDYYDWYJL" jdbcType="INTEGER"/>
+        <result property="gdjtsssbglcl" column="GDJTSSSBGLCL" jdbcType="INTEGER"/>
+        <result property="ggjtsssbglcl" column="GGJTSSSBGLCL" jdbcType="INTEGER"/>
+        <result property="gjjtjcl" column="GJJTJCL" jdbcType="INTEGER"/>
+        <result property="gjbjcgzrl" column="GJBJCGZRL" jdbcType="INTEGER"/>
+        <result property="fgssbl" column="FGSSBL" jdbcType="INTEGER"/>
+        <result property="gljscyjl" column="GLJSCYJL" jdbcType="INTEGER"/>
+        <result property="zfjbl" column="ZFJBL" jdbcType="INTEGER"/>
+        <result property="ajycl" column="AJYCL" jdbcType="INTEGER"/>
+        <result property="xzjgycl" column="XZJGYCL" jdbcType="INTEGER"/>
+        <result property="sfjgycl" column="SFJGYCL" jdbcType="INTEGER"/>
+        <result property="jcjgycl" column="JCJGYCL" jdbcType="INTEGER"/>
+        <result property="jcajl" column="JCAJL" jdbcType="INTEGER"/>
+        <result property="jycxajl" column="JYCXAJL" jdbcType="INTEGER"/>
+        <result property="ptcxajl" column="PTCXAJL" jdbcType="INTEGER"/>
+        <result property="tzcxajl" column="TZCXAJL" jdbcType="INTEGER"/>
+        <result property="jttlcxajl" column="JTTLCXAJL" jdbcType="INTEGER"/>
+        <result property="ysqqzzxcxajl" column="YSQQZZXCXAJL" jdbcType="INTEGER"/>
+        <result property="cqxxdjbccsajl" column="CQXXDJBCCSAJL" jdbcType="INTEGER"/>
+        <result property="cqqzcsajl" column="CQQZCSAJL" jdbcType="INTEGER"/>
+        <result property="xzcfajsl" column="XZCFAJSL" jdbcType="INTEGER"/>
+        <result property="wcfajl" column="WCFAJL" jdbcType="INTEGER"/>
+        <result property="bylal" column="BYLAL" jdbcType="INTEGER"/>
+        <result property="zzdcajl" column="ZZDCAJL" jdbcType="INTEGER"/>
+        <result property="byxzcfajl" column="BYXZCFAJL" jdbcType="INTEGER"/>
+        <result property="cxajl" column="CXAJL" jdbcType="INTEGER"/>
+        <result property="jzlgzhgzhgajl" column="JZLGZHGZHGAJL" jdbcType="INTEGER"/>
+        <result property="lrdjjdl" column="LRDJJDL" jdbcType="INTEGER"/>
+        <result property="lajdl" column="LAJDL" jdbcType="INTEGER"/>
+        <result property="ajdcjdl" column="AJDCJDL" jdbcType="INTEGER"/>
+        <result property="scjdjdl" column="SCJDJDL" jdbcType="INTEGER"/>
+        <result property="ajbjjdl" column="AJBJJDL" jdbcType="INTEGER"/>
+        <result property="sdzxjdl" column="SDZXJDL" jdbcType="INTEGER"/>
+        <result property="jajdl" column="JAJDL" jdbcType="INTEGER"/>
+        <result property="ajgdjdl" column="AJGDJDL" jdbcType="INTEGER"/>
+        <result property="fkl" column="FKL" jdbcType="INTEGER"/>
+        <result property="jgl" column="JGL" jdbcType="INTEGER"/>
+        <result property="tbppl" column="TBPPL" jdbcType="INTEGER"/>
+        <result property="mswfsdl" column="MSWFSDL" jdbcType="INTEGER"/>
+        <result property="msffcwl" column="MSFFCWL" jdbcType="INTEGER"/>
+        <result property="zkxkzjl" column="ZKXKZJL" jdbcType="INTEGER"/>
+        <result property="jdzzdjl" column="JDZZDJL" jdbcType="INTEGER"/>
+        <result property="dxxkzjl" column="DXXKZJL" jdbcType="INTEGER"/>
+        <result property="xzkzjyhdl" column="XZKZJYHDL" jdbcType="INTEGER"/>
+        <result property="zltctyl" column="ZLTCTYL" jdbcType="INTEGER"/>
+        <result property="xzcyl" column="XZCYL" jdbcType="INTEGER"/>
+        <result property="zlgbl" column="ZLGBL" jdbcType="INTEGER"/>
+        <result property="qtcffsl" column="QTCFFSL" jdbcType="INTEGER"/>
+        <result property="cjsj" column="CJSJ" jdbcType="TIMESTAMP"/>
+        <result property="gxsj" column="GXSJ" jdbcType="TIMESTAMP"/>
+        <result property="nyr" column="NYR" jdbcType="VARCHAR"/>
+        <result property="zdid" column="ZDID" jdbcType="VARCHAR"/>
+        <result property="zd" column="ZD" jdbcType="VARCHAR"/>
+        <result property="sjjbl" column="SJJBL" jdbcType="INTEGER"/>
+        <result property="jbtsl" column="JBTSL" jdbcType="INTEGER"/>
+        <result property="zccfl" column="ZCCFL" jdbcType="INTEGER"/>
+        <result property="bycfl" column="BYCFL" jdbcType="INTEGER"/>
+        <result property="ysl" column="YSL" jdbcType="INTEGER"/>
+        <result property="bcdcl" column="BCDCL" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID
+        ,TSAJL,JBAJL,
+        WSJCL,FXCZFL,MTBGL,
+        QTAJLYL,AJYJL,YZBJCGZRL,
+        BJSYSGLJZRL,LYJZRL,GJBWZDZRL,
+        SDGLFJZRL,SDJTJZRL,GDYYDWYJL,
+        GDJTSSSBGLCL,GGJTSSSBGLCL,GJJTJCL,
+        GJBJCGZRL,FGSSBL,GLJSCYJL,
+        ZFJBL,AJYCL,XZJGYCL,
+        SFJGYCL,JCJGYCL,JCAJL,
+        JYCXAJL,PTCXAJL,TZCXAJL,
+        JTTLCXAJL,YSQQZZXCXAJL,CQXXDJBCCSAJL,
+        CQQZCSAJL,XZCFAJSL,WCFAJL,
+        BYLAL,ZZDCAJL,BYXZCFAJL,
+        CXAJL,JZLGZHGZHGAJL,LRDJJDL,
+        LAJDL,AJDCJDL,SCJDJDL,
+        AJBJJDL,SDZXJDL,JAJDL,
+        AJGDJDL,FKL,JGL,
+        TBPPL,MSWFSDL,MSFFCWL,
+        ZKXKZJL,JDZZDJL,DXXKZJL,
+        XZKZJYHDL,ZLTCTYL,XZCYL,
+        ZLGBL,QTCFFSL,CJSJ,
+        GXSJ,NYR,ZDID,
+        ZD,SJJBL,JBTSL,
+        ZCCFL,BYCFL,YSL,
+        BCDCL
+    </sql>
+
+    <delete id="deleteAjslRzdzbb" parameterType="java.util.HashMap">
+        DELETE
+        FROM AP_DEV_JTW_DATA_ANALYSIS.DP_AJSL_RZDZBB
+        WHERE NYR &gt;= #{startTime}
+          AND NYR &lt;= #{endTime}
+    </delete>
+
+    <insert id="getsetAjslRzdzbb" parameterType="java.util.HashMap">
+        INSERT
+        INTO DP_AJSL_RZDZBB
+        (NYR,
+         ZDID,
+         ZD,
+         CJSJ,
+         GXSJ,
+         TSAJL,
+         JBAJL,
+         WSJCL,
+         FXCZFL,
+         MTBGL,
+         QTAJLYL,
+         AJYJL,
+         YZBJCGZRL,
+         BJSYSGLJZRL,
+         LYJZRL,
+         GJBWZDZRL,
+         SDGLFJZRL,
+         SDJTJZRL,
+         GDYYDWYJL,
+         GDJTSSSBGLCL,
+         GGJTSSSBGLCL,
+         GJJTJCL,
+         GJBJCGZRL,
+         FGSSBL,
+         GLJSCYJL,
+         ZFJBL,
+         AJYCL,
+         XZJGYCL,
+         SFJGYCL,
+         JCJGYCL,
+         JCAJL,
+         JYCXAJL,
+         PTCXAJL,
+         TZCXAJL,
+         JTTLCXAJL,
+         YSQQZZXCXAJL,
+         CQXXDJBCCSAJL,
+         CQQZCSAJL,
+         XZCFAJSL,
+         WCFAJL,
+         BYLAL,
+         ZZDCAJL,
+         BYXZCFAJL,
+         CXAJL,
+         JZLGZHGZHGAJL,
+         LRDJJDL,
+         LAJDL,
+         AJDCJDL,
+         SCJDJDL,
+         AJBJJDL,
+         SDZXJDL,
+         JAJDL,
+         AJGDJDL,
+         FKL,
+         JGL,
+         TBPPL,
+         MSWFSDL,
+         MSFFCWL,
+         ZKXKZJL,
+         JDZZDJL,
+         DXXKZJL,
+         XZKZJYHDL,
+         ZLTCTYL,
+         XZCYL,
+         ZLGBL,
+         QTCFFSL,
+         ZCCFL,
+         BYCFL,
+         YSL,
+         BCDCL)
+        SELECT DATE_ZD.NYR,
+               DATE_ZD.ZDID    AS ZDID,
+               DATE_ZD.ZDMC    AS ZD,
+               NOW()           as CJSJ,
+               NOW()           as GXSJ,
+               TSAJL,
+               JBAJL,
+               WSJCL,
+               FXCZFL,
+               MTBGL,
+               QTAJLYL,
+               AJYJL,
+               YZBJCGZRL,
+               BJSYSGLJZRL,
+               LYJZRL,
+               GJBWZDZRL,
+               SDGLFJZRL,
+               SDJTJZRL,
+               GDYYDWYJL,
+               GDJTSSSBGLCL,
+               GGJTSSSBGLCL,
+               GJJTJCL,
+               GJBJCGZRL,
+               FGSSBL,
+               GLJSCYJL,
+               ZFJBL,
+               AJYCL,
+               XZJGYCL,
+               SFJGYCL,
+               JCJGYCL,
+               JCAJL,
+               JYCXAJL,
+               PTCXAJL,
+               TZCXAJL,
+               JTTLCXAJL,
+               YSQQZZXCXAJL,
+               CQXXDJBCCSAJL,
+               CQQZCSAJL,
+               XZCFAJSL        as XZCFAJSL,
+               (BYLAL +
+                ZZDCAJL +
+                BYXZCFAJL +
+                CXAJL +
+                JZLGZHGZHGAJL) AS WCFAJL,
+               BYLAL,
+               ZZDCAJL,
+               BYXZCFAJL,
+               CXAJL,
+               JZLGZHGZHGAJL,
+               LRDJJDL,
+               LAJDL,
+               AJDCJDL,
+               SCJDJDL,
+               AJBJJDL,
+               SDZXJDL,
+               JAJDL,
+               AJGDJDL,
+               FKL,
+               JGL,
+               TBPPL,
+               MSWFSDL,
+               MSFFCWL,
+               ZKXKZJL,
+               JDZZDJL,
+               DXXKZJL,
+               XZKZJYHDL,
+               ZLTCTYL,
+               XZCYL,
+               ZLGBL,
+               QTCFFSL,
+               ZCCFL,
+               BYCFL,
+               YSL,
+               BCDCL
+        FROM (
+                 select NYR      as NYR,
+                        NODEID   AS ZDID,
+                        NODENAME AS ZDMC
+                 from (
+                          SELECT TO_CHAR(DATE_DAY, 'YYYY-MM-DD') as NYR
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.PT_BASE_CALENDAR
+                          WHERE TO_CHAR(DATE_DAY, 'YYYYMMDD') &gt;= #{startTime}
+                            AND TO_CHAR(DATE_DAY, 'YYYYMMDD') &lt;= #{endTime}
+                      ),
+                      (
+                          select NODEID,
+                                 NODENAME
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.s_treenode
+                          WHERE DESCRIPTION IS NOT NULL
+                          GROUP BY NODEID,
+                                   NODENAME
+                          union
+
+                          select '1' as NODEID, '没有支队' as NODENAME
+                          union
+
+                          select '119' as NODEID, '执法总队' as NODENAME
+                          union
+
+                          select '124' as NODEID, '案件审理处' as NODENAME
+                      )
+                 ORDER BY NYR,
+                          NODEID
+             ) DATE_ZD
+                 LEFT JOIN
+             (
+                 SELECT SUM(CASE WHEN case_source_code = 'TSAJ' then 1 else 0 end)                       as TSAJL,
+                        SUM(CASE WHEN case_source_code = 'JBAJ' then 1 else 0 end)                       as JBAJL,
+                        SUM(CASE WHEN case_source_code = 'WSJC' then 1 else 0 end)                       as WSJCL,
+                        SUM(CASE WHEN case_source_code = 'FXCZF' then 1 else 0 end)                      as FXCZFL,
+                        SUM(CASE WHEN case_source_code = 'MTBG' then 1 else 0 end)                       as MTBGL,
+                        SUM(CASE WHEN case_source_code = 'QTLY' then 1 else 0 end)                       as QTAJLYL,
+                        SUM(CASE WHEN case_source_code = 'YJAJ' then 1 else 0 end)                       as AJYJL,
+                        SUM(CASE
+                                WHEN case_source_code = 'YJAJ' and case_source_code2 = 'BJCGZR' then 1
+                                else 0 end)                                                              as YZBJCGZRL,
+                        SUM(CASE
+                                WHEN case_source_code = 'YJAJ' and case_source_code2 = 'BJSYSGLJZR' then 1
+                                else 0 end)                                                              as BJSYSGLJZRL,
+                        SUM(CASE
+                                WHEN case_source_code = 'YJAJ' and case_source_code2 = 'LYJZR' then 1
+                                else 0 end)                                                              as LYJZRL,
+                        SUM(CASE
+                                WHEN case_source_code = 'YJAJ' and case_source_code2 = 'GJBWZDZR' then 1
+                                else 0 end)                                                              as GJBWZDZRL,
+                        SUM(CASE
+                                WHEN case_source_code = 'YJAJ' and case_source_code2 = 'SDGLFJZR' then 1
+                                else 0 end)                                                              as SDGLFJZRL,
+                        SUM(CASE
+                                WHEN case_source_code = 'YJAJ' and case_source_code2 = 'SDJTJZR' then 1
+                                else 0 end)                                                              as SDJTJZRL,
+                        SUM(CASE
+                                WHEN case_source_code = 'YJAJ' and case_source_code2 = 'GDYYDWYJ' then 1
+                                else 0 end)                                                              as GDYYDWYJL,
+                        SUM(CASE
+                                WHEN case_source_code = 'YJAJ' and case_source_code2 = 'GDJTYYGLC' then 1
+                                else 0 end)                                                              as GDJTSSSBGLCL,
+                        SUM(CASE
+                                WHEN case_source_code = 'YJAJ' and case_source_code2 = 'GGJTSSSBGLC' then 1
+                                else 0 end)                                                              as GGJTSSSBGLCL,
+                        SUM(CASE
+                                WHEN case_source_code = 'YJAJ' and case_source_code2 = 'GJJTJC' then 1
+                                else 0 end)                                                              as GJJTJCL,
+                        SUM(CASE
+                                WHEN case_source_code = 'YJAJ' and case_source_code2 = 'BJCGZR2' then 1
+                                else 0 end)                                                              as GJBJCGZRL,
+                        SUM(CASE
+                                WHEN case_source_code = 'YJAJ' and case_source_code2 = 'FGSSB' then 1
+                                else 0 end)                                                              as FGSSBL,
+                        SUM(CASE
+                                WHEN case_source_code = 'YJAJ' and case_source_code2 = 'GLJSCYJ' then 1
+                                else 0 end)                                                              as GLJSCYJL,
+                        SUM(CASE WHEN case_source_code = 'LDJB' then 1 else 0 end)                       as ZFJBL,
+                        SUM(CASE WHEN case_source_code = 'AJYC' then 1 else 0 end)                       as AJYCL,
+                        SUM(CASE
+                                WHEN case_source_code = 'AJYC' and case_source_code2 = 'XZJGYC' then 1
+                                else 0 end)                                                              as XZJGYCL,
+                        SUM(CASE
+                                WHEN case_source_code = 'AJYC' and case_source_code2 = 'SFJGYC' then 1
+                                else 0 end)                                                              as SFJGYCL,
+                        SUM(CASE
+                                WHEN case_source_code = 'AJYC' and case_source_code2 = 'JCJGYC' then 1
+                                else 0 end)                                                              as JCJGYCL,
+                        SUM(CASE WHEN case_source_code = 'LDJB' then 1 else 0 end)                       as SJJBL,
+                        SUM(CASE
+                                WHEN (case_source_code = 'TSAJ' or case_source_code = 'JBAJ'
+                                    ) then 1
+                                else 0 end)                                                              as JBTSL,
+                        SUM(CASE WHEN case_source_code = 'JCAJ' then 1 else 0 end)                       as JCAJL,
+                        SUM(CASE WHEN case_type_code = 'SIMPLE_FLOW' then 1 else 0 end)                  as JYCXAJL,
+                        SUM(CASE WHEN case_type_code = 'GENERAL_FLOW' then 1 else 0 end)                 as PTCXAJL,
+                        SUM(CASE WHEN hear_code = '03' then 1 else 0 end)                                as TZCXAJL,
+                        SUM(CASE WHEN is_discuss = '1' then 1 else 0 end)                                as JTTLCXAJL,
+                        SUM(CASE
+                                WHEN (withhold_type_code like '%02%' or withhold_type_code like '%03%'
+                                    ) then 1
+                                else 0 end)                                                              as YSQQZZXCXAJL,
+                        SUM(CASE WHEN SFZCCF = '1' then 1 else 0 end)                                    as WCFAJL,
+                        SUM(CASE WHEN withhold_type_code like '%00%' then 1 else 0 end)                  as CQXXDJBCCSAJL,
+                        SUM(CASE WHEN SFCQQZCS = '1' then 1 else 0 end)                                  as CQQZCSAJL,
+                        SUM(
+                                CASE WHEN PUNISH_WAY is not null and PUNISH_WAY != '' then 1 else 0 end) as XZCFAJSL,
+                        SUM(CASE WHEN case_result_code LIKE '%BYLA%' then 1 else 0 end)                  as BYLAL,
+                        SUM(CASE WHEN case_result_code LIKE '%YS%' then 1 else 0 end)                    as ZZDCAJL,
+                        SUM(CASE WHEN case_result = '不予处罚结案' then 1 else 0 end)                                    as BYXZCFAJL,
+                        SUM(CASE WHEN case_result_code LIKE '%XA%' then 1 else 0 end)                    as CXAJL,
+                        SUM(CASE WHEN SFJZLZGHG = '1' then 1 else 0 end)                                 as JZLGZHGZHGAJL,
+                        SUM(CASE WHEN ajztbm = 'LRDJ' then 1 else 0 end)                                 as LRDJJDL,
+                        SUM(CASE WHEN ajztbm = 'LASP' then 1 else 0 end)                                 as LAJDL,
+                        SUM(CASE WHEN ajztbm = 'DCQZ' then 1 else 0 end)                                 as AJDCJDL,
+                        SUM(CASE WHEN ajztbm = 'SCJD' then 1 else 0 end)                                 as SCJDJDL,
+                        SUM(CASE WHEN ajztbm = 'BJ' then 1 else 0 end)                                   as AJBJJDL,
+                        SUM(CASE WHEN ajztbm = 'SDZX' then 1 else 0 end)                                 as SDZXJDL,
+                        SUM(CASE WHEN ajztbm = 'JABG' then 1 else 0 end)                                 as JAJDL,
+                        SUM(CASE WHEN ajztbm = 'GD' then 1 else 0 end)                                   as AJGDJDL,
+                        SUM(CASE WHEN PUNISH_WAY LIKE '%罚款%' then 1 else 0 end)                          as FKL,
+                        SUM(CASE
+                                WHEN PUNISH_WAY LIKE '%警告%' and PUNISH_WAY NOT LIKE '%罚没%' and
+                                     PUNISH_WAY NOT LIKE '%罚款%' then 1
+                                else 0 end)                                                              as JGL,
+                        SUM(CASE WHEN PUNISH_WAY = '%批评%' then 1 else 0 end)                             as TBPPL,
+                        SUM(CASE WHEN PUNISH_WAY = '%所得%' then 1 else 0 end)                             as MSWFSDL,
+                        SUM(CASE WHEN PUNISH_WAY = '罚没,' then 1 else 0 end)                              as MSFFCWL,
+                        SUM(CASE WHEN PUNISH_WAY = '%暂扣%' then 1 else 0 end)                             as ZKXKZJL,
+                        SUM(CASE WHEN PUNISH_WAY = '%等级%' then 1 else 0 end)                             as JDZZDJL,
+                        SUM(CASE WHEN PUNISH_WAY = '%吊销%' then 1 else 0 end)                             as DXXKZJL,
+                        SUM(CASE WHEN PUNISH_WAY = '%责令整改%' then 1 else 0 end)                           as XZKZJYHDL,
+                        SUM(CASE WHEN PUNISH_WAY = '%责令停止违法经营%' then 1 else 0 end)                       as ZLTCTYL,
+                        SUM(CASE WHEN PUNISH_WAY = '%限制从业%' then 1 else 0 end)                           as XZCYL,
+                        SUM(CASE WHEN PUNISH_WAY = '%责令停止违法经营%' then 1 else 0 end)                       as ZLGBL,
+                        SUM(CASE
+                                WHEN PUNISH_WAY = '%表扬%' or PUNISH_WAY like '%正常%' then 1
+                                else 0 end)                                                              as QTCFFSL,
+                        SUM(CASE WHEN SFZCCF = '1' then 1 else 0 end)                                    as ZCCFL,
+                        SUM(CASE WHEN SFZCCF = '0' then 1 else 0 end)                                    as BYCFL,
+                        SUM(CASE WHEN case_source_code = 'AJYC' then 1 else 0 end)                       as YSL,
+                        SUM(CASE WHEN SFJBCDCZCCF = '1' then 1 else 0 end)                               as BCDCL,
+
+                        NYR,
+                        enforce_organ_id                                                                 as ZDID,
+                        enforce_organ_name                                                               as ZD
+                 FROM (
+                          select *,
+                                 concat(substring(TO_CHAR(register_time), 0, 4), '-',
+                                        substring(TO_CHAR(register_time), 5, 2), '-',
+                                        substring(TO_CHAR(register_time), 7, 2)) as NYR
+                          from AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                          WHERE substring(register_time, 0, 8) &gt;= #{startTime}
+                            AND substring(register_time, 0, 8) &lt;= #{endTime}
+                      )
+                 GROUP BY NYR,
+                          enforce_organ_id,
+                          enforce_organ_name
+             ) DATA_RESULT
+             ON
+                     DATE_ZD.NYR = DATA_RESULT.NYR
+                     AND DATE_ZD.ZDID = DATA_RESULT.ZDID
+    </insert>
+
+</mapper>

@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.caseShare.mapper.TblCaseSimpleStaffMapper">
+    <!-- 老处罚系统simple_staff查询 -->
+    <sql id="select_simple_staff_old">
+        SELECT GET_UUID()  AS id,
+               CASE_ID_GX  AS caseId,
+               ''          AS identityId,
+               OFFICE_NAME AS officeName,
+               CARD_CODE   AS cardCode,
+               SUBJECT_ID  AS subjectId,
+               now()       AS updateDate,
+               '1'         AS updateFlag,
+               1           AS infoSource,
+               'DMQZJ'     AS sourceCode
+        FROM (SELECT b.case_num             AS CASE_ID_GX,
+                     b.enforce_people1_id   AS IDENTITY_ID,
+                     b.enforce_people1_name AS OFFICE_NAME,
+                     b.enforce_people1_code AS CARD_CODE,
+                     NULL                   AS SUBJECT_ID
+              FROM punish_case_info b
+              WHERE b.case_type_code = 'SIMPLE_FLOW'
+                AND b.sys_code = 'OLD_CF'
+                AND b.PUNIS_MONEY = 0
+                AND b.AJZTBM IN ('JABG', 'GD', 'BJ')
+                AND b.CASE_SOURCE_CODE = 'JCAJ'
+                AND len(b.case_close_time) &gt;= 8
+                AND LEFT ( b.case_close_time
+                  , 8 ) &gt;= '20221027'
+              UNION
+              SELECT
+                  b.case_num AS CASE_ID_GX, b.enforce_people2_id AS IDENTITY_ID, b.enforce_people2_name AS OFFICE_NAME, b.enforce_people2_code AS CARD_CODE, NULL AS SUBJECT_ID
+              FROM
+                  punish_case_info b
+              WHERE
+                  b.case_type_code = 'SIMPLE_FLOW'
+                AND b.sys_code = 'OLD_CF'
+                AND b.PUNIS_MONEY = 0
+                AND b.AJZTBM IN ( 'JABG'
+                  , 'GD'
+                  , 'BJ' )
+                AND b.CASE_SOURCE_CODE = 'JCAJ'
+                AND len ( b.case_close_time ) &gt;= 8
+                AND LEFT ( b.case_close_time
+                  , 8 ) &gt;= '20221212')
+    </sql>
+
+    <!-- 新系统simple_staff查询 -->
+    <sql id="select_simple_staff">
+        SELECT GET_UUID()  AS id,
+               CASE_ID_GX  AS caseId,
+               IDENTITY_ID AS identityId,
+               OFFICE_NAME AS officeName,
+               CARD_CODE   AS cardCode,
+               SUBJECT_ID  AS subjectId,
+               now()       AS updateDate,
+               '1'         AS updateFlag,
+               3           AS infoSource,
+               'DMQZJ'     AS sourceCode
+        FROM (SELECT b.BDBH                 AS CASE_ID_GX,
+                     b.enforce_people1_id   AS IDENTITY_ID,
+                     b.enforce_people1_name AS OFFICE_NAME,
+                     c.ZFZH                 AS CARD_CODE,
+                     NULL                   AS SUBJECT_ID,
+                     b.SYS_CODE             AS SYS_CODE
+              FROM punish_case_info b
+                       LEFT JOIN "ZFRYXGXXSJ"."ZFRY_JBXX" @LINKS c
+              ON b.enforce_people1_id = c.YHID
+              WHERE
+                  b.case_type_code = 'SIMPLE_FLOW'
+                AND b.case_result_code IN ( 'CFJA'
+                  , 'JABG'
+                  , 'GD' )
+                AND b.AJZTBM IN ( 'JABG'
+                  , 'GD'
+                  , 'BJ' )
+                AND b.sys_code = 'ZFXTBAXT'
+              UNION
+              SELECT
+                  b.BDBH AS CASE_ID_GX, b.enforce_people2_id AS IDENTITY_ID, b.enforce_people2_name AS OFFICE_NAME, c.ZFZH AS CARD_CODE, NULL AS SUBJECT_ID, b.SYS_CODE AS SYS_CODE
+              FROM
+                  punish_case_info b
+                  LEFT JOIN "ZFRYXGXXSJ"."ZFRY_JBXX" @LINKS c
+              ON b.enforce_people2_id = c.YHID
+              WHERE
+                  b.case_type_code = 'SIMPLE_FLOW'
+                AND b.case_result_code IN ( 'CFJA'
+                  , 'JABG'
+                  , 'GD' )
+                AND b.AJZTBM IN ( 'JABG'
+                  , 'GD'
+                  , 'BJ' )
+                AND b.sys_code = 'ZFXTBAXT')
+    </sql>
+
+    <!--网约车系统查询-->
+    <sql id="select_simple_staff_wyc">
+        SELECT GET_UUID()  AS id,
+               CASE_ID_GX  AS caseId,
+               IDENTITY_ID AS identityId,
+               OFFICE_NAME AS officeName,
+               CARD_CODE   AS cardCode,
+               SUBJECT_ID  AS subjectId,
+               now()       AS updateDate,
+               '1'         AS updateFlag,
+               2           AS infoSource,
+               'DMQZJ'     AS sourceCode
+        FROM (SELECT b.BDBH                 AS CASE_ID_GX,
+                     b.enforce_people1_id   AS IDENTITY_ID,
+                     b.enforce_people1_name AS OFFICE_NAME,
+                     c.ZFZH                 AS CARD_CODE,
+                     NULL                   AS SUBJECT_ID,
+                     b.SYS_CODE             AS SYS_CODE
+              FROM punish_case_info b
+                       LEFT JOIN "ZFRYXGXXSJ"."ZFRY_JBXX" @LINKS c
+              ON b.enforce_people1_id = c.ZFZH
+              WHERE
+                  b.case_type_code = 'SIMPLE_FLOW'
+                AND b.case_result_code IN ( 'CFJA'
+                  , 'JABG'
+                  , 'GD' )
+                AND b.AJZTBM IN ( 'JABG'
+                  , 'GD'
+                  , 'BJ' )
+                AND b.sys_code = 'WLYYCZQCJGFWXT'
+              UNION
+              SELECT
+                  b.BDBH AS CASE_ID_GX, b.enforce_people2_id AS IDENTITY_ID, b.enforce_people2_name AS OFFICE_NAME, c.ZFZH AS CARD_CODE, NULL AS SUBJECT_ID, b.SYS_CODE AS SYS_CODE
+              FROM
+                  punish_case_info b
+                  LEFT JOIN "ZFRYXGXXSJ"."ZFRY_JBXX" @LINKS c
+              ON b.enforce_people2_id = c.ZFZH
+              WHERE
+                  b.case_type_code = 'SIMPLE_FLOW'
+                AND b.case_result_code IN ( 'CFJA'
+                  , 'JABG'
+                  , 'GD' )
+                AND b.AJZTBM IN ( 'JABG'
+                  , 'GD'
+                  , 'BJ' )
+                AND b.sys_code = 'WLYYCZQCJGFWXT')
+    </sql>
+
+    <!--查询老系统simple_staff上传失败的数据-->
+    <select id="selectUpdateSimpleStaffOld" resultType="com.bdsoft.caseShare.entity.sfj.TblCaseSimpleStaff"
+            parameterType="java.util.List">
+        <include refid="select_simple_staff_old"></include>
+        <where>
+            <include refid="update_condition_old"></include>
+        </where>
+    </select>
+
+    <!--查询老系统simple_staff新增数据-->
+    <select id="selectInsertSimpleStaffOld" resultType="com.bdsoft.caseShare.entity.sfj.TblCaseSimpleStaff"
+            parameterType="java.util.List">
+        <include refid="select_simple_staff_old"></include>
+        <where>
+            <include refid="insert_condition_old"></include>
+        </where>
+    </select>
+
+    <!--根据失败的case_id查询新系统simple_staff的数据-->
+    <select id="selectUpdateSimpleStaff" resultType="com.bdsoft.caseShare.entity.sfj.TblCaseSimpleStaff"
+            parameterType="java.util.List">
+        <include refid="select_simple_staff"></include>
+        <where>
+            <include refid="update_condition"></include>
+        </where>
+    </select>
+
+    <!--查询新系统simple_staff新增数据-->
+    <select id="selectInsertSimpleStaff" resultType="com.bdsoft.caseShare.entity.sfj.TblCaseSimpleStaff"
+            parameterType="java.util.List">
+        <include refid="select_simple_staff"></include>
+        <where>
+            <include refid="insert_condition"></include>
+        </where>
+    </select>
+
+    <!--根据失败的case_id查询网约车系统simple_staff的数据-->
+    <select id="selectUpdateSimpleStaffWyc" resultType="com.bdsoft.caseShare.entity.sfj.TblCaseSimpleStaff"
+            parameterType="java.util.List">
+        <include refid="select_simple_staff_wyc"></include>
+        <where>
+            <include refid="update_condition_wyc"></include>
+        </where>
+    </select>
+
+    <!--查询网约车系统simple_staff新增数据-->
+    <select id="selectInsertSimpleStaffWyc" resultType="com.bdsoft.caseShare.entity.sfj.TblCaseSimpleStaff"
+            parameterType="java.util.List">
+        <include refid="select_simple_staff_wyc"></include>
+        <where>
+            <include refid="insert_condition_wyc"></include>
+        </where>
+    </select>
+
+    <!--批量新增tbl_case_simple_staff-->
+    <insert id="batchInsertSimpleStaff" parameterType="java.util.List">
+        INSERT INTO GXZFZD.TBL_CASE_SIMPLE_STAFF(
+        ID,
+        CASE_ID,
+        IDENTITY_ID,
+        OFFICE_NAME,
+        CARD_CODE,
+        SUBJECT_ID,
+        UPDATE_DATE,
+        UPDATE_FLAG,
+        INFO_SOURCE,
+        SOURCE_CODE,
+        IS_DELETE
+        )VALUES
+        <foreach collection="list" item="item" index="index" open="" close="" separator=",">
+            (
+            #{item.id},
+            #{item.caseId},
+            #{item.identityId},
+            #{item.officeName},
+            #{item.cardCode},
+            #{item.subjectId},
+            #{item.updateDate},
+            #{item.updateFlag},
+            #{item.infoSource},
+            #{item.sourceCode},
+            #{item.isDelete}
+            )
+        </foreach>
+    </insert>
+
+    <!--批量删除tbl_case_simple_staff-->
+    <update id="batchDeleteSimpleStaff" parameterType="java.util.List">
+        DELETE FROM GXZFZD.TBL_CASE_SIMPLE_STAFF
+        <where>
+            <include refid="delete_condition"></include>
+        </where>
+    </update>
+
+    <!-- 老处罚系统：查询失败案件条件 -->
+    <sql id="update_condition_old">
+        <!--案件ID-->
+        <if test='list != null and list != ""'>
+            and CASE_ID_GX in
+            <foreach collection="list" item="item" index="index" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+    </sql>
+
+    <!-- 新系统：查询失败案件条件 -->
+    <sql id="update_condition">
+        <!--案件ID-->
+        <if test='list != null and list != ""'>
+            and CASE_ID_GX in
+            <foreach collection="list" item="item" index="index" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+    </sql>
+
+    <!-- 网约车系统：查询失败案件条件 -->
+    <sql id="update_condition_wyc">
+        <!--案件ID-->
+        <if test='list != null and list != ""'>
+            and CASE_ID_GX in
+            <foreach collection="list" item="item" index="index" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+    </sql>
+
+    <!-- 删除失败案件条件 -->
+    <sql id="delete_condition">
+        <!--案件ID-->
+        <if test='list != null and list != ""'>
+            and CASE_ID in
+            <foreach collection="list" item="item" index="index" open="(" separator="," close=")">
+                #{item.caseCode}
+            </foreach>
+        </if>
+    </sql>
+
+    <!-- 老处罚系统：查询新增案件条件 -->
+    <sql id="insert_condition_old">
+        NOT EXISTS (
+            SELECT
+	        CASE_ID
+            FROM
+	    ( SELECT CASE_ID, row_number ( ) over ( PARTITION BY CASE_ID ORDER BY OFFICE_NAME DESC ) rn FROM "GXZFZD"."TBL_CASE_SIMPLE_STAFF" @LINKS staff )
+        WHERE
+	    rn = 2
+	    AND CASE_ID_GX = CASE_ID
+	    )
+    </sql>
+
+    <!-- 新系统：查询新增案件条件 -->
+    <sql id="insert_condition">
+        NOT EXISTS (
+        SELECT
+	        CASE_ID
+        FROM
+	    ( SELECT CASE_ID, row_number ( ) over ( PARTITION BY CASE_ID ORDER BY OFFICE_NAME DESC ) rn FROM "GXZFZD"."TBL_CASE_SIMPLE_STAFF" @LINKS staff )
+        WHERE
+	        rn = 2
+	        AND CASE_ID_GX = CASE_ID
+	    )
+    </sql>
+
+    <!-- 网约车系统：查询新增案件条件 -->
+    <sql id="insert_condition_wyc">
+        NOT EXISTS (
+            SELECT
+	            CASE_ID
+            FROM
+	            ( SELECT CASE_ID, row_number ( ) over ( PARTITION BY CASE_ID ORDER BY OFFICE_NAME DESC ) rn FROM "GXZFZD"."TBL_CASE_SIMPLE_STAFF" @LINKS staff )
+            WHERE
+	            rn = 2
+	            AND CASE_ID_GX = CASE_ID
+	)
+    </sql>
+</mapper>

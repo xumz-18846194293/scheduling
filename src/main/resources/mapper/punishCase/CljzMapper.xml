@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.punishCase.mapper.CljzMapper">
+
+    <select id="getCaseArchiveDirectory" resultType="com.bdsoft.punishCase.entity.CaseArchiveDirectory">
+        select
+                ID                  as id              ,
+                CASE_ID             as caseId          ,
+                DOC_USE_ID          as docUseId        ,
+                DOC_CODE            as docCode         ,
+                DOC_NO              as docNo           ,
+                ORDER_INDEX         as orderIndex      ,
+                AUTHOR              as author          ,
+                DOCUMENT_NAME       as documentName    ,
+                PRINT_NUM           as printNum        ,
+                MAKE_DATE           as makeDate        ,
+                PAGE_NUM            as pageNum         ,
+                REMARK              as remark          ,
+                CREATE_BY           as createBy        ,
+                CREATE_TIME         as createTime      ,
+                UPDATE_BY           as updateBy        ,
+                UPDATE_TIME         as updateTime      ,
+                FILE_PATH           as filePath        ,
+                SHOW_PAGE_RANGE_NUM as showPageRangeNum,
+                DOC_STATUS          as docStatus       ,
+                ORDER_NUM           as orderNum        ,
+                ARCHIVE_TYPE        as archiveType
+        from
+               BUSINESS.CASE_ARCHIVE_DIRECTORY
+               where CREATE_TIME>=#{Date} or  (UPDATE_TIME is not null and UPDATE_TIME>=#{Date})
+    </select>
+        <select id="getCaseExtract" resultType="com.bdsoft.punishCase.entity.CaseExtract">
+                select
+                        ID                             as id                       ,
+                        CASE_ID                        as caseId                   ,
+                        DETAIN_START_TIME              as detainStartTime          ,
+                        DETAIN_DEFAULT_END_TIME        as detainDefaultEndTime     ,
+                        DETAIN_END_TIME                as detainEndTime            ,
+                        DELAY_DETAIN_START_TIME        as delayDetainStartTime     ,
+                        DELAY_DETAIN_DEFAULT_END_TIME  as delayDetainDefaultEndTime,
+                        DELAY_DETAIN_END_TIME          as delayDetainEndTime       ,
+                        DETAIN_ADDRESS                 as detainAddress            ,
+                        PUT_CAR_TYPE                   as putCarType               ,
+                        DETAIN_STATUS                  as detainStatus             ,
+                        HEARING_PROCEDURE              as hearingProcedure         ,
+                        IS_DISCUSSION                  as isDiscussion             ,
+                        IS_ORGAN_MOVE                  as isOrganMove              ,
+                        ORGAN_MOVE_DATE                as organMoveDate            ,
+                        PUNISH_AMOUNT                  as punishAmount             ,
+                        ILLEGAL_INCOME                 as illegalIncome            ,
+                        PUNISH_TIME                    as punishTime               ,
+                        PAYMENT_CHECK_TIME             as paymentCheckTime         ,
+                        PAYMENT_SEND_TIME              as paymentSendTime          ,
+                        PUNISH_AMOUNT_UPPER_LIMIT      as punishAmountUpperLimit   ,
+                        PUNISH_AMOUNT_LOWER_LIMIT      as punishAmountLowerLimit   ,
+                        TAKE_MEASURES                  as takeMeasures             ,
+                        REGISTER_TIME                  as registerTime             ,
+                        CLOSE_CASE_TIME                as closeCaseTime            ,
+                        CASE_RESULT                    as caseResult               ,
+                        REGISTER_START_TIME            as registerStartTime        ,
+                        REGISTER_DEFAULT_END_TIME      as registerDefaultEndTime   ,
+                        REGISTER_END_TIME              as registerEndTime          ,
+                        REGISTER_ADDRESS               as registerAddress          ,
+                        REGISTER_STATUS                as registerStatus           ,
+                        SAMPLE_AUTH_CONTENT            as sampleAuthContent        ,
+                        SAMPLE_AUTH_WAY                as sampleAuthWay            ,
+                        SAMPLE_AUTH_TYPE               as sampleAuthType           ,
+                        OTHER_SAMPLE_AUTH_WAY          as otherSampleAuthWay       ,
+                        SAMPLE_AUTH_START_TIME         as sampleAuthStartTime      ,
+                        SAMPLE_AUTH_END_TIME           as sampleAuthEndTime        ,
+                        SAMPLE_AUTH_NUM                as sampleAuthNum            ,
+                        SAMPLE_AUTH_DAMAGE_NUM         as sampleAuthDamageNum      ,
+                        SAMPLE_AUTH_ORGANIZATION       as sampleAuthOrganization   ,
+                        SEAL_UP_START_TIME             as sealUpStartTime          ,
+                        SEAL_UP_DEFAULT_END_TIME       as sealUpDefaultEndTime     ,
+                        SEAL_UP_END_TIME               as sealUpEndTime            ,
+                        DELAY_SEAL_UP_START_TIME       as delaySealUpStartTime     ,
+                        DELAY_SEAL_UP_DEFAULT_END_TIME as delaySealUpDefaultEndTime,
+                        DELAY_SEAL_UP_END_TIME         as delaySealUpEndTime       ,
+                        SEAL_UP_CONTENT                as sealUpContent            ,
+                        SEAL_UP_STATUS                 AS SEAL_UP_STATUS           ,
+                        NOTICE_DCCL_SEND_TIME          as noticeDcclSendTime       ,
+                        CGS_DEFAULT_SEND_TIME          as cgsDefaultSendTime
+                from
+                       BUSINESS.CASE_EXTRACT
+        </select>
+        <select id="list" resultType="com.bdsoft.punishCase.entity.CaseArchiveDirectory">
+                select * from BUSINESS.CASE_ARCHIVE_DIRECTORY;
+        </select>
+        <select id="getCaseArchiveDirectoryByCaseIds" resultType="com.bdsoft.punishCase.entity.CaseArchiveDirectory">
+                select
+                        ID                  as id              ,
+                        CASE_ID             as caseId          ,
+                        DOC_USE_ID          as docUseId        ,
+                        DOC_CODE            as docCode         ,
+                        DOC_NO              as docNo           ,
+                        ORDER_INDEX         as orderIndex      ,
+                        AUTHOR              as author          ,
+                        DOCUMENT_NAME       as documentName    ,
+                        PRINT_NUM           as printNum        ,
+                        MAKE_DATE           as makeDate        ,
+                        PAGE_NUM            as pageNum         ,
+                        REMARK              as remark          ,
+                        CREATE_BY           as createBy        ,
+                        CREATE_TIME         as createTime      ,
+                        UPDATE_BY           as updateBy        ,
+                        UPDATE_TIME         as updateTime      ,
+                        FILE_PATH           as filePath        ,
+                        SHOW_PAGE_RANGE_NUM as showPageRangeNum,
+                        DOC_STATUS          as docStatus       ,
+                        ORDER_NUM           as orderNum        ,
+                        ARCHIVE_TYPE        as archiveType
+                from
+                        BUSINESS.CASE_ARCHIVE_DIRECTORY
+                where
+                       1=1
+                <if test="caseIds != null and caseIds.size() > 0">
+                        and
+                        CASE_ID in
+                        <foreach collection="caseIds" item="caseId" index="index" open="(" separator="," close=")">
+                                #{caseId}
+                        </foreach>
+                </if>
+        </select>
+</mapper>

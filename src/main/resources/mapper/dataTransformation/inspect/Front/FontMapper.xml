@@ -1,0 +1,2635 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.dataTransformation.inspect.mapper.FrontMapper">
+    <select id="getJcblryData"  resultType="java.util.Map" parameterType="java.lang.String">
+        select
+                ID                                                   as id            ,
+                SYS_NAME                                             as sysName       ,
+                SYS_CODE                                             as sysCode       ,
+                CASE_ID                                              as caseId        ,
+                PERSON_ID                                            as personId      ,
+                PERSON_EVIDENCE                                      as personEvidence,
+                PERSON_NAME                                          as personName    ,
+                ORGANIZATION_ID                                      as organizationId,
+                CJSJ                                                 as cjsj          ,
+                XGSJ                                                 as xgsj          ,
+                CJRY                                                 as cjry          ,
+                XGRJ                                                 as xgrj          ,
+                CREATE_TIME                                          as createTime    ,
+                CASE WHEN PERSON_TYPE = '02' THEN '02' ELSE '01' END AS personType
+        from
+                Gxsjsj.ZFJC_JCBLRY
+                where CREATE_TIME>=#{Date}
+        </select>
+    <select id="getzfjcJcnrxxData"  resultType="java.util.Map" parameterType="java.lang.String">
+      select
+            ID          as id        ,
+            SYS_NAME    as sysName   ,
+            SYS_CODE    as sysCode   ,
+            MKBS        as mkbs      ,
+            XBS         as xbs       ,
+            NRBS        as nrbs      ,
+            NRJCFF      as nrjcff    ,
+            CYJYMS      as cyjyms    ,
+            NRJCJG      as nrjcjg    ,
+            JCJGFJ      as jcjgfj    ,
+            BFHBZDMS    as bfhbzdms  ,
+            ZLZGLX      as zlzglx    ,
+            SFXZZD      as sfxzzd    ,
+            SFZXZCFCX   as sfzxzcfcx ,
+            SFCQXZQZCS  as sfcqxzqzcs,
+            SFQTCLCS    as sfqtclcs  ,
+            ZLZGJG      as zlzgjg    ,
+            ZGKSRQ      as zgksrq    ,
+            ZGJSRQ      as zgjsrq    ,
+            ZGFCRQ      as zgfcrq    ,
+            ZGFCJG      as zgfcjg    ,
+            BHGMS       as BHGMS     ,
+            BHGDCLCS    as bhgdclcs  ,
+            XCZGQK      as xczgqk    ,
+            CJSJ        as cjsj      ,
+            XGSJ        as xgsj      ,
+            CJRY        as cjry      ,
+            XGRJ        as xgrj      ,
+            CREATE_TIME as createTime,
+            CASE_ID     as caseId    ,
+            LISTID      as listid
+    from
+            Gxsjsj.ZFJC_JCNRXX
+            where CREATE_TIME>=#{Date}
+        </select>
+
+    <select id="getZfjcJcjlxxData"  resultType="java.util.Map" parameterType="java.lang.String">
+         select
+            SYS_NAME    as sysName   ,
+            SYS_CODE    as sysCode   ,
+            XZJCJG      as xzjcjg    ,
+            TGMS        as tgms      ,
+            WTGMS       as wtgms     ,
+            XZJCCLCS    as xzjcclcs  ,
+            CJSJ        as cjsj      ,
+            XGSJ        as xgsj      ,
+            CJRY        as cjry      ,
+            XGRJ        as xgrj      ,
+            CREATE_TIME as createTime,
+            ID          as id        ,
+            CASE_ID     as caseId
+        from
+            Gxsjsj.ZFJC_JCJLXX
+            where CREATE_TIME>=#{Date}
+        </select>
+    <select id="getZfjcJcdxxxData"  resultType="java.util.Map" parameterType="java.lang.String">
+      select
+        ID          as id        ,
+        SYS_NAME    as sysName   ,
+        SYS_CODE    as sysCode   ,
+        GR          as gr        ,
+        XM          as xm        ,
+        XB          as xb        ,
+        ZJHM        as zjhm      ,
+        ZJLX        as zjlx      ,
+        ZZ          as zz        ,
+        LXFS_1      as lxfs1     ,
+        GTGSH       as gtgsh     ,
+        MC_1        as mc1       ,
+        LX_1        as lx1       ,
+        ZCXS        as zcxs      ,
+        TYSHXYDM_1  as tyshxydm1 ,
+        JYZ         as jyz       ,
+        JYCS        as jycs      ,
+        LXFS        as lxfs      ,
+        FR          as fr        ,
+        TYSHXYDM_2  as tyshxydm2 ,
+        MC_2        as mc2       ,
+        LX_2        as lx2       ,
+        ZS_1        as zs1       ,
+        FDDBR       as fddbr     ,
+        LXFS_2      as lxfs2     ,
+        FFRZZ       as ffrzz     ,
+        TYSHXYDM_3  as tyshxydm3 ,
+        MC_3        as mc3       ,
+        LX_3        as lx3       ,
+        ZS_2        as zs2       ,
+        FZRXM       as fzrxm     ,
+        LXFS_3      as lxfs3     ,
+        XZJCDXSXLX  as xzjcdxsxlx,
+        CJSJ        as cjsj      ,
+        XGSJ        as xgsj      ,
+        CJRY        as cjry      ,
+        XGRJ        as xgrj      ,
+        CREATE_TIME as createTime,
+        CASE_ID     as caseId    ,
+        GL          as gl        ,
+        GLMC        as glmc      ,
+        ZHQD        as zhqd      ,
+        ZHDD        as zhdd      ,
+        CLPH        as clph      ,
+        ZZL         as zzl       ,
+        XCXL        as xcxl      ,
+        XCQD        as xcqd      ,
+        XCZD        as xczd
+    from
+        Gxsjsj.ZFJC_JCDXXX
+        where CREATE_TIME>=#{Date}
+        </select>
+    <!--执法检查检查模板消息-->
+    <select id="getZfjcJcmbxxxData"  resultType="java.util.Map" parameterType="java.lang.String">
+      select
+        ID            as id           ,
+        SYS_NAME      as sysName      ,
+        SYS_CODE      as sysCode      ,
+        LISTID        as listid       ,
+        LISTNAME      as listname     ,
+        USERLEVEL     as userlevel    ,
+        LISTTYPE      AS listtype     ,
+        OBJECTTYPE    as objecttype   ,
+        OTHERTYPE     as othertype    ,
+        CREATEORGID   as createorgid  ,
+        CREATEORGNAME as createorgname,
+        CREATETIME    as createtime   ,
+        ISDELETE      as isdelete     ,
+        ISSUBMIT      as issubmit     ,
+        HYLB          as hylb         ,
+        HYLBCODE      as hylbcode     ,
+        HYLBALIAS     as hylbalias    ,
+        JCD_KEY       as jcdKey       ,
+        CREATE_TIME   as createTime
+      from
+        Gxsjsj.ZFJC_JCMBXX
+        where CREATE_TIME>=#{Date}
+        </select>
+    <select id="getZfjcJcmkCode" resultType="java.util.Map" parameterType="java.lang.String">
+      select
+        ID       as id         ,
+        SYS_NAME as sysName    ,
+        SYS_CODE as sysCode    ,
+        LISTID   as listid     ,
+        MODULEID as moduleid   ,
+        MODULENAME as modulename,
+        MODULETYPE as moduletype,
+        INDEXORDER as indexorder,
+        STATE as state,
+        CREATE_TIME as createTime
+      from ZFJC_JCMK_CODE
+      where CREATE_TIME>=#{Date}
+    </select>
+    <select id="getZfjcJcxCode" resultType="java.util.Map" parameterType="java.lang.String">
+      select
+        ID          as id         ,
+        SYS_NAME    as sysName    ,
+        SYS_CODE    as sysCode    ,
+        LISTID      as listid     ,
+        MODULEID    as moduleid   ,
+        ITEMID      as itemid     ,
+        ITEMTEXT    as itemtext   ,
+        ISALLDETAIL as isalldetail,
+        INDEXORDER  as indexorder ,
+        CREATE_TIME as createTime
+from
+        ZFJC_JCX_CODE
+        where CREATE_TIME>=#{Date}
+    </select>
+    <!--获取执法检查_检查内容代码-->
+    <select id="getzfjcJcnrCodeData" resultType="java.util.Map" parameterType="java.lang.String">
+        select
+        ID          as id         ,
+        SYS_NAME    as sysName    ,
+        SYS_CODE    as sysCode    ,
+        LISTID      as listid     ,
+        MODULEID    as moduleid   ,
+        ITEMID      as itemid     ,
+        DETAILID    as detailid   ,
+        DETAILTEXT as detailtext,
+        INDEXORDER  as indexorder ,
+        CREATE_TIME as createTime
+from
+        ZFJC_JCNR_CODE
+        where CREATE_TIME>=#{Date}
+    </select>
+    <!--获取执法检查——检查防疫结果数据-->
+    <select id="getZfjcFyjcjgData" resultType="java.util.Map" parameterType="java.lang.String">
+      select
+        ID                as id             ,
+        SYS_NAME          as sysName        ,
+        SYS_CODE          as sysCode        ,
+        CASE_ID           as caseId         ,
+        CHECK_NAME        as checkName      ,
+        CHECK_SHORT_NAME  as checkShortName ,
+        CHECK_NAME_CODE   as checkNameCode  ,
+        CHECK_NAME_RESULT as checkNameResult,
+        CREATE_TIME       as createTime
+from
+        ZFJC_FYJCJG
+        where CREATE_TIME>=#{Date}
+    </select>
+    <select id="getZfjcFyjcCodeData" resultType="java.util.Map" parameterType="java.lang.String">
+      select
+        ID            as id          ,
+        SYS_NAME      as sysName     ,
+        SYS_CODE      as sysCode     ,
+        HYLB          as hylb        ,
+        PARAMNAME     as paramname   ,
+        PARAMALIAS    as paramalias  ,
+        HYLBALIAS     as hylbalias   ,
+        PARAMTYPE     as paramtype   ,
+        DEFAULTVALUE  as defaultvalue,
+        CREATE_TIME   as createTime  ,
+        CHECK_CODE    as checkCode   ,
+        CHECK_CONTENT as checkContent,
+        HYLBBM        as hylbbm
+      from
+        ZFJC_FYJC_CODE where CREATE_TIME >=#{Date}
+    </select>
+    <!--获取执法检查——检查公开信息数据-->
+    <select id="getZfjcJcgkxxData" resultType="java.util.Map" parameterType="java.lang.String">
+    select
+        ID          as id     ,
+        SYS_NAME    as sysName,
+        SYS_CODE    as sysCode,
+        SFGK        as sfgk   ,
+        GKLX        as gklx   ,
+        GKKSRQ      as gkksrq ,
+        GKJZRQ      as gkjzrq ,
+        CJSJ        as cjsj   ,
+        XGSJ        as xgsj   ,
+        CJRY        as cjry   ,
+        XGRJ        as xgrj   ,
+        CREATE_TIME as createTime
+      from
+        ZFJC_JCGKXX
+        where CREATE_TIME>=#{Date}
+    </select>
+    <select id="getZfjcJcgjxxData" resultType="java.util.Map" parameterType="java.lang.String">
+    select
+        ID          as id        ,
+        SYS_NAME    as sysName   ,
+        SYS_CODE    as sysCode   ,
+        CYJD        as cyjd      ,
+        CYWD        as cywd      ,
+        CYKSSJ      as cykssj    ,
+        CJSJ        as cjsj      ,
+        XGSJ        as xgsj      ,
+        CJRY        as cjry      ,
+        XGRJ        as xgrj      ,
+        CREATE_TIME as createTime,
+        CASE_ID     as caseId    ,
+        CYJSSJ      as cyjssj
+    from
+        ZFJC_JCGJXX
+        where CREATE_TIME>=#{Date}
+    </select>
+
+    <!--停车场相关信息开始-->
+    <!--获取暂扣车辆支队停车场对应表数据-->
+    <select id="getTccZkclzdtccdybData" resultType="java.util.Map" parameterType="java.lang.String">
+      select
+        ID          as id     ,
+        SYS_NAME    as sysName,
+        SYS_CODE    as sysCode,
+        ZDBH        as zdbh   ,
+        ZDMC        as zdmc   ,
+        TCCBH       as tccbh  ,
+        TCHMC       as tchmc  ,
+        CREATE_TIME as createTime
+      from
+        Gxsjsj.TCC_ZKCLZDTCCDYB
+        where CREATE_TIME>=#{Date}
+    </select>
+    <select id="getTccTccbData" resultType="java.util.Map" parameterType="java.lang.String">
+      select
+        ID          as id     ,
+        SYS_NAME    as sysName,
+        SYS_CODE    as sysCode,
+        TCCBH       as tccbh  ,
+        TCCMC       as tccmc  ,
+        TCCDZ       as tccdz  ,
+        TCCLXFS     as tcclxfs,
+        TCCLXR      as tcclxr ,
+        LXRHM       as lxrhm  ,
+        TCCFR       as tccfr  ,
+        FRHM        as frhm   ,
+        ZMJ         as zmj    ,
+        CWS         as cws    ,
+        BZ          as bz     ,
+        CZSJ        as czsj   ,
+        CZR         as czr    ,
+        SCZT        as sczt   ,
+        CREATE_TIME as createTime
+    from
+        Gxsjsj.TCC_TCCB
+        where CREATE_TIME>=#{Date}
+    </select>
+    <!--停车场案件表-->
+    <select id="getTccAjb" resultType="java.util.Map" parameterType="java.lang.String">
+      select
+        ID          as id     ,
+        SYS_NAME    as sysName,
+        SYS_CODE    as sysCode,
+        AJBH        as ajbh   ,
+        LRSJ        as lrsj   ,
+        JJDH        as jjdh   ,
+        KCDD1       as kcdd1  ,
+        KCDD2       as kcdd2  ,
+        KYRY        as kyry   ,
+        KYRYBH      as kyrybh ,
+        KCDH        as kcdh   ,
+        ZFRY        as zfry   ,
+        ZFRYBH      as zfrybh ,
+        ZFSJ        as zfsj   ,
+        CFTCC       as cftcc  ,
+        LASJ        as lasj   ,
+        LRR         as lrr    ,
+        WZRXM       as wzrxm  ,
+        ZJLX        as zjlx   ,
+        ZJHM        as zjhm   ,
+        LXFS        as lxfs   ,
+        WZLX        as wzlx   ,
+        WZSY        as wzsy   ,
+        CLLX        as cllx   ,
+        AJZT        as ajzt   ,
+        SCZT        as sczt   ,
+        CREATE_TIME as createTime
+    from
+        Gxsjsj.TCC_AJB
+    where CREATE_TIME>=#{Date}
+    </select>
+    <select id="getTccNdysjebbData" resultType="java.util.Map" parameterType="java.lang.String">
+      select
+        ID          as id     ,
+        SYS_NAME    as sysName,
+        SYS_CODE    as sysCode,
+        ND          as nd     ,
+        YS          as ys     ,
+        YY          as yy     ,
+        SY          as sy     ,
+        CREATE_TIME as createTime
+      from
+       TCC_NDYSJEB
+       where CREATE_TIME>=#{Date}
+    </select>
+    <select id="getccClccbData" resultType="java.util.Map" parameterType="java.lang.String">
+      select
+        ID          as id     ,
+        SYS_NAME    as sysName,
+        SYS_CODE    as sysCode,
+        TCCBH       as tccbh  ,
+        AJBH        as ajbh   ,
+        QCBH        as qcbh   ,
+        CCSJ        as ccsj   ,
+        BZ          as bz     ,
+        QCR         as qcr    ,
+        QCRZJ       as qcrzj  ,
+        FCDBH       as fcdbh  ,
+        BH          as bh     ,
+        FCLX        as fclx   ,
+        SCZT        as sczt   ,
+        CREATE_TIME as createTime
+    from
+        Gxsjsj.TCC_CLCCB
+        where CREATE_TIME>=#{Date}
+    </select>
+    <!--获取停车场相关——交接单表数据-->
+    <select id="getTccJjdbData" resultType="java.util.Map" parameterType="java.lang.String">
+      select
+        ID          as id     ,
+        SYS_NAME    as sysName,
+        SYS_CODE    as sysCode,
+        JJDH        as jjdh   ,
+        CZXM        as czxm   ,
+        CZHM        as czhm   ,
+        CSYS        as csys   ,
+        CPXH        as cpxh   ,
+        CJH         as cjh    ,
+        GLS         as gls    ,
+        BZ          as bz     ,
+        CREATE_TIME as createTime
+      from
+        Gxsjsj.TCC_JJDB
+        where CREATE_TIME>=#{Date}
+    </select>
+    <!--获取停车场相关——费用结算表数据-->
+    <select id="getTccFyjsbData" resultType="java.util.Map" parameterType="java.lang.String">
+    select
+        ID          as id     ,
+        SYS_NAME    as sysName,
+        SYS_CODE    as sysCode,
+        CLMC        as clmc   ,
+        KSSJ        as kssj   ,
+        JSSJ        as jssj   ,
+        DCFY        as dcfy   ,
+        XCFY        as xcfy   ,
+        ZCLCJS      as zclcjs ,
+        ZLXHJS      as zlxhjs ,
+        CJR         as cjr    ,
+        CJSJ        as cjsj   ,
+        TCCBH       as tccbh  ,
+        ZT          as zt     ,
+        SCZT        as sczt   ,
+        CREATE_TIME as createTime
+    from
+        Gxsjsj.TCC_FYJSB
+        where CREATE_TIME>=#{Date}
+    </select>
+    <select id="getTccClrcbData" resultType="java.util.Map" parameterType="java.lang.String">
+      select
+        ID          as id     ,
+        SYS_NAME    as sysName,
+        SYS_CODE    as sysCode,
+        TCCBH       as tccbh  ,
+        JJDH        as jjdh   ,
+        CPHM        as cphm   ,
+        RCSJ        as rcsj   ,
+        BZ          as bz     ,
+        YSH         as ysh    ,
+        CWH         as cwh    ,
+        CJH         as cjh    ,
+        FDJH        as fdjh   ,
+        CZR         as czr    ,
+        CZSJ        as czsj   ,
+        ZT          as zt     ,
+        SCZT        as sczt   ,
+        CREATE_TIME as createTime
+from
+        Gxsjsj.TCC_CLRCB
+        where CREATE_TIME>=#{Date}
+    </select>
+    <select id="getTccYyryshbData" resultType="java.util.Map" parameterType="java.lang.String">
+    select
+        ID          as id     ,
+        SYS_NAME    as sysName,
+        SYS_CODE    as sysCode,
+        XM          as xm     ,
+        SFZH        as sfzh   ,
+        GZZH        as gzzh   ,
+        CZR         as czr    ,
+        CZSJ        as czsj   ,
+        SHR         as shren    ,
+        SHSJ        as shsj   ,
+        BZ          as bz     ,
+        TCCBH       as tccbh  ,
+        ZT          as zt     ,
+        SCZT        as sczt   ,
+        CREATE_TIME as createTime
+from
+        Gxsjsj.TCC_YYRYSHB
+        where CREATE_TIME>=#{Date}
+    </select>
+    <!--违法行为——违法情形-->
+    <select id="getWfxwWfqxData" resultType="java.util.Map">
+     select
+        ID                                                                               as id       ,
+        POWER_TYPE                                                                       as powerType,
+        POWER_CODE                                                                       as powerCode,
+        POWER_NAME                                                                       as powerName,
+        HYBK_CODE                                                                        as hybkCode ,
+        HYBK                                                                             as hybk     ,
+        HYLB_CODE                                                                        as hylbCode ,
+        HYLB                                                                             as hylb     ,
+        CFDX                                                                             as cfdx     ,
+        CLJZBM                                                                           as cljzbm   ,
+        CLJZ                                                                             as cljz     ,
+        WFXW_CODE                                                                        as wfxwCode ,
+        WFQX_CODE                                                                        as wfqxCode ,
+        WFXW                                                                             as wfxw     ,
+        WFQX                                                                             as wfqx     ,
+        FGGD                                                                             as fggd     ,
+        WFTK                                                                             as wftk     ,
+        CFTK                                                                             as cftk     ,
+        WFT                                                                              as wft      ,
+        WFK                                                                              as wfk      ,
+        WFX                                                                              as wfx      ,
+        CFT                                                                              as cft      ,
+        CFK                                                                              as cfk      ,
+        CFX                                                                              as cfx      ,
+        substring( WFTK, instr(WFTK, '《') + 1, INSTR(WFTK, '》') - INSTR(WFTK, '《') - 1 ) AS syflfg   ,
+        WFSYFLFG                                                                         as wfsyflfg ,
+        CFSYFLFG                                                                         as cfsyflfg ,
+        SFCFGR                                                                           as sfcfgr   ,
+        SFCFQY                                                                           as sfcfqy   ,
+        GRCFSX                                                                           as grcfsx   ,
+        GRCFXX                                                                           as grcfxx   ,
+        QYCFJESX                                                                         as qycfjesx ,
+        QYCFJEXX                                                                         as qycfjexx ,
+        QYSFBHJESX                                                                                   ,
+        QYSFBHJEXX                                                                                   ,
+        GRSFBHJESX                                                                                   ,
+        GRSFBHJEXX                                                                                   ,
+        WFXWFL    as wfxwfl                                                                             ,
+        CFGSQX    as cfgsqx                                                                             ,
+        KYSQSDGSQ as kysqsdgsq                                                                          ,
+        JYM       as jym                                                                                ,
+        EWBC      as ewbc
+from
+        Gxsjsj.wfxw_wfqx
+    </select>
+    <!--获取执法文书——询问笔录数据-->
+    <select id="getzfwsXwblData" resultType="java.util.Map" parameterType="java.lang.String">
+      select
+        DH                    as dh                 ,
+        LAW_END_TIME          as lawEndTime         ,
+        SECOND_LAW_SIGN       as secondLawSign      ,
+        YB                    as yb                 ,
+        OBSERVER_SIGN_TIME    as observerSignTime   ,
+        EVID_RECORD_ID        as evidRecordId       ,
+        LAW_ADDR              as lawAddr            ,
+        FINISH_TIME           as finishTime         ,
+        XWDD                  as xwdd               ,
+        FIRST_LAW_SIGN        as firstLawSign       ,
+        CREATE_TIME           as createTime         ,
+        ID                    as id                 ,
+        BLZT                  as blzt               ,
+        OBSERVER_SIGN         as observerSign       ,
+        NOTE_CONDITION        as noteCondition      ,
+        NOTE_DYNAMIC_CONTENT  as noteDynamicContent ,
+        LAW_SIGN_TIME         as lawSignTime        ,
+        template_Content       as templateContent    ,
+        OBSERVER_PHONE        as observerPhone      ,
+        BXWR                  as bxwr               ,
+        XGSJ                  as xgsj               ,
+        XWR                   as xwr                ,
+        SYS_CODE              as sysCode            ,
+        OBSERVER              as observer           ,
+        RECORDER              as recorder           ,
+        PARTY_INFO            as partyInfo          ,
+        ATTACH_URL            as attachUrl          ,
+        ZW                    as zw                 ,
+        NL                    as nl                 ,
+        XWSJ                  as xwsj               ,
+        DOC_CODE              as docCode            ,
+        ZZ                    as zz                 ,
+        SUPERVISE_SIGN_TIME   as superviseSignTime  ,
+        FIRST_LAW             as firstLaw           ,
+        DOC_NO                as docNo              ,
+        XGRJ                  as xgrj               ,
+        SECOND_SUPERVISE      as secondSupervise    ,
+        SYS_NAME              as sysName            ,
+        JLR                   as jlr                ,
+        CASE_ID               as caseId             ,
+        WSTXJLBID             as wstxjlbid          ,
+        OBSERVER_UNIT         as observerUnit       ,
+        DOC_CONTENT           as docContent         ,
+        PARTY_SIGN            as partySign          ,
+        FIRST_SUPERVISE       as firstSupervise     ,
+        PARTY_CONFIRM_SIGN    as partyConfirmSign   ,
+        CJSJ                  as cjsj               ,
+        GZDW                  as gzdw               ,
+        SECOND_SUPERVISE_SIGN as secondSuperviseSign,
+        XB                    as xb                 ,
+        OBSERVER_POST         as observerPost       ,
+        CJRY                  as cjry               ,
+        LAW_BEGIN_TIME        as lawBeginTime       ,
+        template_Name          as templateName       ,
+        PARTY_SIGN_TIME       as partySignTime      ,
+        SECOND_LAW            as secondLaw          ,
+        FIRST_SUPERVISE_SIGN  as firstSuperviseSign ,
+        HAS_REFUSE_SIGN       as hasRefuseSign
+from
+        Gxsjsj.zfws_xwbl
+        where CREATE_TIME>=#{Date}
+    </select>
+    <select id="getzfwsQlgzsData" resultType="com.bdsoft.dataTransformation.document.entity.ZfwsQlgzs" parameterType="java.lang.String">
+      SELECT
+        a.ID               AS id           ,
+        a.SYS_NAME         AS sysName      ,
+        a.SYS_CODE         AS sysCode      ,
+        a.WSTXJLBID        AS wstxjlbid    ,
+        a.DSR              AS dsr          ,
+        a.DSRDZ            AS dsrdz        ,
+        a.CFJESX           AS cfjesx       ,
+        a.ZFRY1            AS zfry1        ,
+        a.ZFBH1            AS zfbh1        ,
+        a.ZFRY2            AS zfry2        ,
+        a.ZFBH2            AS zfbh2        ,
+        a.DWDZ             AS dwdz         ,
+        a.QLGZSFSSJ        AS qlgzsfssj    ,
+        a.LKSJ             AS lksj         ,
+        a.CJSJ             AS cjsj         ,
+        a.XGSJ             AS xgsj         ,
+        a.CJRY             AS cjry         ,
+        a.XGRJ             AS xgrj         ,
+        a.CREATE_TIME      AS createTime   ,
+        a.CASE_ID          AS caseId       ,
+        a.DOC_USE_ID       AS docUseId     ,
+        a.DOC_CODE         AS docCode      ,
+        a.DOC_NO           AS docNo        ,
+        a.DOC_CONTENT      AS docContent   ,
+        a.ACCEPT_ORG_NAME  AS acceptOrgName,
+        a.ACCEPT_ORG_ADDR  AS acceptOrgAddr,
+        a.ACCEPT_ORG_PHONE AS acceptOrgPhone
+    FROM
+        Gxsjsj.ZFWS_QLGZS a
+        where CREATE_TIME>=#{Date}
+
+    </select>
+    <select id="getZfxwCfjdxxData" resultType="com.bdsoft.dataTransformation.punish.entity.ZfxwCfjdxx" parameterType="java.lang.String">
+      select * from ZFXW_CFJDXX where CREATE_TIME>=#{Date}
+    </select>
+    <select id="getQzjData" resultType="java.util.Map" parameterType="java.lang.String">
+     SELECT
+  a.ID AS id,
+  a.SYS_NAME AS sysName,
+  a.SYS_CODE AS sysCode,
+  a.CASE_ID AS caseId,
+  a.DSR AS dsr,
+  a.XB AS xb,
+  a.NL AS nl,
+  a.ZY AS zy,
+  a.SFZH AS sfzh,
+  a.CPH AS cph,
+  a.CX AS zx,
+  a.DLYSZ AS dlysz,
+  a.YYZ AS yyz,
+  a.LSZYZ AS lszyz,
+  a.DW AS dw,
+  a.LXDH AS lxdh,
+  a.DZ AS dz,
+  a.WFSSJZJ AS wfssjzj,
+  a.ZFYJ AS zfyj,
+  a.AJLY AS ajly,
+  a.ZFYJT AS zfyjt,
+  a.ZFYJK AS zfyjk,
+  a.ZFYJX AS zfyjx,
+  a.CFYJK AS cfyjk,
+  a.CFYJX AS cfyjx,
+  a.CFJG AS cfjg,
+  a.CFJE AS cfje,
+  a.FYBMMC AS fybmmc,
+  a.QSRQZ AS qsrqz,
+  a.QSRQ AS qsrq,
+  a.DOC_USE_ID AS docUseId,
+  a.DOC_CODE AS docCode,
+  a.DOC_NO AS docNo,
+  a.BEGIN_TIME AS beginTime,
+  a.FINISH_TIME AS finishTime,
+  '' AS docContent,
+  a.SEND_TYPE AS sendType,
+  a.CJSJ AS cjsj,
+  a.XGSJ AS xgsj,
+  a.CJRY AS cjry,
+  a.XGRJ AS xgrj,
+  a.CREATE_TIME AS createTime,
+  a.CFYJ AS cfyj,
+  a.CFYJT AS cfyjt,
+  a.CFYJ_CODE AS cfyjCode,
+  a.WFYJ_CODE AS wfyjCode
+FROM
+ Gxsjsj.ZFWS_XZCFJDS a
+ where CREATE_TIME>=#{Date}
+    </select>
+    <!--获取前置机结案报告相关数据-->
+    <select id="getQzjZfwsJabgData" resultType="com.bdsoft.dataTransformation.document.entity.ZfwsJabg" parameterType="java.lang.String">
+      SELECT
+          a.ID AS id,
+          a.SYS_NAME AS sysName,
+          a.SYS_CODE AS sysCode,
+          a.CASE_ID AS caseId,
+          a.WSTXJLBID AS wstxjlbid,
+          a.CFJD AS cfjd,
+          a.ZXQK AS zxqk,
+          a.CBR1 AS cbr1,
+          a.CBR2 AS cbr2,
+          a.CBRYJ AS cbryj,
+          a.CBRSPSJ AS cbrspsj,
+          a.ZDFZR AS zdfzr,
+          a.ZDFZRYJ AS zdfzryj,
+          a.ZDFZRSPSJ AS zdfzrspsj,
+          a.BZ AS bz,
+          a.AJDCGC AS ajdcgc,
+          a.DSR AS dsr,
+          a.XZCFJDSWH AS xzcfjdswh,
+          a.SDRQ AS sdrq,
+          a.CJSJ AS cjsj,
+          a.XGSJ AS xgsj,
+          a.CJRY AS cjry,
+          a.XGRJ AS xgrj,
+          a.CREATE_TIME AS createTime,
+          a.JCBH AS jcbh,
+          a.ZFDDBH AS zfddbh,
+          a.AY AS ay,
+          a.AJDCRY1 AS ajdcry1,
+          a.AJDCRY2 AS ajdcry2,
+          a.AQ AS aq,
+          a.TBR AS tbr,
+          a.TBRQ AS tbrq,
+          a.OPERATE_ID AS operateId,
+          a.OPERATE_DATE AS operateDate,
+          a.FLAG AS flag,
+          a.SYNC AS sync,
+          a.EJM_NO AS ejmNo,
+          a.BDBH AS bdbh
+        FROM
+          Gxsjsj.ZFWS_JABG a
+          where CREATE_TIME>=#{Date}
+    </select>
+    <select id="getQzjZfwsLaspData" resultType="com.bdsoft.dataTransformation.document.entity.ZfwsLasp" parameterType="java.lang.String">
+      SELECT
+        a.ID            as id          ,
+        a.SYS_NAME      as sysName     ,
+        a.SYS_CODE      as sysCode     ,
+        a.CASE_ID       as caseId      ,
+        a.WSTXJLBID     as wstxjlbid   ,
+        a.CFDX          as cfdx        ,
+        a.CBR1          as cbr1        ,
+        a.CBRYJ         as cbryj       ,
+        a.CBRSPSJ       as cbrspsj     ,
+        a.ZDFZR         as zdfzr       ,
+        a.ZDFZRYJ       as zdfzryj     ,
+        a.ZDFZRSPSJ     as zdfzrspsj   ,
+        a.BZ            as bz          ,
+        a.CJSJ          as cjsj        ,
+        a.XGSJ          as xgsj        ,
+        a.CJRY          as cjry        ,
+        a.XGRJ          as xgrj        ,
+        a.CREATE_TIME   as createTime  ,
+        a.JCBH          as jcbh        ,
+        a.ZFDDBH        as zfddbh      ,
+        a.DSR           as dsr         ,
+        a.DW            as dw          ,
+        a.JYXKZMCJBH    as jyxkzmcjbh  ,
+        a.ZJZHHYYZH     as zjzhhyyzh   ,
+        a.CLYSZZL       as clyszzl     ,
+        a.CLYSZBH       as clyszbh     ,
+        a.CH            as ch          ,
+        a.CX            as cx          ,
+        a.YS            as ys          ,
+        a.FDDBR         as fddbr       ,
+        a.ZW            as zw          ,
+        a.DH            as dh          ,
+        a.DZ            as dz          ,
+        a.AJLY          as ajly        ,
+        a.WFSS          as wfss        ,
+        a.CBR2          as cbr2        ,
+        a.OPERATE_ID    as operateId   ,
+        a.OPERATE_DATE  as operateDate ,
+        a.FLAG          as flag        ,
+        a.SYNC          as sync        ,
+        a.EJM_NO        as ejmNo       ,
+        a.BDBH          as bdbh        ,
+        a.DB            as db          ,
+        a.PUNISH_MONEY  as punishMoney ,
+        a.PUNISH_STATUS as punishStatus,
+        a.DDFZRYJ       as ddfzryj     ,
+        a.DDFZRQZRQ     as ddfzrqzrq   ,
+        a.DDFZR         as ddfzr
+    FROM
+            Gxsjsj.ZFWS_LASP a
+      where CREATE_TIME>=#{Date}
+    </select>
+    <select id="getQzjZfwsFssrjksCData" resultType="com.bdsoft.dataTransformation.document.entity.ZfwsFssrjks" parameterType="java.lang.String">
+        SELECT
+          a.ID AS ID,
+          a.SYS_NAME AS sysName,
+          a.SYS_CODE AS sysCode,
+          a.WSTXJLBID AS wstxjlbid,
+          a.TZRQ AS tzrq,
+          a.ZH AS zh,
+          a.KHYH AS khyh,
+          a.CZJG AS czjg,
+          a.YSJC AS ysjc,
+          a.SJGK AS sjgk,
+          a.KMQC AS kmqc,
+          a.KMBM AS kmbm,
+          a.JE AS je,
+          a.JKQX AS jkqx,
+          a.CJSJ AS cjsj,
+          a.XGSJ AS xgsj,
+          a.CJRY AS cjry,
+          a.XGRJ AS xgrj,
+          a.CREATE_TIME AS createTime,
+          a.CASE_ID AS caseId,
+          a.DOC_CODE AS docCode,
+          a.PARTY_PHONE AS partyPhone,
+          a.PARTY_EMAIL AS partyEmail,
+          a.TZRQN AS tzrqn,
+          a.TZRQY AS tzrqy,
+          a.TZRQR AS tzrqr,
+          a.JCBH AS jcbh,
+          a.ZFDDBH AS zfddbh,
+          a.BDBH AS bcbh,
+          a.CFJDSBH AS cfjdsbh,
+          a.CFJE AS cfje,
+          a.CFJEFEN AS cfjefen,
+          a.CFJEJIAO AS cfjejiao,
+          a.CFJEYUAN AS cfjeyuan,
+          a.CFJESHI AS cfjeshi,
+          a.CFJEBAI AS cfjebai,
+          a.CFJEQIAN AS cfjeqian,
+          a.CFJEWAN AS cfjewan,
+          a.CFJESHI_W AS cfjeshiW,
+          a.EJM_NO AS ejmNo,
+          a.CFJEBAI_W AS cfjebaiW,
+          a.JKQXN AS jkqxn,
+          a.JKQXY AS jkqxy,
+          a.JKQXR AS jkqxr,
+          a.CFJEDX AS cfjedx,
+          a.CFJEDXFEN AS cfjedxfen,
+          a.CFJEDXJIAO AS cfjedxjiao,
+          a.CFJEDXYUAN AS cfjedxyuan,
+          a.CFJEDXSHI AS cfjedxshi,
+          a.CFJEDXBAI AS cfjedxbai,
+          a.CFJEDXQIAN AS cfjedxqian,
+          a.CFJEDXWAN AS cfjedxwan,
+          a.CFJEDXSHI_W AS cfjedxshiW,
+          a.CFJEDXBAI_W AS cfjedxbaiW,
+          a.SFYJK AS sfyjk,
+          a.OPERATE_ID AS operateId,
+          a.OPERATE_DATE AS operateDate,
+          a.FLAG AS flag,
+          a.SYNC AS syny,
+          a.SFYHD AS sfyhd,
+          a.JKRQ AS jkrq,
+          a.JKSJ AS jksj,
+          a.BANKTIME AS banktime,
+          a.BANKMONEY AS bankmoney,
+          a.EXCHETIME AS exchetime,
+          a.EXCHEMONEY AS exchemoney,
+          a.DELAYSUM AS delaysum,
+          a.SRXMBM1 AS srxmbm1,
+          a.SRXMSL1 AS srxmsl1,
+          a.SRXMJE1 AS srxmje1,
+          a.SRXMBM2 AS srxmbm2,
+          a.SRXMSL2 AS srxmsl2,
+          a.SRXMJE2 AS srxmje2,
+          a.SRXMBM3 AS srxmbm3,
+          a.SRXMSL3 AS srxmsl3,
+          a.SRXMJE3 AS srxmje3,
+          a.FIRST_BANKTIME AS firstBanktime,
+          a.FIRST_BANKMONEY AS firstBankmoney,
+          a.CHECK_PERSONNAME AS checkPersonname,
+          a.ISBANKOK AS isbankok,
+          a.PAYMENT_TYPE_CODE as paymentTypeCode
+        FROM
+          Gxsjsj.ZFWS_FSSRJKS a
+          where CREATE_TIME>=#{Date}
+    </select>
+    <!--//获取执法文书——行政处罚送达回证-->
+    <select id="getQzjZfwsXzcfsdhzDate"
+            resultType="com.bdsoft.dataTransformation.document.entity.ZfwsXzcfsdhz" parameterType="java.lang.String">
+        SELECT
+  a.ID AS id,
+  a.SYS_NAME AS sysName,
+  a.SYS_CODE AS sysCode,
+  a.WSTXJLBID AS wstxjlbid,
+  a.SDWSMCWH1 AS sdwsmcwh1,
+  a.WH1 AS wh1,
+  a.SDWSMCWH2 AS sdwsmcwh2,
+  a.WH2 AS wh2,
+  a.SDJG AS sdjg,
+  a.SDSJ AS sdsj,
+  a.SDDD AS sddd,
+  a.SDFS AS sdfs,
+  a.SSDR AS ssdr,
+  a.SJR AS sjr,
+  a.SJSJ AS sjsj,
+  a.JYSJ AS jysj,
+  a.BZ AS bz,
+  a.CJSJ AS cjsj,
+  a.XGSJ AS xgsj,
+  a.CJRY AS cjry,
+  a.XGRJ AS xgry,
+  a.CREATE_TIME AS createTime,
+  a.AY AS ay,
+  a.ORDER_NO AS orderNo,
+  a.JCBH AS jcbh,
+  a.EJM_NO AS ejmNo,
+  a.CODE AS code,
+  a.DH AS dh,
+  a.YB AS yb,
+  a.SDRYQZ AS sdryqz,
+  a.SDQSSJ AS sdqssj,
+  a.QSWJSL AS qswjsl,
+  a.SDDSSJ AS sddssj,
+  a.DSWJJS AS dswjjs,
+  a.YSDRGX AS ysdrgx,
+  a.DSRQZ AS dsrqz,
+  a.HZHM AS hzhm,
+  a.LZSDSJ AS lzsdsj,
+  a.LZWJSL AS lzwjsl,
+  a.JZRQZ AS jzrqz,
+  a.FLAG AS flag,
+  a.SYNC AS sync,
+  a.OPERATE_ID AS operateId,
+  a.OPERATE_DATE AS operateDate,
+  a.DB AS db,
+  a.BDBH AS bdbh,
+  a.CASE_ID AS caseId,
+  a.DOC_CODE AS docCode,
+  a.BEGIN_TIME AS beginTime,
+  a.SEND_DOC_USE_ID AS sendDocUseId,
+  a.SEND_TYPE AS sendType,
+  a.SEND_MED AS sendMed,
+  a.SEND_UNIT AS sendUnit,
+  a.FIRST_SEND_PERSON AS firstSendPerson,
+  a.SECOND_SEND_PERSON AS secondSendPerson,
+  a.OBSERVER AS observer,
+  a.OBSERVER_UNIT AS observerUnit,
+  a.OBSERVER_POST AS observerPost,
+  a.OBSERVER_PHONE AS observerPhone,
+  a.FILE_IDS AS fileIds,
+  a.SEND_CONTENT AS sendContent,
+  a.HAS_REFUSE_SIGN AS hasRefuseSign,
+  a.SIGN_BY_SIGN_TIME AS signBySignTime,
+  a.FIRST_LAW_SIGN AS firstLawSign,
+  a.SECOND_LAW_SIGN AS secondLawSign,
+  a.LAW_SIGN_TIME AS lawSignTime,
+  a.OBSERVER_SIGN_TIME AS observerSignTime
+FROM
+  Gxsjsj.ZFWS_WSSDHZ a
+where CREATE_TIME>=#{Date}
+
+    </select>
+<select id="getQzjCfData" resultType="java.util.Map" parameterType="java.lang.String">
+    select *,
+           case when sys_code = 'ZFXTBAXT' then CLBZ else clbz end as new_clbz,
+           CASE
+               WHEN NEW_ZMC = '1组' THEN '一组'
+               WHEN NEW_ZMC = '2组' THEN '二组'
+               WHEN NEW_ZMC = '3组' THEN '三组'
+               WHEN NEW_ZMC = '4组' THEN '四组'
+               WHEN NEW_ZMC = '5组' THEN '五组'
+               WHEN NEW_ZMC = '6组' THEN '六组'
+               WHEN NEW_ZMC = '7组' THEN '七组'
+               WHEN NEW_ZMC = '8组' THEN '八组'
+               ELSE NULL END                                       AS NEW_ZMC1
+    from (SELECT e.AJID                                                                                         AS case_id,
+                 e.AJID                                                                                         AS case_num,
+                 e.AJLYBH                                                                                       AS case_source_code,
+                 e.AJLY                                                                                         AS case_source,
+                 CASE
+                     WHEN e.AJLX = '简易程序' THEN 'SIMPLE_FLOW'
+                     WHEN e.AJLX = '一般程序警告' THEN 'GENERAL_FLOW'
+                     ELSE e.AJLXBM END                                                                          AS case_type_code,
+                 CASE
+                     WHEN e.AJLXBM = 'SIMPLE_FLOW' THEN '简易案件'
+                     WHEN e.AJLXBM = 'GENERAL_FLOW' THEN '一般案件'
+                     WHEN e.AJLXBM = 'MAJOR_FLOW' THEN '重大案件'
+                     WHEN e.AJLXBM = 'WICKED_FLOW' THEN '恶性案件'
+                     WHEN e.AJLX = '简易程序' THEN '简易案件'
+                     WHEN e.AJLX = '一般程序警告' THEN '一般案件'
+                     ELSE e.AJLX END                                                                            AS case_type,
+                 e.TSDH                                                                                         AS complaint_num,
+                 e.TSLXBM                                                                                       AS complaint_type_code,
+                 e.JJDCWMXB                                                                                     AS handover_num,
+                 e.JCDH                                                                                         AS check_num,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.JCKSSJ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS check_start_time,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(
+                                                                      REGEXP_REPLACE(REGEXP_REPLACE(e.lasj, '-', ''), ':', ''),
+                                                                      ' ', ''), '年', ''), '月', ''), '日',
+                                '')                                                                             AS register_time,
+                 e.CLJZ                                                                                         AS clbz,
+                 e.CLJZBM                                                                                       AS clbzbm,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.JCKJSJ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS check_end_time,
+                 e.JCS_1                                                                                        AS check_province,
+                 e.JCS_2                                                                                        AS check_city,
+                 e.JCQ_3                                                                                        AS check_area,
+                 e.JCJD_4                                                                                       AS check_street,
+                 e.ZZJCJL                                                                                       AS conclusion,
+                 e.JCJG                                                                                         AS check_result,
+                 e.JCJTDZ                                                                                       AS address,
+                 CASE
+                     WHEN e.HYLBBM IN
+                          ('HXY', 'HWY', 'HLY', 'HHY', 'HWX', 'HKY', 'HQX', 'HJP', 'HSL', 'HZL', 'HTC', 'HZX', 'FJP',
+                           'FWX', 'FKY', 'FXY', 'FLY', 'FQX', 'FSL', 'FZL', 'FWY', 'FHY') THEN 'YZ'
+                     WHEN e.HYLBBM IN ('CXYS', 'DLYF', 'GLCW', 'GJLZGL', 'GLCQWH') THEN 'LZ'
+                     WHEN e.HYLBBM IN ('01', '02', '03', '04', '05', '99', 'YYAQ', 'BHSS', 'ZXAQ') THEN 'GD'
+                     WHEN e.HYLBBM IN ('CZ', 'XLZD', 'CL', 'GJHY') THEN 'GJ'
+                     WHEN e.HYLBBM IN ('CSDL', 'GL', 'GDYH') THEN 'ZJ'
+                     ELSE '' END                                                                                AS industry_code,
+                 CASE
+                     WHEN e.HYLBBM IN
+                          ('HXY', 'HWY', 'HLY', 'HHY', 'HWX', 'HKY', 'HQX', 'HJP', 'HSL', 'HZL', 'HTC', 'HZX', 'FJP',
+                           'FWX', 'FKY', 'FXY', 'FLY', 'FQX', 'FSL', 'FZL', 'FWY', 'FHY') THEN '运政行业'
+                     WHEN e.HYLBBM IN ('CXYS', 'DLYF', 'GLCW', 'GJLZGL', 'GLCQWH') THEN '路政行业'
+                     WHEN e.HYLBBM IN ('01', '02', '03', '04', '05', '99', 'YYAQ', 'BHSS', 'ZXAQ') THEN '轨道行业'
+                     WHEN e.HYLBBM IN ('CZ', 'XLZD', 'CL', 'GJHY') THEN '公交行业'
+                     WHEN e.HYLBBM IN ('CSDL', 'GL', 'GDYH') THEN '质监行业'
+                     ELSE '' END                                                                                AS industry_name,
+                 CASE
+                     WHEN e.HYLBBM = 'GJLZGL' THEN 'DLYHYFW'
+                     WHEN e.HYLBBM = 'GLCQWH' THEN 'GLCQWH'
+                     WHEN e.HYLBBM = 'CXYS' THEN 'CXYS'
+                     WHEN e.HYLBBM = 'DLYF' THEN 'DLYHYFW'
+                     WHEN e.HYLBBM = 'GLCW' THEN 'GLCQWH'
+                     WHEN e.HYLBBM = 'YYAQ' THEN 'YYAQ'
+                     WHEN e.HYLBBM = 'BHSS' THEN 'BHQSB'
+                     WHEN e.HYLBBM = 'ZXAQ' THEN 'ZXAQ'
+                     ELSE e.HYLBBM END                                                                          AS industry_type_code,
+                 CASE
+                     WHEN e.HYLBBM = 'GJLZGL' THEN '道路养护与服务'
+                     WHEN e.HYLBBM = 'GLCQWH' THEN '公路产权维护'
+                     WHEN e.HYLBBM = 'CXYS' THEN '超限运输'
+                     WHEN e.HYLBBM = 'DLYF' THEN '道路养护与服务'
+                     WHEN e.HYLBBM = 'GLCW' THEN '公路产权维护'
+                     WHEN e.HYLBBM = 'YYAQ' THEN '运营安全'
+                     WHEN e.HYLBBM = 'BHSS' THEN '保护区、设备设施'
+                     WHEN e.HYLBBM = 'ZXAQ' THEN '秩序安全'
+                     WHEN e.HYLBBM = 'HXY' THEN '巡游车'
+                     WHEN e.HYLBBM = 'HWY' THEN '网约车'
+                     WHEN e.HYLBBM = 'HLY' THEN '旅游车'
+                     WHEN e.HYLBBM = 'HHY' THEN '货运及货运站经营'
+                     WHEN e.HYLBBM = 'HWX' THEN '化学危险品'
+                     WHEN e.HYLBBM = 'HKY' THEN '客运及客运站经营'
+                     WHEN e.HYLBBM = 'HQX' THEN '机动车维修'
+                     WHEN e.HYLBBM = 'HJP' THEN '机动车驾驶员培训'
+                     WHEN e.HYLBBM = 'HSL' THEN '水路运输'
+                     WHEN e.HYLBBM = 'HZL' THEN '租赁行业'
+                     WHEN e.HYLBBM = 'HTC' THEN '停车管理'
+                     WHEN e.HYLBBM = 'HZX' THEN '非机动车管理'
+                     WHEN e.HYLBBM = 'FJP' THEN '非法经营驾驶员培训'
+                     WHEN e.HYLBBM = 'FWX' THEN '非法经营化学危险品'
+                     WHEN e.HYLBBM = 'FKY' THEN '非法经营客运及客运站'
+                     WHEN e.HYLBBM = 'FXY' THEN '非法经营巡游车'
+                     WHEN e.HYLBBM = 'FLY' THEN '非法经营旅游车'
+                     WHEN e.HYLBBM = 'FQX' THEN '非法经营汽修'
+                     WHEN e.HYLBBM = 'FSL' THEN '非法经营水路运输'
+                     WHEN e.HYLBBM = 'FZL' THEN '非法经营租赁'
+                     WHEN e.HYLBBM = 'FWY' THEN '非法经营网约车'
+                     WHEN e.HYLBBM = 'FHY' THEN '非法经营货运'
+                     ELSE e.HYLB END                                                                            AS industry_type,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.FXSJ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS punish_time,
+                 e.AFWZ                                                                                         AS case_address,
+                 e.WFXW                                                                                         AS Illegal_activities,
+                 e.WFQX                                                                                         AS Illegal_situation,
+                 e.WFXWBM                                                                                       AS Illegal_activities_code,
+                 e.WFQXBM                                                                                       AS Illegal_situation_code,
+                 e.ZQBH                                                                                         AS powers_num,
+                 e.CFFSBM                                                                                       AS punish_way_code,
+                 e.CFFS                                                                                         AS punish_way,
+                 cast(IFNULL(e.CFJE, 0) AS DECIMAL(18, 6))                                                      AS punis_money,
+                 e.JKHDFS                                                                                       AS payment_check_type,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.JKHDSJ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS payment_check_time,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.JKXXFSSJ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS payment_send_time,
+                 e.GDBH                                                                                         AS file_num,
+                 CASE
+                     WHEN e.ANJG = 'CFJA' THEN '处罚结案'
+                     WHEN e.ANJG = 'ZC' THEN '立案'
+                     WHEN e.ANJG = 'BYLA' THEN '不予立案'
+                     WHEN e.ANJG = 'XA' THEN '撤销立案'
+                     WHEN e.ANJG = 'TZDC' THEN '终止调查'
+                     WHEN e.ANJG = 'BYCFJA' THEN '不予处罚结案'
+                     WHEN e.ANJG = 'CXCFJD' THEN '撤销处罚决定'
+                     WHEN e.ANJG = 'ZGHGJA' THEN '责改合格结案'
+                     WHEN e.ANJG = 'YSJA' THEN '案件移送后调查终结'
+                     WHEN e.ANJG = 'YTJA' THEN '约谈结案'
+                     WHEN e.ANJG = 'PJJA' THEN '批评教育结案'
+                     ELSE e.ANJG END                                                                            AS case_result,
+                 CASE WHEN e.AJZTBM = 'YBJ' THEN 'GD' ELSE e.ANJGBH END                                         AS case_result_code,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.JASJ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS case_close_time,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.CFJDSSJ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS punish_decision_word_time,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.LRSJ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS input_time,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.FCSJ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS release_car_time,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.FSFSSJ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS un_tax_time,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.YHDZSJ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS arrival_time,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.CFJDSJ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS punish_decision_time,
+                 e.AY                                                                                           AS case_reason,
+                 CASE
+                     WHEN e.ZDMC LIKE '%一支队%' AND e.ZDMC NOT LIKE '%十一支队%' THEN '137'
+                     WHEN e.ZDMC LIKE '%二支队%' AND e.ZDMC NOT LIKE '%十二支队%' THEN '144'
+                     WHEN e.ZDMC LIKE '%三支队%' AND e.ZDMC NOT LIKE '%十三支队%' THEN '150'
+                     WHEN e.ZDMC LIKE '%四支队%' AND e.ZDMC NOT LIKE '%十四支队%' THEN '156'
+                     WHEN e.ZDMC LIKE '%五支队%' AND e.ZDMC NOT LIKE '%十五支队%' THEN '162'
+                     WHEN e.ZDMC LIKE '%六支队%' AND e.ZDMC NOT LIKE '%十六支队%' THEN '169'
+                     WHEN e.ZDMC LIKE '%七支队%' THEN '176'
+                     WHEN e.ZDMC LIKE '%八支队%' THEN '183'
+                     WHEN e.ZDMC LIKE '%九支队%' THEN '189'
+                     WHEN e.ZDMC LIKE '%十支队%' THEN '208'
+                     WHEN e.ZDMC LIKE '%十一支队%' THEN '228'
+                     WHEN e.ZDMC LIKE '%十二支队%' THEN '235'
+                     WHEN e.ZDMC LIKE '%十三支队%' OR e.sys_code = 'GDJTZFGLXT' THEN '242'
+                     WHEN e.ZDMC LIKE '%十四支队%' THEN '255'
+                     WHEN e.ZDMC LIKE '%十五支队%' THEN '260'
+                     WHEN e.ZDMC LIKE '%十六支队%' THEN '265'
+                     WHEN e.ZDMC LIKE '%北京市交通委员会违章处理处%' THEN '124'
+                     WHEN e.ZDMC LIKE '%案件审理处%' THEN '124'
+                     WHEN e.sys_code = 'ZFXTBAXT' then e.ZDID
+                     ELSE '1' END                                                                               AS enforce_organ_id,
+                 CASE
+                     WHEN e.sys_code = 'GDJTZFGLXT' THEN '十三支队'
+                     ELSE REGEXP_REPLACE(REGEXP_REPLACE(e.ZDMC, '北京市交通运输综合执法总队', ''),
+                                         '北京市交通委员会违章处理处',
+                                         '案件审理处') END                                                      AS enforce_organ_name,
+                 CASE
+                     WHEN e.DDID = 'd7d76db611404ffb85f96465424d0d11' THEN '139'
+                     WHEN e.DDID = '5378f834b22f47bb96ef37f2147a937f' THEN '141'
+                     WHEN e.DDID = 'b58d3b1654e14ab0885c1427ac252a21' THEN '142'
+                     WHEN e.DDID = '41cab08539f44f809677e088f0e97c20' THEN '143'
+                     WHEN e.DDID = 'a4e2a7ddbc924ff79ca66908c2dd1b6f' THEN '154'
+                     WHEN e.DDID = '47f7cf17c5fd463da3acc23a3ed6c951' THEN '155'
+                     WHEN e.DDID = '40870898e9ac42cda010c74a0662f899' THEN '160'
+                     WHEN e.DDID = 'dcd7fe0d9ec442fa92f12d45e51f79e7' THEN '161'
+                     WHEN e.DDID = '66d4211bc5ca46638e66deff37f8cae9' THEN '166'
+                     WHEN e.DDID = 'd1a3393fec29495f9db02cb1477a5440' THEN '167'
+                     WHEN e.DDID = '8dd167d17b80403db9ac56dc49d30879' THEN '168'
+                     WHEN e.DDID = 'e941b49688d74383bfcb53ca11052f34' THEN '173'
+                     WHEN e.DDID = 'f25266c8c7f548f091f5aca976ee6020' THEN '174'
+                     WHEN e.DDID = '44703de8689443f0837c1849849aa690' THEN '175'
+                     WHEN e.DDID = '7964b5dbc2644b119a7ecd86bd5a801f' THEN '180'
+                     WHEN e.DDID = '8b104b9b55094d029c5db022d086f5a0' THEN '181'
+                     WHEN e.DDID = 'c0b9fdbd532941c79f027b5cb4a922b5' THEN '182'
+                     WHEN e.DDID = 'd71e952f892f4c2fb94637b12d8cd662' THEN '187'
+                     WHEN e.DDID = 'd4068cba3b3845309f9a4141251b05a8' THEN '188'
+                     WHEN e.DDID = '721c2349a7394811ac1cfd6628ffecfc' THEN '232'
+                     WHEN e.DDID = '574562a13b7542a9a11e8720a211f565' THEN '233'
+                     WHEN e.DDID = '73f482f8e53045de8f6de8e0e1afd398' THEN '234'
+                     WHEN e.DDID = '045ce4adc8c949f798d58d839827cc81' THEN '239'
+                     WHEN e.DDID = '10c288dcf514487aabfcaf653a30f971' THEN '240'
+                     WHEN e.DDID = 'fb17aece06ef409ebf5e0b6c5ef5e8a2' THEN '241'
+                     ELSE e.DDID END                                                                            AS enforce_organ1_id,
+                 CASE
+                     WHEN e.ZDMC LIKE '%一支队%' AND e.ZDMC NOT LIKE '%十一支队%' AND e.DDMC LIKE '%线上执法岗%'
+                         THEN '执法综合科'
+                     ELSE e.DDMC END                                                                            AS enforce_organ1_name,
+                 CASE
+                     WHEN e.FDID = 'ae8df51d44714f2fa79cf80c6ae06513' THEN '295'
+                     WHEN e.FDID = 'e2aaeeaff55f4e5ab78637d0cafd0e89' THEN '296'
+                     WHEN e.FDID = '32e6c517826246eca66792665fabcfed' THEN '297'
+                     WHEN e.FDID = 'd0a97942869946e288e1c1601a368d75' THEN '298'
+                     WHEN e.FDID = 'eebfedd026f24c739f04276d4c3dee72' THEN '299'
+                     WHEN e.FDID = '51bf36b6349344cb928c1a7ecf79b1d3' THEN '300'
+                     WHEN e.FDID = '3d54a73e9b154a459787e15f1b29c3da' THEN ''
+                     WHEN e.FDID = 'c3a77d94270c49fb824525a87a1c3be1' THEN ''
+                     WHEN e.FDID = '6d723b35c02d41428dee0ba2d0431e8e' THEN '302'
+                     WHEN e.FDID = '45eb39b1aad34ab5b27739b4acf01071' THEN '303'
+                     WHEN e.FDID = '06058fe22c03427a9f0f512294ab4166' THEN '304'
+                     WHEN e.FDID = 'd4e55d3b30e541e9a6b2456bec63318e' THEN '305'
+                     WHEN e.FDID = '99c947022afd44c1808411581af9ee39' THEN '306'
+                     WHEN e.FDID = '64e54584f92d49929fabb5eed5d17da7' THEN '307'
+                     WHEN e.FDID = 'ba59b0e980884389bfba73495d0166de' THEN '309'
+                     WHEN e.FDID = 'ae05fcd0be214b0187245ecbe74671a4' THEN '310'
+                     WHEN e.FDID = '0bea9c768284477aa180602f0911c6fa' THEN '311'
+                     WHEN e.FDID = '9126c07820d04c9aa171fe082e32c6ba' THEN '312'
+                     WHEN e.FDID = '632f0201fb2043d2b625e2f26d8d350c' THEN '313'
+                     WHEN e.FDID = '6ff5fcc6a8a34422958c877b49a55f4d' THEN '314'
+                     WHEN e.FDID = '77924092fe444efc9a1ffd3e6e2d03cb' THEN '316'
+                     WHEN e.FDID = '3e3b58e907e340a49fe47be489393eef' THEN '317'
+                     WHEN e.FDID = '937587685f9841799405adf797043b3c' THEN '686'
+                     WHEN e.FDID = '0065ffecd31946c281b1299ff438d7d3' THEN '318'
+                     WHEN e.FDID = '025ed0e802954e3e91f19da9833c6a29' THEN '319'
+                     WHEN e.FDID = '778909a9610f48b199bb8c7ad4cf2d69' THEN ''
+                     WHEN e.FDID = 'e2f70d55e5d948c1af02c2e3180f6adf' THEN '320'
+                     WHEN e.FDID = 'c156f9e3f1574b869df2d8ca56e636c2' THEN '321'
+                     WHEN e.FDID = 'e65355f8da194749ae85c030c1f99514' THEN '322'
+                     WHEN e.FDID = 'd59e09d1ec2d4b25b104118d0785e4e3' THEN '325'
+                     WHEN e.FDID = '03e8a5a12be64aefbbd3fa9fee4e733b' THEN '326'
+                     WHEN e.FDID = '34dc7d5294484566ba8ebdca7b5e5856' THEN ''
+                     WHEN e.FDID = 'cc1ae0efcfdc4c1fb1d7abaa91a4c2c4' THEN '327'
+                     WHEN e.FDID = '495bd54b4b554e1ab08724ae64ca87ec' THEN '328'
+                     WHEN e.FDID = '0c33caadb5e94297a56485d7354170bb' THEN '329'
+                     WHEN e.FDID = 'c4c906ba49bb4aed938b2ba51dddd903' THEN '330'
+                     WHEN e.FDID = 'b8d3a8f4224b4b4cb92d6c55bf981bf0' THEN '331'
+                     WHEN e.FDID = '370a8ae051954d2d8df75ad3124125bc' THEN '332'
+                     WHEN e.FDID = '04c10053e80d4fecb5373162ed449660' THEN '333'
+                     WHEN e.FDID = '3eaa678df9244438ad47306453294525' THEN '334'
+                     WHEN e.FDID = 'f7f6cb632f79440d97c720b45439dd8c' THEN '335'
+                     WHEN e.FDID = '3dad8fefd9464e018f5d234dee213f4f' THEN '336'
+                     WHEN e.FDID = '950e08fd1f48488a98941a769903f808' THEN '337'
+                     WHEN e.FDID = '4c95de3d5c504b45884a2ff335006898' THEN '338'
+                     WHEN e.FDID = 'f717090b73b045738e3f3d068ee2a708' THEN '340'
+                     WHEN e.FDID = '21e58b7ac88d47cb8507015f64efe2b3' THEN '341'
+                     WHEN e.FDID = 'fda5cf25ca084e11b9c04a4cf78ef07b' THEN ''
+                     WHEN e.FDID = 'd93dd5bb79f8478381876f6afae20e80' THEN '342'
+                     WHEN e.FDID = '25312369cfa642198b4ba7e1ed78433b' THEN '343'
+                     WHEN e.FDID = 'fac3aab1a22e44ada53a24bde3ff5d02' THEN '344'
+                     WHEN e.FDID = 'b824a880c784420895fc0640cb1bfe60' THEN '364'
+                     WHEN e.FDID = '759a915f0d93477c938992473d32367a' THEN '365'
+                     WHEN e.FDID = 'd82a7a5e350041d2a67eac0cbbb9a074' THEN '366'
+                     WHEN e.FDID = 'f0d7b74e76d44e73b2d9edc1cbbb0a39' THEN '367'
+                     WHEN e.FDID = 'd84e6ef7e701499298adcb1512e6fc7a' THEN '368'
+                     WHEN e.FDID = 'a6174bf992264d49878eca71dc8e1ce8' THEN '369'
+                     WHEN e.FDID = 'fafbe246563f4c9993a02b27ef8a025c' THEN '371'
+                     WHEN e.FDID = '8bc85335676a46e4a03d729bc883695a' THEN '373'
+                     WHEN e.FDID = 'ef298076ff184d718963c26058efd13a' THEN '375'
+                     ELSE e.FDID END                                                                            AS enforce_organ2_id,
+                 e.FDMC                                                                                         AS enforce_organ2_name,
+                 f.DSRLXBM                                                                                      AS party_type_code,
+                 CASE f.DSRLXBM WHEN 'GR' THEN '处罚个人'
+                                WHEN 'QY' THEN '处罚企业'
+                                WHEN 'NON_COR_ORG' THEN '非法人组织'
+                                WHEN 'INDIV_BUSI' THEN '个体工商户'
+                                    END                         AS party_type,
+                 ''                                                                                             AS party_info,
+                 CASE
+                     WHEN e.LJCSBM = '正常' THEN '01'
+                     WHEN e.LJCSBM = '预警' THEN '02'
+                     WHEN e.LJCSBM = '报警'
+                         THEN '03' END                                                                          AS recorder_code,
+                 CASE
+                     WHEN e.KYCSBM = '正常' THEN '01'
+                     WHEN e.KYCSBM = '预警' THEN '02'
+                     WHEN e.KYCSBM = '报警'
+                         THEN '03' END                                                                          AS withhold_code,
+                 CASE
+                     WHEN e.KQZFBM = '正常' THEN '01'
+                     WHEN e.KQZFBM = '预警' THEN '02'
+                     WHEN e.KQZFBM = '报警'
+                         THEN '03' END                                                                          AS cross_code,
+                 CASE
+                     WHEN e.ZYCLQBM = '正常' THEN '01'
+                     WHEN e.ZYCLQBM = '预警' THEN '02'
+                     WHEN e.ZYCLQBM = '报警'
+                         THEN '03' END                                                                          AS free_code,
+                 e.TZBM                                                                                         AS hear_code,
+                 e.TZ                                                                                           AS hear,
+                 e.SFJTTL                                                                                       AS is_discuss,
+                 CASE
+                     WHEN e.AJYJ LIKE '%非法运营二次%' THEN '01'
+                     WHEN e.AJYJ LIKE '%非法运营三次%' THEN '02'
+                     when e.AJYJ = '2' then '01'
+                     when e.AJYJ = '3' then '02'
+                     ELSE '' END                                                                                AS case_handover_num,
+                 CASE
+                     WHEN e.AJYJ LIKE '%非法运营二次%' THEN '非法运营二次'
+                     WHEN e.AJYJ LIKE '%非法运营三次%' THEN '非法运营三次'
+                     when e.AJYJ = '2' then '非法运营二次'
+                     when e.AJYJ = '3' then '非法运营三次'
+                     ELSE e.AJYJ END                                                                            AS case_handover,
+                 ''                                                                                             AS info_change_code,
+                 CASE WHEN sfyxxdjwp = '是' THEN '00' ELSE e.KYFSBM END                                         AS withhold_type_code,
+                 CASE WHEN sfyxxdjwp = '是' THEN '先登' ELSE e.KYFS END                                         AS withhold_type,
+                 ''                                                                                             AS withhold_content_code,
+                 e.KYNR                                                                                         AS withhold_content,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.KYKSSJ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS withhold_start_time,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.DYCKYSJ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS withhold_end_time,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.YCKYKSSJ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS extend_start_time,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.YCKYSJ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS extend_end_time,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.SJJSSJ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS actual_end_time,
+                 ''                                                                                             AS car_type_clone_code,
+                 e.KLC                                                                                          AS car_type_clone,
+                 ''                                                                                             AS car_type_muck_code,
+                 ''                                                                                             AS car_type_muck,
+                 ''                                                                                             AS car_check_area,
+                 e.CFDQX                                                                                        AS car_start_area,
+                 e.MDDQX                                                                                        AS car_end_area,
+                 ''                                                                                             AS car_check_address,
+                 e.CFDJD                                                                                        AS car_start_address,
+                 e.MDDJD                                                                                        AS car_end_address,
+                 CONCAT_WS('、', e.ZFRY1ID, e.ZFRY2ID)                                                           AS enforce_people_id,
+                 CONCAT_WS('、', e.ZFRY1MC, e.ZFRY2MC)                                                           AS enforce_people_name,
+                 e.ZFRY1ID                                                                                      AS enforce_people1_id,
+                 e.ZFRY1MC                                                                                      AS enforce_people1_name,
+                 e.ZFRY2ID                                                                                      AS enforce_people2_id,
+                 e.ZFRY2MC                                                                                      AS enforce_people2_name,
+                 ''                                                                                             AS is_nofilling,
+                 ''                                                                                             AS is_cancelCase,
+                 '0'                                                                                            AS is_delete,
+                 e.WFXWBM                                                                                       AS wzxw,
+                 e.WFXW                                                                                         AS wzxwx,
+                 CASE
+                     WHEN e.ZDMC LIKE '%一支队%' AND e.ZDMC NOT LIKE '%十一支队%' THEN '137'
+                     WHEN e.ZDMC LIKE '%二支队%' AND e.ZDMC NOT LIKE '%十二支队%' THEN '144'
+                     WHEN e.ZDMC LIKE '%三支队%' AND e.ZDMC NOT LIKE '%十三支队%' THEN '150'
+                     WHEN e.ZDMC LIKE '%四支队%' AND e.ZDMC NOT LIKE '%十四支队%' THEN '156'
+                     WHEN e.ZDMC LIKE '%五支队%' AND e.ZDMC NOT LIKE '%十五支队%' THEN '162'
+                     WHEN e.ZDMC LIKE '%六支队%' AND e.ZDMC NOT LIKE '%十六支队%' THEN '169'
+                     WHEN e.ZDMC LIKE '%七支队%' THEN '176'
+                     WHEN e.ZDMC LIKE '%八支队%' THEN '183'
+                     WHEN e.ZDMC LIKE '%九支队%' THEN '189'
+                     WHEN e.ZDMC LIKE '%十支队%' THEN '208'
+                     WHEN e.ZDMC LIKE '%十一支队%' THEN '228'
+                     WHEN e.ZDMC LIKE '%十二支队%' THEN '235'
+                     WHEN e.ZDMC LIKE '%十三支队%' THEN '242'
+                     WHEN e.ZDMC LIKE '%十四支队%' THEN '255'
+                     WHEN e.ZDMC LIKE '%十五支队%' THEN '260'
+                     WHEN e.ZDMC LIKE '%十六支队%' THEN '265'
+                     WHEN e.ZDMC LIKE '%北京市交通委员会违章处理处%' THEN '124'
+                     ELSE '1' END                                                                               AS org_id,
+                 REGEXP_REPLACE(REGEXP_REPLACE(e.ZDMC, '北京市交通运输综合执法总队', ''), '北京市交通委员会违章处理处',
+                                '案件审理处')                                                                   AS org_name,
+                 e.JCQK                                                                                         AS jcqk,
+                 e.WZSY                                                                                         AS wzsy,
+                 e.WZRQZ                                                                                        AS wzrqz,
+                 e.SFYXWBL                                                                                      AS sfyxwbl,
+                 e.SFYXXDJWP                                                                                    AS sfyxxdjwp,
+                 e.SFYTZS                                                                                       AS sfytzs,
+                 e.OPERATE_ID                                                                                   AS operate_id,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.OPERATE_DATE, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS operate_date,
+                 e.JGCDRS                                                                                       AS jgcdrs,
+                 e.GACDRS                                                                                       AS gacdrs,
+                 e.GSCDRS                                                                                       AS gscdrs,
+                 e.BDCDRS                                                                                       AS bdcdrs,
+                 e.SL                                                                                           AS sl,
+                 e.QT                                                                                           AS qt,
+                 e.ZDBH                                                                                         AS zdbh,
+                 e.ZHONGDMC                                                                                     AS zhongdmc,
+                 e.FRDB                                                                                         AS frdb,
+                 e.AJBH                                                                                         AS bdbh,
+                 e.CLSYRXZ                                                                                      AS clsyrxz,
+                 e.XXDJBCNR                                                                                     AS xxdjbcnr,
+                 e.SFYC                                                                                         AS SFYC,
+                 e.SSQY                                                                                         AS ssqy,
+                 e.DLYSZH                                                                                       AS dlyszh,
+                 e.TBBZ                                                                                         AS tbbz,
+                 e.AJZT                                                                                         AS ajzt_new,
+                 CASE
+                     WHEN AJZTBM = 'YBJ' THEN '办结'
+                     WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'JCJD' then '检查阶段'
+                     WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'LASP' then '立案审批'
+                     WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'DCQZ' then '调查取证'
+                     WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'SCJD' then '审查决定'
+                     WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'SDZX' then '送达执行'
+                     WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'JA' then '结案报告'
+                     WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'GD' then '归档'
+                     WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'BJ' THEN '办结'
+                     ELSE e.AJZT END                                                                            AS ajzt,
+                 CASE
+                     WHEN AJZTBM = 'YBJ' THEN '办结'
+                     WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'JCJD' then '检查阶段'
+                     WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'LASP' then '立案审批'
+                     WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'DCQZ' then '调查取证'
+                     WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'SCJD' then '审查决定'
+                     WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'SDZX' then '送达执行'
+                     WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'JA' then '结案报告'
+                     WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'GD' then '归档'
+                     WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'BJ' THEN '办结'
+                     ELSE NULL END                                                                              AS ajjd,
+                 CASE
+                     WHEN AJZTBM = 'YBJ' THEN 'BJ'
+                     WHEN e.sys_code = 'ZFXTBAXT' AND
+                          e.NEW_AJZTBM IN ('JCJD', 'LASP', 'DCQZ', 'SCJD', 'SDZX', 'JA', 'GD', 'BJ') THEN e.NEW_AJZTBM
+                     ELSE e.AJZTBM END                                                                          AS ajztbm,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.ajcjsj, '-', ''), ':', ''), ' ', '')            AS cjsj,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.XGSJ, '-', ''), ':', ''), ' ', '')              AS xgsj,
+                 e.SYS_CODE                                                                                     AS sys_code,
+                 case e.SYS_NAME when '执法协调办案系统' then '执法协同办案系统' else e.SYS_NAME end            AS sys_name,
+
+                 ''                                                                                             AS discretion_datum_num,
+                 ''                                                                                             AS QZCSZL,
+                 ''                                                                                             AS is_revokeCase,
+                 ''                                                                                             AS is_noCaseClosed,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.ZKCLRQ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS suspended_time,
+                 ''                                                                                             AS is_seizureTime,
+                 ''                                                                                             AS car_type_black,
+                 ''                                                                                             AS is_reconsideration,
+                 ''                                                                                             AS XDQRWCL,
+                 ''                                                                                             AS reconsideration_time,
+                 ''                                                                                             AS mandatory_remove_time,
+                 e.KYFSBM                                                                                         AS handle_method_code,
+                 e.KYFS                                                                                         AS handle_method,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.ZLZGRQ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS correct_update_time,
+                 ''                                                                                             AS car_type_cold,
+                 ''                                                                                             AS car_type_black_code,
+                 ''                                                                                             AS XDBCJG,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.CXLARQ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS revokeCase_time,
+                 ''                                                                                             AS reconsideration_code,
+                 ''                                                                                             AS JKSSD,
+                 ''                                                                                             AS infoChange_time,
+                 ''                                                                                             AS KYLXBM,
+                 ''                                                                                             AS mandatory_uninstall_time,
+                 ''                                                                                             AS immediately_substitute_time,
+                 ''                                                                                             AS correct_update,
+                 ''                                                                                             AS KYLX,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.XXDJRQ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS first_register_time,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.JTTLRQ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS discuss_time,
+                 ''                                                                                             AS QLGZ,
+                 ''                                                                                             AS car_type_cold_code,
+                 ''                                                                                             AS penalties,
+                 ''                                                                                             AS QZBCZTBM,
+                 ''                                                                                             AS archive_time,
+                 ''                                                                                             AS reconsideration,
+                 ''                                                                                             AS QZCSZLBM,
+                 ''                                                                                             AS survey_stop,
+                 ''                                                                                             AS BCDD,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.TZRQ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS hear_time,
+                 ''                                                                                             AS enforcement,
+                 ''                                                                                             AS cancelCase_time,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.SSKYRQ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS implement_seize_time,
+                 ''                                                                                             AS QZBCZT,
+                 ''                                                                                             AS is_compulsoryCase,
+                 ''                                                                                             AS seizure_time,
+                 ''                                                                                             AS double_publicity_upload,
+                 ''                                                                                             AS is_caseClosed,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.BYLARQ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS nofilling_time,
+                 ''                                                                                             AS WDKZ,
+                 REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.ZZDCRQ, '-', ''), ':', ''), ' ',
+                                '')                                                                             AS survey_stop_time,
+                 ''                                                                                             AS mandatory_time,
+                 ''                                                                                             AS mandatory_detach_time,
+                 ''                                                                                             AS BCDDBM,
+                 ''                                                                                             AS JSRSSD,
+                 ''                                                                                             AS is_penaltyCaseClosed,
+                 ''                                                                                             AS implement_seized_time,
+                 ''                                                                                             AS XDBCJGBM,
+                 ''                                                                                             AS BAQXTS,
+                 e.BYCFRQ                                                                                       AS penaltyCase_time,
+                 e.ZKNR                                                                                         AS suspended_content,
+                 e.ZKNRBM                                                                                       AS suspended_content_code,
+                 ''                                                                                             AS substitute_time,
+                 e.OLD_AJBH                                                                                     AS OLD_AJBH,
+                 e.CYZGZH                                                                                       AS CYZGZH,
+                 ''                                                                                             AS CASE_SOURCE_CODE2,
+                 ''                                                                                             AS CASE_SOURCE2,
+                 e.YQZFJC                                                                                       AS YQZFJC,
+                 CASE WHEN e.YQZFJC = '1' THEN '是' WHEN e.YQZFJC = '0' THEN '否' ELSE '' END                   AS YQZFJCMC,
+                 e.JCDDJWZBJD                                                                                   AS JCDDJWZBJD,
+                 e.JCDDJWZBWD                                                                                   AS JCDDJWZBWD,
+                 e.SFBYLA                                                                                       AS SFBYLA,
+                 e.SFXA                                                                                         AS SFXA,
+                 e.SFZZDC                                                                                       AS SFZZDC,
+                 e.SFJZLZG                                                                                      AS SFJZLZG,
+                 e.SFJZLZGHG                                                                                    AS SFJZLZGHG,
+                 e.SFCX                                                                                         AS SFCX,
+                 e.SFZCCF                                                                                       AS SFZCCF,
+                 e.SFJBCDCZCCF                                                                                  AS SFJBCDCZCCF,
+                 e.CHECK_CASE_ID                                                                                AS CHECK_CASE_ID,
+                 e.DEPT_PATH                                                                                    AS DEPT_PATH,
+                 e.ZMC                                                                                          AS ZMC,
+                 CASE
+                     WHEN e.SYS_CODE = 'GDJTZFGLXT' AND e.DEPT_PATH LIKE '%一大队%' AND e.DEPT_PATH LIKE '%组'
+                         THEN CONCAT(CAST(SUBSTRING(e.ZMC, 5, 2) AS INT), '组')
+                     WHEN e.SYS_CODE = 'GDJTZFGLXT' AND e.DEPT_PATH LIKE '%二大队%' AND e.DEPT_PATH LIKE '%组'
+                         THEN RIGHT(e.DEPT_PATH, 2)
+                     WHEN e.SYS_CODE = 'GDJTZFGLXT' AND e.DEPT_PATH LIKE '%三大队%' AND e.DEPT_PATH LIKE '%组' AND
+                          MOD(CAST(REGEXP_REPLACE(e.ZMC, '组', '') AS INT), 4) > 0
+                         THEN CONCAT(MOD(CAST(REGEXP_REPLACE(e.ZMC, '组', '') AS INT), 4), '组')
+                     WHEN e.SYS_CODE = 'GDJTZFGLXT' AND e.DEPT_PATH LIKE '%三大队%' AND e.DEPT_PATH LIKE '%组' AND
+                          MOD(CAST(REGEXP_REPLACE(e.ZMC, '组', '') AS INT), 4) = 0 THEN CONCAT(4, '组')
+                     WHEN e.SYS_CODE = 'GDJTZFGLXT' AND e.DEPT_PATH LIKE '%四大队%' AND e.DEPT_PATH LIKE '%组'
+                         THEN CONCAT(CAST(REGEXP_REPLACE(e.ZMC, '组', '') AS INT), '组')
+                     WHEN e.SYS_CODE = 'GDJTZFGLXT' AND e.DEPT_PATH LIKE '%五大队%' AND e.DEPT_PATH LIKE '%-%'
+                         THEN CONCAT(CAST(RIGHT(e.DEPT_PATH, 2) AS INT), '组')
+                     ELSE NULL END                                                                              AS NEW_ZMC,
+                 ''                                                                                             AS SCJXJ,
+                 f.CLPH                                                                                         AS CLPH,
+                 CASE
+                     WHEN e.sys_code = 'WLYYCZQCJGFWXT' THEN g.DOC_NO
+                     WHEN e.sys_code = 'GDJTZFGLXT' THEN m.JDSWH END                                            AS WSBH,
+                 n.car_suspended_type_code                                                                      AS car_suspended_type_code,
+                 n.car_suspended_type                                                                           AS car_suspended_type,
+                 ''                                                                                             AS powers_name,
+                 ''                                                                                             AS CFYJ_CODE,
+                 ''                                                                                             AS CFSYFLFG,
+                 ''                                                                                             AS WFSYFLFG,
+                 ''                                                                                             AS CFT,
+                 ''                                                                                             AS CFK,
+                 ''                                                                                             AS CFX,
+                 ''                                                                                             AS WFT,
+                 ''                                                                                             AS WFK,
+                 ''                                                                                             AS WFX,
+                 ''                                                                                             AS WFYJ_CODE,
+                 ''                                                                                             AS IS_COLLECTIVE_DISCUSSION,
+                 ''                                                                                             AS COLLECTIVE_DISCUSSION_DATE,
+                 ''                                                                                             AS COLLECTIVE_DISCUSS_HOST_NAME,
+                 ''                                                                                             AS COLLECTIVE_DISCUSS_ATTENDER,
+                 ''                                                                                             AS INFORMINGBOOK_DELIVERY_DATE,
+                 ''                                                                                             AS WFXWFL_CF,
+                 ''                                                                                             AS CFGSQX_CF,
+                 ''                                                                                             AS SDGSQX_CF,
+                 e.IS_INTERNET                                                                                  AS IS_INTERNET,
+                 e.IS_BUREAU                                                                                    AS IS_BUREAU,
+                 e.IS_INTERENT_TRUE_FALSE                                                                       AS IS_INTERENT_TRUE_FALSE,
+                 e.NEED_TO_BUREAU                                                                               AS IS_BUREAU_TRUE_FALSE,
+                 e.IS_MOBILE                                                                                    AS IS_MOBILE,
+                 e.MOBILE_NO                                                                                    AS MOBILE_NO,
+                 e.LONGITUDE                                                                                    AS LONGITUDE,
+                 e.LATITUDE                                                                                     AS LATITUDE,
+                 e.MSFF_MONEY                                                                                   AS MSFF_MONEY,
+                 e.SPECIAL_TYPE_CODE                                                                            as SPECIAL_TYPE_CODE,
+                 e.CREATE_TIME                                                                                  as CREATE_TIME,
+                 e.GXSJ                                                                                         as GXSJ,
+                 e.PLATFORM_NAME,
+                 e.MODULE_NAME,
+                 (case when instr(zfwsmain.doc_name, '法制审核意见书') > 0 then '1' else '0' end)               AS isLegalReview,
+                 laxxb.ZGHGSJ                                                                                   AS zghgsj,
+                 laxxb.PPJYSJ                                                                                   AS ppjysj,
+                 laxxb.YTSJ                                                                                     AS ytsj,
+                 laxxb.AJYSSJ                                                                                   AS ajyssj
+
+          FROM Gxsjsj.ZFXW_LAXX e
+                   LEFT JOIN Gxsjsj.ZFXW_DSRXX f
+                             ON
+                                 e.AJID = f.AJID and e.AJBH not in ('测试')
+                   LEFT JOIN Gxsjsj.ZFWS_XZCFJDS g
+                             ON
+                                 e.AJID = g.CASE_ID
+                   LEFT JOIN Gxsjsj.ZFXW_CFJDXX m
+                             ON
+                                 e.AJID = m.AJID
+                   LEFT JOIN
+               (SELECT CASE WHEN CLLX = '251' THEN 'DXC' WHEN CLLX = '252' THEN 'XXC' ELSE '' END       AS car_suspended_type_code,
+                       CASE WHEN CLLX = '251' THEN '大型车' WHEN CLLX = '252' THEN '小型车' ELSE '' END AS car_suspended_type,
+                       AJBH
+                FROM Gxsjsj.TCC_AJB) n
+               ON
+                   e.AJID = n.AJBH
+                   LEFT JOIN
+               (SELECT POWER_CODE,
+                       POWER_NAME
+                FROM Gxsjsj.WFXW_WFQX
+                GROUP BY POWER_CODE,
+                         POWER_NAME) o
+               ON
+                   e.ZQBH = o.POWER_CODE
+                   LEFT JOIN
+               (SELECT WFXW,
+                       WFQX,
+                       CLJZBM
+                FROM Gxsjsj.WFXW_WFQX
+                GROUP BY WFXW,
+                         WFQX,
+                         CLJZBM) p
+               ON
+                   e.ZQBH = p.CLJZBM
+                       AND e.WFXW = p.WFXW
+                       AND e.WFQX = p.WFQX
+                   left join (select case_id, LISTAGG(doc_name, ',') WITHIN GROUP (ORDER BY case_id) AS doc_name
+                              from GXSJSJ.ZFWS_MAIN_LIST
+                              where doc_name = '法制审核意见书'
+                              group by case_id) zfwsmain on e.ajid = zfwsmain.case_id
+                   left join GXSJSJ.zfxw_laxxb laxxb on laxxb.CASE_ID = e.AJID
+          where e.GXSJ >= #{Date})
+</select>
+    <select id="getWfxwWfqx" resultType="java.util.Map">
+     select
+         d.CFTK AS CFSYFLFG,
+         d.WFTK AS WFSYFLFG,
+         RIGHT ( d.CFTK, LENGTH( d.CFTK ) - INSTR( d.CFTK, '》' ) ) AS CFT,
+         RIGHT ( d.WFTK, LENGTH( d.WFTK ) - INSTR( d.WFTK, '》' ) ) AS WFT,
+         d.CFGSQX AS CFGSQX_CF,
+         d.CFDX AS CFDX,
+         d.WFXW                                                                                                     ,
+         d.WFQX                                                                                                     ,
+         d.HYLB_CODE                                                                                                ,
+         CASE	WHEN sgs.hylb IS NOT NULL THEN '不纳入' ELSE d.WFXWFL 	END AS WFXWFL_CF
+    from
+            Gxsjsj.WFXW_WFQX d
+    left join WFXW_NOT_TO_SGS sgs
+    ON
+            d.hylb = sgs.hylb
+    </select>
+
+    <!-- 检查单数据LeftJoin执法人员数据-->
+    <select id="getJcdData" resultType="java.util.Map">
+        SELECT
+            '' as NEW_ZMC,
+            b.ZDID AS ZDID,  -- 将在Java代码中映射为SSQY
+            b.DDID AS DDID,  -- 将在Java代码中映射为SSQY
+            b.JCDD AS JCDD,  -- 将在Java代码中映射为SSZDQY
+            b.ID AS ID,
+            b.SYS_NAME AS SYS_NAME,
+            b.SYS_CODE AS SYS_CODE,
+            b.CASE_ID AS CASE_ID,
+            b.JCDH AS JCDH,
+            b.JCDMC AS JCDMC,
+            b.XZZFBM AS XZZFBM,
+            b.XZZFZT AS XZZFZT,
+            b.XZJCDMBBH AS XZJCDMBBH,
+            b.XZJCDXLX AS XZJCDXLX,
+            b.JCLB AS JCLB,
+            b.JCFS AS JCFS,
+            b.SSJSWH AS SSJSWH,
+            b.SSJZRWH AS SSJZRWH,
+            TO_CHAR(b.JCRQ, 'YYYYMMDDHH24MISS') AS JCRQ,
+            TO_CHAR(b.JCKSSJ, 'YYYYMMDDHH24MISS') AS JCKSSJ,
+            TO_CHAR(b.JCJSSJ, 'YYYYMMDDHH24MISS') AS JCJSSJ,
+            b.JCDD AS JCDD,
+            b.JLR AS JLR,
+            b.ZFRYQM AS ZFRYQM,
+            b.BJCRQM AS BJCRQM,
+            TO_CHAR(b.CJSJ, 'YYYYMMDDHH24MISS') AS CJSJ,
+            b.XGSJ AS XGSJ,
+            b.CJRY AS CJRY,
+            b.XGRJ AS XGRJ,
+            b.CREATE_TIME AS CREATE_TIME,
+            b.LISTID AS LISTID,
+            b.HYBM AS HYBM, -- 将在Java代码中映射为HYBM
+            b.HY AS HY, -- 将在Java代码中映射为HY
+            CASE
+                WHEN b.HYBM IN ('SFGLGL') THEN 'CXYS'
+                WHEN b.HYBM IN ('GLYHZY') THEN 'DLYHYFW'
+                WHEN b.HYBM IN ('GJLZGL') THEN 'GLCQWH'
+                WHEN b.HYBM IN ('GDBH') THEN '02'
+                WHEN b.HYBM IN ('HGCAQ') THEN 'CSDL'
+                WHEN b.HYBM IN ('GL') THEN 'GL'
+                WHEN b.HYBM IN ('GDYH') THEN 'GDYH'
+                ELSE b.HYBM
+                END AS FIT_HYBM,
+            CASE
+                WHEN b.HYBM IN ('SFGLGL') THEN '超限运输'
+                WHEN b.HYBM IN ('GLYHZY') THEN '道路养护与服务'
+                WHEN b.HYBM IN ('GJLZGL') THEN '公路产权维护'
+                WHEN b.HYBM IN ('GDBH') THEN '轨保检'
+                WHEN b.HYBM IN ('HGCAQ') THEN '城市道路'
+                WHEN b.HYBM IN ('GL') THEN '公路'
+                WHEN b.HYBM IN ('GDYH') THEN '轨道养护'
+                ELSE b.HY
+                END AS FIT_HY,
+            CASE
+                WHEN b.HYBM IN (
+                                'HXY','FXY','HWY','FWY','HLY','FLY','HKY','FKY','HHY','FHY',
+                                'HWX','FWX','HQX','FQX','HZL','FZL','HZX','FZX','HJP','FJP',
+                                'HSL','FSL','HTC','HKLC','HXGG','FXGG'
+                    ) THEN 'YZ'
+                WHEN b.HYBM IN (
+                                'GJLZGL','SFGLGL','GLYHZY','GLYJGL','AQSC','GLCQWH','CXYS','FXCZC'
+                    ) THEN 'LZ'
+                WHEN b.HYBM IN ('01','02','03','04','05','99','GDBH') THEN 'GD'
+                WHEN b.HYBM IN ('GJHY') THEN 'GJ'
+                WHEN b.HYBM IN ('HGCAQ','GL','GDYH') THEN 'ZJ'
+                ELSE ''
+                END AS HYBKBM,
+            CASE
+                WHEN b.HYBM IN (
+                                'HXY','FXY','HWY','FWY','HLY','FLY','HKY','FKY','HHY','FHY',
+                                'HWX','FWX','HQX','FQX','HZL','FZL','HZX','FZX','HJP','FJP',
+                                'HSL','FSL','HTC','HKLC','HXGG','FXGG'
+                    ) THEN '运政行业'
+                WHEN b.HYBM IN (
+                                'GJLZGL','SFGLGL','GLYHZY','GLYJGL','AQSC','GLCQWH','CXYS','FXCZC'
+                    ) THEN '路政行业'
+                WHEN b.HYBM IN ('01','02','03','04','05','99','GDBH') THEN '轨道行业'
+                WHEN b.HYBM IN ('GJHY') THEN '公交行业'
+                WHEN b.HYBM IN ('HGCAQ','GL','GDYH') THEN '质监行业'
+                ELSE ''
+                END AS HYBK,
+            b.JCXS AS JCXS,
+            b.ZDMC as ZDMC,
+            b.JCLX AS JCLX,
+            CASE
+                b.JCLX
+                WHEN '0' THEN '未选择状态'
+                WHEN '1' THEN '巡查检查'
+                WHEN '2' THEN '入户检查'
+                ELSE ''
+                END AS JCLXMC,
+            CASE
+                j.XZJCJG
+                WHEN '2' THEN '0'
+                WHEN '1' THEN '1'
+                ELSE ''
+                END AS XZJCJG,
+            CASE
+                j.XZJCJG
+                WHEN '2' THEN '不合格'
+                WHEN '1' THEN '合格'
+                ELSE ''
+                END AS XZJCJGMC,
+            CASE
+                WHEN EXISTS (SELECT 1 FROM GXSJSJ.ZFJC_FYJCJG WHERE CASE_ID = b.CASE_ID) THEN '1'
+                ELSE '0'
+                END AS YQZFJC,
+            CASE
+                WHEN EXISTS (SELECT 1 FROM GXSJSJ.ZFJC_FYJCJG WHERE CASE_ID = b.CASE_ID) THEN '是'
+                ELSE '否'
+                END AS YQZFJCMC,
+            b.SCSFJJG AS SCSFJJG,
+            b.DDID AS DDID,
+            b.DDMC AS DDMC,
+            b.FDID AS FDID,
+            b.FDMC AS FDMC,
+            b.QTLXBM,
+            '' as QTLX,
+            CASE
+                WHEN EXISTS (SELECT 1 FROM GXSJSJ.ZFXW_LAXX a2 JOIN GXSJSJ.ZFXW_DSRXX a1 ON a1.AJID = a2.AJID
+                             WHERE a2.CHECK_CASE_ID = b.CASE_ID) THEN '1'
+                ELSE '0'
+                END AS SFCF,
+            CASE
+                WHEN EXISTS (SELECT 1 FROM GXSJSJ.ZFXW_LAXX a2 JOIN GXSJSJ.ZFXW_DSRXX a1 ON a1.AJID = a2.AJID
+                             WHERE a2.CHECK_CASE_ID = b.CASE_ID) THEN '是'
+                ELSE '否'
+                END AS SFCFMC,
+            CASE
+                WHEN b.XZJCDXLX = '个人' THEN c.XM
+                WHEN b.XZJCDXLX = '个体工商户' THEN c.MC_1
+                WHEN b.XZJCDXLX = '法人' THEN c.MC_2
+                WHEN b.XZJCDXLX = '非法人组织' THEN c.MC_3
+                WHEN b.XZJCDXLX = '其他' THEN c.GLMC
+                ELSE ''
+                END AS JCDXMC,
+            b.DEPT_PATH AS DEPT_PATH,
+            b.ZMC AS ZMC,
+            CASE
+                WHEN b.SYS_CODE = 'GDJTZFGLXT'
+                    AND b.DEPT_PATH LIKE '%一大队%'
+                    AND b.DEPT_PATH LIKE '%组' THEN CONCAT(CAST(SUBSTRING(b.ZMC, 5, 2) AS INT), '组')
+                WHEN b.SYS_CODE = 'GDJTZFGLXT'
+                    AND b.DEPT_PATH LIKE '%二大队%'
+                    AND b.DEPT_PATH LIKE '%组' THEN RIGHT (b.DEPT_PATH, 2)
+                WHEN b.SYS_CODE = 'GDJTZFGLXT'
+                    AND b.DEPT_PATH LIKE '%三大队%'
+                    AND b.DEPT_PATH LIKE '%组'
+                    AND MOD (CAST(REGEXP_REPLACE (b.ZMC, '组', '') AS INT), 4) > 0 THEN CONCAT(
+                        MOD (CAST(REGEXP_REPLACE (b.ZMC, '组', '') AS INT), 4),
+                        '组'
+                                                                                        )
+                WHEN b.SYS_CODE = 'GDJTZFGLXT'
+                    AND b.DEPT_PATH LIKE '%三大队%'
+                    AND b.DEPT_PATH LIKE '%组'
+                    AND MOD (CAST(REGEXP_REPLACE (b.ZMC, '组', '') AS INT), 4) = 0 THEN CONCAT(4, '组')
+                WHEN b.SYS_CODE = 'GDJTZFGLXT'
+                    AND b.DEPT_PATH LIKE '%四大队%'
+                    AND b.DEPT_PATH LIKE '%组' THEN CONCAT(CAST(REGEXP_REPLACE (b.ZMC, '组', '') AS INT), '组')
+                WHEN b.SYS_CODE = 'GDJTZFGLXT'
+                    AND b.DEPT_PATH LIKE '%五大队%'
+                    AND b.DEPT_PATH LIKE '%-%' THEN CONCAT(CAST(RIGHT (b.DEPT_PATH, 2) AS INT), '组')
+                ELSE NULL
+                END AS NEW_ZMC1,
+            COALESCE(
+                    (SELECT a1.CLPH FROM GXSJSJ.ZFXW_DSRXX a1
+                                             JOIN GXSJSJ.ZFXW_LAXX a2 ON a1.AJID = a2.AJID
+                     WHERE a2.CHECK_CASE_ID = b.CASE_ID AND ROWNUM = 1),
+                    b.CLPH
+            ) AS CLPH,
+            b.JCZGJG as JCZGJG,
+            b.JCZGFQRQ as JCZGFQRQ,
+            b.JCZGNR as JCZGNR,
+            b.JCZGFHRQ as JCZGFHRQ,
+            b.JCZGSM as JCZGSM,
+            b.SPECIAL_TYPE_CODE as SPECIAL_TYPE_CODE,
+            (SELECT LISTAGG(PERSON_NAME || '(' || PERSON_EVIDENCE || ')', ',') WITHIN GROUP (ORDER BY PERSON_NAME)
+             FROM ZFJC_JCBLRY
+             WHERE CASE_ID = b.CASE_ID AND (PERSON_TYPE != '02' OR PERSON_TYPE IS NULL)
+            ) AS ZFRY_INFO,
+            b.xgsj as xgsj,
+            b.SCSCJGJJG as SCSCJGJJG
+        FROM
+            GXSJSJ.ZFJC_JCJBXX b
+                LEFT JOIN GXSJSJ.ZFJC_JCDXXX c ON b.CASE_ID = c.CASE_ID
+                LEFT JOIN GXSJSJ.ZFJC_JCJLXX j ON b.CASE_ID = j.CASE_ID
+        WHERE
+            b.xgsj >= TO_DATE(#{Date}, 'YYYY-MM-DD HH24:MI:SS')
+    </select>
+
+    <!--获取不需要共享经信局的违法行为数据（为了与zfxwLaxxb表各系统数据融合如：老处罚、网约车、新系统、轨道）-->
+    <select id="getWfxwNotToSgs" resultType="java.util.Map">
+        select
+        CASE WHEN sgs.hylb IS NOT NULL THEN '不纳入' ELSE d.WFXWFL END AS WFXWFL_CF
+from
+        WFXW_NOT_TO_SGS sgs
+
+    </select>
+
+    <!--获取WFXW_WFQX_GD表数据（为了与zfxwLaxxb表轨道系统数据融合）-->
+    <select id="getWfxwWfqxGd" resultType="java.util.Map">
+        select
+            d.WFXWFL                                                  AS WFXWFL_CF,
+            d.CFGSQX                                                  AS CFGSQX_CF,
+            d.KYSQSDGSQ                                               AS SDGSQX_CF,
+            d.CFTK                                                    AS CFSYFLFG ,
+            d.WFTK                                                    AS WFSYFLFG ,
+            RIGHT ( d.CFTK, LENGTH( d.CFTK ) - INSTR( d.CFTK, '》' ) ) AS CFT      ,
+            RIGHT ( d.WFTK, LENGTH( d.WFTK ) - INSTR( d.WFTK, '》' ) ) AS WFT ,
+            d.WFXW,
+            d.CFDX AS CFDX
+    from
+        GXSJSJ.WFXW_WFQX_GD d
+    </select>
+    <select id="manualMaintenanceJcdData" resultType="java.util.Map">
+        SELECT
+            '' as NEW_ZMC,
+            b.ZDID AS ZDID,  -- 将在Java代码中映射为SSQY
+            b.DDID AS DDID,  -- 将在Java代码中映射为SSQY
+            b.JCDD AS JCDD,  -- 将在Java代码中映射为SSZDQY
+            b.ID AS ID,
+            b.SYS_NAME AS SYS_NAME,
+            b.SYS_CODE AS SYS_CODE,
+            b.CASE_ID AS CASE_ID,
+            b.JCDH AS JCDH,
+            b.JCDMC AS JCDMC,
+            b.XZZFBM AS XZZFBM,
+            b.XZZFZT AS XZZFZT,
+            b.XZJCDMBBH AS XZJCDMBBH,
+            b.XZJCDXLX AS XZJCDXLX,
+            b.JCLB AS JCLB,
+            b.JCFS AS JCFS,
+            b.SSJSWH AS SSJSWH,
+            b.SSJZRWH AS SSJZRWH,
+            TO_CHAR(b.JCRQ, 'YYYYMMDDHH24MISS') AS JCRQ,
+            TO_CHAR(b.JCKSSJ, 'YYYYMMDDHH24MISS') AS JCKSSJ,
+            TO_CHAR(b.JCJSSJ, 'YYYYMMDDHH24MISS') AS JCJSSJ,
+            b.JCDD AS JCDD,
+            b.JLR AS JLR,
+            b.ZFRYQM AS ZFRYQM,
+            b.BJCRQM AS BJCRQM,
+            TO_CHAR(b.CJSJ, 'YYYYMMDDHH24MISS') AS CJSJ,
+            b.XGSJ AS XGSJ,
+            b.CJRY AS CJRY,
+            b.XGRJ AS XGRJ,
+            b.CREATE_TIME AS CREATE_TIME,
+            b.LISTID AS LISTID,
+            b.HYBM AS HYBM, -- 将在Java代码中映射为HYBM
+            b.HY AS HY, -- 将在Java代码中映射为HY
+            CASE
+                WHEN b.HYBM IN ('SFGLGL') THEN 'CXYS'
+                WHEN b.HYBM IN ('GLYHZY') THEN 'DLYHYFW'
+                WHEN b.HYBM IN ('GJLZGL') THEN 'GLCQWH'
+                WHEN b.HYBM IN ('GDBH') THEN '02'
+                WHEN b.HYBM IN ('HGCAQ') THEN 'CSDL'
+                WHEN b.HYBM IN ('GL') THEN 'GL'
+                WHEN b.HYBM IN ('GDYH') THEN 'GDYH'
+                ELSE b.HYBM
+                END AS FIT_HYBM,
+            CASE
+                WHEN b.HYBM IN ('SFGLGL') THEN '超限运输'
+                WHEN b.HYBM IN ('GLYHZY') THEN '道路养护与服务'
+                WHEN b.HYBM IN ('GJLZGL') THEN '公路产权维护'
+                WHEN b.HYBM IN ('GDBH') THEN '轨保检'
+                WHEN b.HYBM IN ('HGCAQ') THEN '城市道路'
+                WHEN b.HYBM IN ('GL') THEN '公路'
+                WHEN b.HYBM IN ('GDYH') THEN '轨道养护'
+                ELSE b.HY
+                END AS FIT_HY,
+            CASE
+                WHEN b.HYBM IN (
+                                'HXY','FXY','HWY','FWY','HLY','FLY','HKY','FKY','HHY','FHY',
+                                'HWX','FWX','HQX','FQX','HZL','FZL','HZX','FZX','HJP','FJP',
+                                'HSL','FSL','HTC','HKLC','HXGG','FXGG'
+                    ) THEN 'YZ'
+                WHEN b.HYBM IN (
+                                'GJLZGL','SFGLGL','GLYHZY','GLYJGL','AQSC','GLCQWH','CXYS','FXCZC'
+                    ) THEN 'LZ'
+                WHEN b.HYBM IN ('01','02','03','04','05','99','GDBH') THEN 'GD'
+                WHEN b.HYBM IN ('GJHY') THEN 'GJ'
+                WHEN b.HYBM IN ('HGCAQ','GL','GDYH') THEN 'ZJ'
+                ELSE ''
+                END AS HYBKBM,
+            CASE
+                WHEN b.HYBM IN (
+                                'HXY','FXY','HWY','FWY','HLY','FLY','HKY','FKY','HHY','FHY',
+                                'HWX','FWX','HQX','FQX','HZL','FZL','HZX','FZX','HJP','FJP',
+                                'HSL','FSL','HTC','HKLC','HXGG','FXGG'
+                    ) THEN '运政行业'
+                WHEN b.HYBM IN (
+                                'GJLZGL','SFGLGL','GLYHZY','GLYJGL','AQSC','GLCQWH','CXYS','FXCZC'
+                    ) THEN '路政行业'
+                WHEN b.HYBM IN ('01','02','03','04','05','99','GDBH') THEN '轨道行业'
+                WHEN b.HYBM IN ('GJHY') THEN '公交行业'
+                WHEN b.HYBM IN ('HGCAQ','GL','GDYH') THEN '质监行业'
+                ELSE ''
+                END AS HYBK,
+            b.JCXS AS JCXS,
+            b.ZDMC as ZDMC,
+            b.JCLX AS JCLX,
+            CASE
+                b.JCLX
+                WHEN '0' THEN '未选择状态'
+                WHEN '1' THEN '巡查检查'
+                WHEN '2' THEN '入户检查'
+                ELSE ''
+                END AS JCLXMC,
+            CASE
+                j.XZJCJG
+                WHEN '2' THEN '0'
+                WHEN '1' THEN '1'
+                ELSE ''
+                END AS XZJCJG,
+            CASE
+                j.XZJCJG
+                WHEN '2' THEN '不合格'
+                WHEN '1' THEN '合格'
+                ELSE ''
+                END AS XZJCJGMC,
+            CASE
+                WHEN EXISTS (SELECT 1 FROM GXSJSJ.ZFJC_FYJCJG WHERE CASE_ID = b.CASE_ID) THEN '1'
+                ELSE '0'
+                END AS YQZFJC,
+            CASE
+                WHEN EXISTS (SELECT 1 FROM GXSJSJ.ZFJC_FYJCJG WHERE CASE_ID = b.CASE_ID) THEN '是'
+                ELSE '否'
+                END AS YQZFJCMC,
+            b.SCSFJJG AS SCSFJJG,
+            b.DDID AS DDID,
+            b.DDMC AS DDMC,
+            b.FDID AS FDID,
+            b.FDMC AS FDMC,
+            b.QTLXBM,
+            '' as QTLX,
+            CASE
+                WHEN EXISTS (SELECT 1 FROM GXSJSJ.ZFXW_LAXX a2 JOIN GXSJSJ.ZFXW_DSRXX a1 ON a1.AJID = a2.AJID
+                             WHERE a2.CHECK_CASE_ID = b.CASE_ID) THEN '1'
+                ELSE '0'
+                END AS SFCF,
+            CASE
+                WHEN EXISTS (SELECT 1 FROM GXSJSJ.ZFXW_LAXX a2 JOIN GXSJSJ.ZFXW_DSRXX a1 ON a1.AJID = a2.AJID
+                             WHERE a2.CHECK_CASE_ID = b.CASE_ID) THEN '是'
+                ELSE '否'
+                END AS SFCFMC,
+            CASE
+                WHEN b.XZJCDXLX = '个人' THEN c.XM
+                WHEN b.XZJCDXLX = '个体工商户' THEN c.MC_1
+                WHEN b.XZJCDXLX = '法人' THEN c.MC_2
+                WHEN b.XZJCDXLX = '非法人组织' THEN c.MC_3
+                WHEN b.XZJCDXLX = '其他' THEN c.GLMC
+                ELSE ''
+                END AS JCDXMC,
+            b.DEPT_PATH AS DEPT_PATH,
+            b.ZMC AS ZMC,
+            CASE
+                WHEN b.SYS_CODE = 'GDJTZFGLXT'
+                    AND b.DEPT_PATH LIKE '%一大队%'
+                    AND b.DEPT_PATH LIKE '%组' THEN CONCAT(CAST(SUBSTRING(b.ZMC, 5, 2) AS INT), '组')
+                WHEN b.SYS_CODE = 'GDJTZFGLXT'
+                    AND b.DEPT_PATH LIKE '%二大队%'
+                    AND b.DEPT_PATH LIKE '%组' THEN RIGHT (b.DEPT_PATH, 2)
+                WHEN b.SYS_CODE = 'GDJTZFGLXT'
+                    AND b.DEPT_PATH LIKE '%三大队%'
+                    AND b.DEPT_PATH LIKE '%组'
+                    AND MOD (CAST(REGEXP_REPLACE (b.ZMC, '组', '') AS INT), 4) > 0 THEN CONCAT(
+                        MOD (CAST(REGEXP_REPLACE (b.ZMC, '组', '') AS INT), 4),
+                        '组'
+                                                                                        )
+                WHEN b.SYS_CODE = 'GDJTZFGLXT'
+                    AND b.DEPT_PATH LIKE '%三大队%'
+                    AND b.DEPT_PATH LIKE '%组'
+                    AND MOD (CAST(REGEXP_REPLACE (b.ZMC, '组', '') AS INT), 4) = 0 THEN CONCAT(4, '组')
+                WHEN b.SYS_CODE = 'GDJTZFGLXT'
+                    AND b.DEPT_PATH LIKE '%四大队%'
+                    AND b.DEPT_PATH LIKE '%组' THEN CONCAT(CAST(REGEXP_REPLACE (b.ZMC, '组', '') AS INT), '组')
+                WHEN b.SYS_CODE = 'GDJTZFGLXT'
+                    AND b.DEPT_PATH LIKE '%五大队%'
+                    AND b.DEPT_PATH LIKE '%-%' THEN CONCAT(CAST(RIGHT (b.DEPT_PATH, 2) AS INT), '组')
+                ELSE NULL
+                END AS NEW_ZMC1,
+            COALESCE(
+                    (SELECT a1.CLPH FROM GXSJSJ.ZFXW_DSRXX a1
+                                             JOIN GXSJSJ.ZFXW_LAXX a2 ON a1.AJID = a2.AJID
+                     WHERE a2.CHECK_CASE_ID = b.CASE_ID AND ROWNUM = 1),
+                    b.CLPH
+            ) AS CLPH,
+            b.JCZGJG as JCZGJG,
+            b.JCZGFQRQ as JCZGFQRQ,
+            b.JCZGNR as JCZGNR,
+            b.JCZGFHRQ as JCZGFHRQ,
+            b.JCZGSM as JCZGSM,
+            b.SPECIAL_TYPE_CODE as SPECIAL_TYPE_CODE,
+            (SELECT LISTAGG(PERSON_NAME || '(' || PERSON_EVIDENCE || ')', ',') WITHIN GROUP (ORDER BY PERSON_NAME)
+             FROM ZFJC_JCBLRY
+             WHERE CASE_ID = b.CASE_ID AND (PERSON_TYPE != '02' OR PERSON_TYPE IS NULL)
+            ) AS ZFRY_INFO,
+            b.xgsj as xgsj,
+            b.SCSCJGJJG as SCSCJGJJG
+        FROM
+            GXSJSJ.ZFJC_JCJBXX b
+                LEFT JOIN GXSJSJ.ZFJC_JCDXXX c ON b.CASE_ID = c.CASE_ID
+                LEFT JOIN GXSJSJ.ZFJC_JCJLXX j ON b.CASE_ID = j.CASE_ID
+        WHERE
+            b.xgsj between TO_DATE(#{starDate}, 'YYYY-MM-DD HH24:MI:SS') and TO_DATE(#{endDate}, 'YYYY-MM-DD HH24:MI:SS')
+    </select>
+
+
+    <select id="getQzjCfDataWithDate" resultType="java.util.Map" parameterType="java.lang.String">
+        select *,
+               case when sys_code = 'ZFXTBAXT' then CLBZ else clbz end as new_clbz,
+               CASE
+                   WHEN NEW_ZMC = '1组' THEN '一组'
+                   WHEN NEW_ZMC = '2组' THEN '二组'
+                   WHEN NEW_ZMC = '3组' THEN '三组'
+                   WHEN NEW_ZMC = '4组' THEN '四组'
+                   WHEN NEW_ZMC = '5组' THEN '五组'
+                   WHEN NEW_ZMC = '6组' THEN '六组'
+                   WHEN NEW_ZMC = '7组' THEN '七组'
+                   WHEN NEW_ZMC = '8组' THEN '八组'
+                   ELSE NULL END                                       AS NEW_ZMC1
+        from (SELECT e.AJID                                                                                         AS case_id,
+                     e.AJID                                                                                         AS case_num,
+                     e.AJLYBH                                                                                       AS case_source_code,
+                     e.AJLY                                                                                         AS case_source,
+                     CASE
+                         WHEN e.AJLX = '简易程序' THEN 'SIMPLE_FLOW'
+                         WHEN e.AJLX = '一般程序警告' THEN 'GENERAL_FLOW'
+                         ELSE e.AJLXBM END                                                                          AS case_type_code,
+                     CASE
+                         WHEN e.AJLXBM = 'SIMPLE_FLOW' THEN '简易案件'
+                         WHEN e.AJLXBM = 'GENERAL_FLOW' THEN '一般案件'
+                         WHEN e.AJLXBM = 'MAJOR_FLOW' THEN '重大案件'
+                         WHEN e.AJLXBM = 'WICKED_FLOW' THEN '恶性案件'
+                         WHEN e.AJLX = '简易程序' THEN '简易案件'
+                         WHEN e.AJLX = '一般程序警告' THEN '一般案件'
+                         ELSE e.AJLX END                                                                            AS case_type,
+                     e.TSDH                                                                                         AS complaint_num,
+                     e.TSLXBM                                                                                       AS complaint_type_code,
+                     e.JJDCWMXB                                                                                     AS handover_num,
+                     e.JCDH                                                                                         AS check_num,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.JCKSSJ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS check_start_time,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(
+                                                                          REGEXP_REPLACE(REGEXP_REPLACE(e.lasj, '-', ''), ':', ''),
+                                                                          ' ', ''), '年', ''), '月', ''), '日',
+                                    '')                                                                             AS register_time,
+                     e.CLJZ                                                                                         AS clbz,
+                     e.CLJZBM                                                                                       AS clbzbm,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.JCKJSJ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS check_end_time,
+                     e.JCS_1                                                                                        AS check_province,
+                     e.JCS_2                                                                                        AS check_city,
+                     e.JCQ_3                                                                                        AS check_area,
+                     e.JCJD_4                                                                                       AS check_street,
+                     e.ZZJCJL                                                                                       AS conclusion,
+                     e.JCJG                                                                                         AS check_result,
+                     e.JCJTDZ                                                                                       AS address,
+                     CASE
+                         WHEN e.HYLBBM IN
+                              ('HXY', 'HWY', 'HLY', 'HHY', 'HWX', 'HKY', 'HQX', 'HJP', 'HSL', 'HZL', 'HTC', 'HZX',
+                               'FJP', 'FWX', 'FKY', 'FXY', 'FLY', 'FQX', 'FSL', 'FZL', 'FWY', 'FHY') THEN 'YZ'
+                         WHEN e.HYLBBM IN ('CXYS', 'DLYF', 'GLCW', 'GJLZGL', 'GLCQWH') THEN 'LZ'
+                         WHEN e.HYLBBM IN ('01', '02', '03', '04', '05', '99', 'YYAQ', 'BHSS', 'ZXAQ') THEN 'GD'
+                         WHEN e.HYLBBM IN ('CZ', 'XLZD', 'CL') THEN 'GJ'
+                         WHEN e.HYLBBM IN ('CSDL', 'GL', 'GDYH') THEN 'ZJ'
+                         ELSE '' END                                                                                AS industry_code,
+                     CASE
+                         WHEN e.HYLBBM IN
+                              ('HXY', 'HWY', 'HLY', 'HHY', 'HWX', 'HKY', 'HQX', 'HJP', 'HSL', 'HZL', 'HTC', 'HZX',
+                               'FJP', 'FWX', 'FKY', 'FXY', 'FLY', 'FQX', 'FSL', 'FZL', 'FWY', 'FHY') THEN '运政行业'
+                         WHEN e.HYLBBM IN ('CXYS', 'DLYF', 'GLCW', 'GJLZGL', 'GLCQWH') THEN '路政行业'
+                         WHEN e.HYLBBM IN ('01', '02', '03', '04', '05', '99', 'YYAQ', 'BHSS', 'ZXAQ') THEN '轨道行业'
+                         WHEN e.HYLBBM IN ('CZ', 'XLZD', 'CL') THEN '公交行业'
+                         WHEN e.HYLBBM IN ('CSDL', 'GL', 'GDYH') THEN '质监行业'
+                         ELSE '' END                                                                                AS industry_name,
+                     CASE
+                         WHEN e.HYLBBM = 'GJLZGL' THEN 'DLYHYFW'
+                         WHEN e.HYLBBM = 'GLCQWH' THEN 'GLCQWH'
+                         WHEN e.HYLBBM = 'CXYS' THEN 'CXYS'
+                         WHEN e.HYLBBM = 'DLYF' THEN 'DLYHYFW'
+                         WHEN e.HYLBBM = 'GLCW' THEN 'GLCQWH'
+                         WHEN e.HYLBBM = 'YYAQ' THEN 'YYAQ'
+                         WHEN e.HYLBBM = 'BHSS' THEN 'BHQSB'
+                         WHEN e.HYLBBM = 'ZXAQ' THEN 'ZXAQ'
+                         ELSE e.HYLBBM END                                                                          AS industry_type_code,
+                     CASE
+                         WHEN e.HYLBBM = 'GJLZGL' THEN '道路养护与服务'
+                         WHEN e.HYLBBM = 'GLCQWH' THEN '公路产权维护'
+                         WHEN e.HYLBBM = 'CXYS' THEN '超限运输'
+                         WHEN e.HYLBBM = 'DLYF' THEN '道路养护与服务'
+                         WHEN e.HYLBBM = 'GLCW' THEN '公路产权维护'
+                         WHEN e.HYLBBM = 'YYAQ' THEN '运营安全'
+                         WHEN e.HYLBBM = 'BHSS' THEN '保护区、设备设施'
+                         WHEN e.HYLBBM = 'ZXAQ' THEN '秩序安全'
+                         WHEN e.HYLBBM = 'HXY' THEN '巡游车'
+                         WHEN e.HYLBBM = 'HWY' THEN '网约车'
+                         WHEN e.HYLBBM = 'HLY' THEN '旅游车'
+                         WHEN e.HYLBBM = 'HHY' THEN '货运及货运站经营'
+                         WHEN e.HYLBBM = 'HWX' THEN '化学危险品'
+                         WHEN e.HYLBBM = 'HKY' THEN '客运及客运站经营'
+                         WHEN e.HYLBBM = 'HQX' THEN '机动车维修'
+                         WHEN e.HYLBBM = 'HJP' THEN '机动车驾驶员培训'
+                         WHEN e.HYLBBM = 'HSL' THEN '水路运输'
+                         WHEN e.HYLBBM = 'HZL' THEN '租赁行业'
+                         WHEN e.HYLBBM = 'HTC' THEN '停车管理'
+                         WHEN e.HYLBBM = 'HZX' THEN '非机动车管理'
+                         WHEN e.HYLBBM = 'FJP' THEN '非法经营驾驶员培训'
+                         WHEN e.HYLBBM = 'FWX' THEN '非法经营化学危险品'
+                         WHEN e.HYLBBM = 'FKY' THEN '非法经营客运及客运站'
+                         WHEN e.HYLBBM = 'FXY' THEN '非法经营巡游车'
+                         WHEN e.HYLBBM = 'FLY' THEN '非法经营旅游车'
+                         WHEN e.HYLBBM = 'FQX' THEN '非法经营汽修'
+                         WHEN e.HYLBBM = 'FSL' THEN '非法经营水路运输'
+                         WHEN e.HYLBBM = 'FZL' THEN '非法经营租赁'
+                         WHEN e.HYLBBM = 'FWY' THEN '非法经营网约车'
+                         WHEN e.HYLBBM = 'FHY' THEN '非法经营货运'
+                         ELSE e.HYLB END                                                                            AS industry_type,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.FXSJ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS punish_time,
+                     e.AFWZ                                                                                         AS case_address,
+                     e.WFXW                                                                                         AS Illegal_activities,
+                     e.WFQX                                                                                         AS Illegal_situation,
+                     e.WFXWBM                                                                                       AS Illegal_activities_code,
+                     e.WFQXBM                                                                                       AS Illegal_situation_code,
+                     e.ZQBH                                                                                         AS powers_num,
+                     e.CFFSBM                                                                                       AS punish_way_code,
+                     e.CFFS                                                                                         AS punish_way,
+                     cast(IFNULL(e.CFJE, 0) AS DECIMAL(18, 6))                                                      AS punis_money,
+                     e.JKHDFS                                                                                       AS payment_check_type,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.JKHDSJ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS payment_check_time,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.JKXXFSSJ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS payment_send_time,
+                     e.GDBH                                                                                         AS file_num,
+                     CASE
+                         WHEN e.ANJG = 'CFJA' THEN '处罚结案'
+                         WHEN e.ANJG = 'ZC' THEN '立案'
+                         WHEN e.ANJG = 'BYLA' THEN '不予立案'
+                         WHEN e.ANJG = 'XA' THEN '撤销立案'
+                         WHEN e.ANJG = 'TZDC' THEN '终止调查'
+                         WHEN e.ANJG = 'BYCFJA' THEN '不予处罚结案'
+                         WHEN e.ANJG = 'CXCFJD' THEN '撤销处罚决定'
+                         WHEN e.ANJG = 'ZGHGJA' THEN '责改合格结案'
+                         WHEN e.ANJG = 'YSJA' THEN '案件移送后调查终结'
+                         WHEN e.ANJG = 'YTJA' THEN '约谈结案'
+                         WHEN e.ANJG = 'PJJA' THEN '批评教育结案'
+                         ELSE e.ANJG END                                                                            AS case_result,
+                     CASE WHEN e.AJZTBM = 'YBJ' THEN 'GD' ELSE e.ANJGBH END                                         AS case_result_code,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.JASJ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS case_close_time,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.CFJDSSJ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS punish_decision_word_time,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.LRSJ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS input_time,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.FCSJ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS release_car_time,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.FSFSSJ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS un_tax_time,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.YHDZSJ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS arrival_time,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.CFJDSJ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS punish_decision_time,
+                     e.AY                                                                                           AS case_reason,
+                     CASE
+                         WHEN e.ZDMC LIKE '%一支队%' AND e.ZDMC NOT LIKE '%十一支队%' THEN '137'
+                         WHEN e.ZDMC LIKE '%二支队%' AND e.ZDMC NOT LIKE '%十二支队%' THEN '144'
+                         WHEN e.ZDMC LIKE '%三支队%' AND e.ZDMC NOT LIKE '%十三支队%' THEN '150'
+                         WHEN e.ZDMC LIKE '%四支队%' AND e.ZDMC NOT LIKE '%十四支队%' THEN '156'
+                         WHEN e.ZDMC LIKE '%五支队%' AND e.ZDMC NOT LIKE '%十五支队%' THEN '162'
+                         WHEN e.ZDMC LIKE '%六支队%' AND e.ZDMC NOT LIKE '%十六支队%' THEN '169'
+                         WHEN e.ZDMC LIKE '%七支队%' THEN '176'
+                         WHEN e.ZDMC LIKE '%八支队%' THEN '183'
+                         WHEN e.ZDMC LIKE '%九支队%' THEN '189'
+                         WHEN e.ZDMC LIKE '%十支队%' THEN '208'
+                         WHEN e.ZDMC LIKE '%十一支队%' THEN '228'
+                         WHEN e.ZDMC LIKE '%十二支队%' THEN '235'
+                         WHEN e.ZDMC LIKE '%十三支队%' OR e.sys_code = 'GDJTZFGLXT' THEN '242'
+                         WHEN e.ZDMC LIKE '%十四支队%' THEN '255'
+                         WHEN e.ZDMC LIKE '%十五支队%' THEN '260'
+                         WHEN e.ZDMC LIKE '%十六支队%' THEN '265'
+                         WHEN e.ZDMC LIKE '%北京市交通委员会违章处理处%' THEN '124'
+                         WHEN e.ZDMC LIKE '%案件审理处%' THEN '124'
+                         WHEN e.sys_code = 'ZFXTBAXT' then e.ZDID
+                         ELSE '1' END                                                                               AS enforce_organ_id,
+                     CASE
+                         WHEN e.sys_code = 'GDJTZFGLXT' THEN '十三支队'
+                         ELSE REGEXP_REPLACE(REGEXP_REPLACE(e.ZDMC, '北京市交通运输综合执法总队', ''),
+                                             '北京市交通委员会违章处理处',
+                                             '案件审理处') END                                                      AS enforce_organ_name,
+                     CASE
+                         WHEN e.DDID = 'd7d76db611404ffb85f96465424d0d11' THEN '139'
+                         WHEN e.DDID = '5378f834b22f47bb96ef37f2147a937f' THEN '141'
+                         WHEN e.DDID = 'b58d3b1654e14ab0885c1427ac252a21' THEN '142'
+                         WHEN e.DDID = '41cab08539f44f809677e088f0e97c20' THEN '143'
+                         WHEN e.DDID = 'a4e2a7ddbc924ff79ca66908c2dd1b6f' THEN '154'
+                         WHEN e.DDID = '47f7cf17c5fd463da3acc23a3ed6c951' THEN '155'
+                         WHEN e.DDID = '40870898e9ac42cda010c74a0662f899' THEN '160'
+                         WHEN e.DDID = 'dcd7fe0d9ec442fa92f12d45e51f79e7' THEN '161'
+                         WHEN e.DDID = '66d4211bc5ca46638e66deff37f8cae9' THEN '166'
+                         WHEN e.DDID = 'd1a3393fec29495f9db02cb1477a5440' THEN '167'
+                         WHEN e.DDID = '8dd167d17b80403db9ac56dc49d30879' THEN '168'
+                         WHEN e.DDID = 'e941b49688d74383bfcb53ca11052f34' THEN '173'
+                         WHEN e.DDID = 'f25266c8c7f548f091f5aca976ee6020' THEN '174'
+                         WHEN e.DDID = '44703de8689443f0837c1849849aa690' THEN '175'
+                         WHEN e.DDID = '7964b5dbc2644b119a7ecd86bd5a801f' THEN '180'
+                         WHEN e.DDID = '8b104b9b55094d029c5db022d086f5a0' THEN '181'
+                         WHEN e.DDID = 'c0b9fdbd532941c79f027b5cb4a922b5' THEN '182'
+                         WHEN e.DDID = 'd71e952f892f4c2fb94637b12d8cd662' THEN '187'
+                         WHEN e.DDID = 'd4068cba3b3845309f9a4141251b05a8' THEN '188'
+                         WHEN e.DDID = '721c2349a7394811ac1cfd6628ffecfc' THEN '232'
+                         WHEN e.DDID = '574562a13b7542a9a11e8720a211f565' THEN '233'
+                         WHEN e.DDID = '73f482f8e53045de8f6de8e0e1afd398' THEN '234'
+                         WHEN e.DDID = '045ce4adc8c949f798d58d839827cc81' THEN '239'
+                         WHEN e.DDID = '10c288dcf514487aabfcaf653a30f971' THEN '240'
+                         WHEN e.DDID = 'fb17aece06ef409ebf5e0b6c5ef5e8a2' THEN '241'
+                         ELSE e.DDID END                                                                            AS enforce_organ1_id,
+                     CASE
+                         WHEN e.ZDMC LIKE '%一支队%' AND e.ZDMC NOT LIKE '%十一支队%' AND e.DDMC LIKE '%线上执法岗%'
+                             THEN '执法综合科'
+                         ELSE e.DDMC END                                                                            AS enforce_organ1_name,
+                     CASE
+                         WHEN e.FDID = 'ae8df51d44714f2fa79cf80c6ae06513' THEN '295'
+                         WHEN e.FDID = 'e2aaeeaff55f4e5ab78637d0cafd0e89' THEN '296'
+                         WHEN e.FDID = '32e6c517826246eca66792665fabcfed' THEN '297'
+                         WHEN e.FDID = 'd0a97942869946e288e1c1601a368d75' THEN '298'
+                         WHEN e.FDID = 'eebfedd026f24c739f04276d4c3dee72' THEN '299'
+                         WHEN e.FDID = '51bf36b6349344cb928c1a7ecf79b1d3' THEN '300'
+                         WHEN e.FDID = '3d54a73e9b154a459787e15f1b29c3da' THEN ''
+                         WHEN e.FDID = 'c3a77d94270c49fb824525a87a1c3be1' THEN ''
+                         WHEN e.FDID = '6d723b35c02d41428dee0ba2d0431e8e' THEN '302'
+                         WHEN e.FDID = '45eb39b1aad34ab5b27739b4acf01071' THEN '303'
+                         WHEN e.FDID = '06058fe22c03427a9f0f512294ab4166' THEN '304'
+                         WHEN e.FDID = 'd4e55d3b30e541e9a6b2456bec63318e' THEN '305'
+                         WHEN e.FDID = '99c947022afd44c1808411581af9ee39' THEN '306'
+                         WHEN e.FDID = '64e54584f92d49929fabb5eed5d17da7' THEN '307'
+                         WHEN e.FDID = 'ba59b0e980884389bfba73495d0166de' THEN '309'
+                         WHEN e.FDID = 'ae05fcd0be214b0187245ecbe74671a4' THEN '310'
+                         WHEN e.FDID = '0bea9c768284477aa180602f0911c6fa' THEN '311'
+                         WHEN e.FDID = '9126c07820d04c9aa171fe082e32c6ba' THEN '312'
+                         WHEN e.FDID = '632f0201fb2043d2b625e2f26d8d350c' THEN '313'
+                         WHEN e.FDID = '6ff5fcc6a8a34422958c877b49a55f4d' THEN '314'
+                         WHEN e.FDID = '77924092fe444efc9a1ffd3e6e2d03cb' THEN '316'
+                         WHEN e.FDID = '3e3b58e907e340a49fe47be489393eef' THEN '317'
+                         WHEN e.FDID = '937587685f9841799405adf797043b3c' THEN '686'
+                         WHEN e.FDID = '0065ffecd31946c281b1299ff438d7d3' THEN '318'
+                         WHEN e.FDID = '025ed0e802954e3e91f19da9833c6a29' THEN '319'
+                         WHEN e.FDID = '778909a9610f48b199bb8c7ad4cf2d69' THEN ''
+                         WHEN e.FDID = 'e2f70d55e5d948c1af02c2e3180f6adf' THEN '320'
+                         WHEN e.FDID = 'c156f9e3f1574b869df2d8ca56e636c2' THEN '321'
+                         WHEN e.FDID = 'e65355f8da194749ae85c030c1f99514' THEN '322'
+                         WHEN e.FDID = 'd59e09d1ec2d4b25b104118d0785e4e3' THEN '325'
+                         WHEN e.FDID = '03e8a5a12be64aefbbd3fa9fee4e733b' THEN '326'
+                         WHEN e.FDID = '34dc7d5294484566ba8ebdca7b5e5856' THEN ''
+                         WHEN e.FDID = 'cc1ae0efcfdc4c1fb1d7abaa91a4c2c4' THEN '327'
+                         WHEN e.FDID = '495bd54b4b554e1ab08724ae64ca87ec' THEN '328'
+                         WHEN e.FDID = '0c33caadb5e94297a56485d7354170bb' THEN '329'
+                         WHEN e.FDID = 'c4c906ba49bb4aed938b2ba51dddd903' THEN '330'
+                         WHEN e.FDID = 'b8d3a8f4224b4b4cb92d6c55bf981bf0' THEN '331'
+                         WHEN e.FDID = '370a8ae051954d2d8df75ad3124125bc' THEN '332'
+                         WHEN e.FDID = '04c10053e80d4fecb5373162ed449660' THEN '333'
+                         WHEN e.FDID = '3eaa678df9244438ad47306453294525' THEN '334'
+                         WHEN e.FDID = 'f7f6cb632f79440d97c720b45439dd8c' THEN '335'
+                         WHEN e.FDID = '3dad8fefd9464e018f5d234dee213f4f' THEN '336'
+                         WHEN e.FDID = '950e08fd1f48488a98941a769903f808' THEN '337'
+                         WHEN e.FDID = '4c95de3d5c504b45884a2ff335006898' THEN '338'
+                         WHEN e.FDID = 'f717090b73b045738e3f3d068ee2a708' THEN '340'
+                         WHEN e.FDID = '21e58b7ac88d47cb8507015f64efe2b3' THEN '341'
+                         WHEN e.FDID = 'fda5cf25ca084e11b9c04a4cf78ef07b' THEN ''
+                         WHEN e.FDID = 'd93dd5bb79f8478381876f6afae20e80' THEN '342'
+                         WHEN e.FDID = '25312369cfa642198b4ba7e1ed78433b' THEN '343'
+                         WHEN e.FDID = 'fac3aab1a22e44ada53a24bde3ff5d02' THEN '344'
+                         WHEN e.FDID = 'b824a880c784420895fc0640cb1bfe60' THEN '364'
+                         WHEN e.FDID = '759a915f0d93477c938992473d32367a' THEN '365'
+                         WHEN e.FDID = 'd82a7a5e350041d2a67eac0cbbb9a074' THEN '366'
+                         WHEN e.FDID = 'f0d7b74e76d44e73b2d9edc1cbbb0a39' THEN '367'
+                         WHEN e.FDID = 'd84e6ef7e701499298adcb1512e6fc7a' THEN '368'
+                         WHEN e.FDID = 'a6174bf992264d49878eca71dc8e1ce8' THEN '369'
+                         WHEN e.FDID = 'fafbe246563f4c9993a02b27ef8a025c' THEN '371'
+                         WHEN e.FDID = '8bc85335676a46e4a03d729bc883695a' THEN '373'
+                         WHEN e.FDID = 'ef298076ff184d718963c26058efd13a' THEN '375'
+                         ELSE e.FDID END                                                                            AS enforce_organ2_id,
+                     e.FDMC                                                                                         AS enforce_organ2_name,
+                     f.DSRLXBM                                                                                      AS party_type_code,
+                     CASE f.DSRLXBM WHEN 'GR' THEN '处罚个人'
+                                    WHEN 'QY' THEN '处罚企业'
+                                    WHEN 'NON_COR_ORG' THEN '非法人组织'
+                                    WHEN 'INDIV_BUSI' THEN '个体工商户'
+                         END                         AS party_type,
+                     ''                                                                                             AS party_info,
+                     CASE
+                         WHEN e.LJCSBM = '正常' THEN '01'
+                         WHEN e.LJCSBM = '预警' THEN '02'
+                         WHEN e.LJCSBM = '报警'
+                             THEN '03' END                                                                          AS recorder_code,
+                     CASE
+                         WHEN e.KYCSBM = '正常' THEN '01'
+                         WHEN e.KYCSBM = '预警' THEN '02'
+                         WHEN e.KYCSBM = '报警'
+                             THEN '03' END                                                                          AS withhold_code,
+                     CASE
+                         WHEN e.KQZFBM = '正常' THEN '01'
+                         WHEN e.KQZFBM = '预警' THEN '02'
+                         WHEN e.KQZFBM = '报警'
+                             THEN '03' END                                                                          AS cross_code,
+                     CASE
+                         WHEN e.ZYCLQBM = '正常' THEN '01'
+                         WHEN e.ZYCLQBM = '预警' THEN '02'
+                         WHEN e.ZYCLQBM = '报警'
+                             THEN '03' END                                                                          AS free_code,
+                     e.TZBM                                                                                         AS hear_code,
+                     e.TZ                                                                                           AS hear,
+                     e.SFJTTL                                                                                       AS is_discuss,
+                     CASE
+                         WHEN e.AJYJ LIKE '%非法运营二次%' THEN '01'
+                         WHEN e.AJYJ LIKE '%非法运营三次%' THEN '02'
+                         when e.AJYJ = '2' then '01'
+                         when e.AJYJ = '3' then '02'
+                         ELSE '' END                                                                                AS case_handover_num,
+                     CASE
+                         WHEN e.AJYJ LIKE '%非法运营二次%' THEN '非法运营二次'
+                         WHEN e.AJYJ LIKE '%非法运营三次%' THEN '非法运营三次'
+                         when e.AJYJ = '2' then '非法运营二次'
+                         when e.AJYJ = '3' then '非法运营三次'
+                         ELSE e.AJYJ END                                                                            AS case_handover,
+                     ''                                                                                             AS info_change_code,
+                     CASE WHEN sfyxxdjwp = '是' THEN '00' ELSE e.KYFSBM END                                         AS withhold_type_code,
+                     CASE WHEN sfyxxdjwp = '是' THEN '先登' ELSE e.KYFS END                                         AS withhold_type,
+                     ''                                                                                             AS withhold_content_code,
+                     e.KYNR                                                                                         AS withhold_content,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.KYKSSJ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS withhold_start_time,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.DYCKYSJ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS withhold_end_time,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.YCKYKSSJ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS extend_start_time,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.YCKYSJ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS extend_end_time,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.SJJSSJ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS actual_end_time,
+                     ''                                                                                             AS car_type_clone_code,
+                     e.KLC                                                                                          AS car_type_clone,
+                     ''                                                                                             AS car_type_muck_code,
+                     ''                                                                                             AS car_type_muck,
+                     ''                                                                                             AS car_check_area,
+                     e.CFDQX                                                                                        AS car_start_area,
+                     e.MDDQX                                                                                        AS car_end_area,
+                     ''                                                                                             AS car_check_address,
+                     e.CFDJD                                                                                        AS car_start_address,
+                     e.MDDJD                                                                                        AS car_end_address,
+                     CONCAT_WS('、', e.ZFRY1ID, e.ZFRY2ID)                                                           AS enforce_people_id,
+                     CONCAT_WS('、', e.ZFRY1MC, e.ZFRY2MC)                                                           AS enforce_people_name,
+                     e.ZFRY1ID                                                                                      AS enforce_people1_id,
+                     e.ZFRY1MC                                                                                      AS enforce_people1_name,
+                     e.ZFRY2ID                                                                                      AS enforce_people2_id,
+                     e.ZFRY2MC                                                                                      AS enforce_people2_name,
+                     ''                                                                                             AS is_nofilling,
+                     ''                                                                                             AS is_cancelCase,
+                     '0'                                                                                            AS is_delete,
+                     e.WFXWBM                                                                                       AS wzxw,
+                     e.WFXW                                                                                         AS wzxwx,
+                     CASE
+                         WHEN e.ZDMC LIKE '%一支队%' AND e.ZDMC NOT LIKE '%十一支队%' THEN '137'
+                         WHEN e.ZDMC LIKE '%二支队%' AND e.ZDMC NOT LIKE '%十二支队%' THEN '144'
+                         WHEN e.ZDMC LIKE '%三支队%' AND e.ZDMC NOT LIKE '%十三支队%' THEN '150'
+                         WHEN e.ZDMC LIKE '%四支队%' AND e.ZDMC NOT LIKE '%十四支队%' THEN '156'
+                         WHEN e.ZDMC LIKE '%五支队%' AND e.ZDMC NOT LIKE '%十五支队%' THEN '162'
+                         WHEN e.ZDMC LIKE '%六支队%' AND e.ZDMC NOT LIKE '%十六支队%' THEN '169'
+                         WHEN e.ZDMC LIKE '%七支队%' THEN '176'
+                         WHEN e.ZDMC LIKE '%八支队%' THEN '183'
+                         WHEN e.ZDMC LIKE '%九支队%' THEN '189'
+                         WHEN e.ZDMC LIKE '%十支队%' THEN '208'
+                         WHEN e.ZDMC LIKE '%十一支队%' THEN '228'
+                         WHEN e.ZDMC LIKE '%十二支队%' THEN '235'
+                         WHEN e.ZDMC LIKE '%十三支队%' THEN '242'
+                         WHEN e.ZDMC LIKE '%十四支队%' THEN '255'
+                         WHEN e.ZDMC LIKE '%十五支队%' THEN '260'
+                         WHEN e.ZDMC LIKE '%十六支队%' THEN '265'
+                         WHEN e.ZDMC LIKE '%北京市交通委员会违章处理处%' THEN '124'
+                         ELSE '1' END                                                                               AS org_id,
+                     REGEXP_REPLACE(REGEXP_REPLACE(e.ZDMC, '北京市交通运输综合执法总队', ''),
+                                    '北京市交通委员会违章处理处',
+                                    '案件审理处')                                                                   AS org_name,
+                     e.JCQK                                                                                         AS jcqk,
+                     e.WZSY                                                                                         AS wzsy,
+                     e.WZRQZ                                                                                        AS wzrqz,
+                     e.SFYXWBL                                                                                      AS sfyxwbl,
+                     e.SFYXXDJWP                                                                                    AS sfyxxdjwp,
+                     e.SFYTZS                                                                                       AS sfytzs,
+                     e.OPERATE_ID                                                                                   AS operate_id,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.OPERATE_DATE, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS operate_date,
+                     e.JGCDRS                                                                                       AS jgcdrs,
+                     e.GACDRS                                                                                       AS gacdrs,
+                     e.GSCDRS                                                                                       AS gscdrs,
+                     e.BDCDRS                                                                                       AS bdcdrs,
+                     e.SL                                                                                           AS sl,
+                     e.QT                                                                                           AS qt,
+                     e.ZDBH                                                                                         AS zdbh,
+                     e.ZHONGDMC                                                                                     AS zhongdmc,
+                     e.FRDB                                                                                         AS frdb,
+                     e.AJBH                                                                                         AS bdbh,
+                     e.CLSYRXZ                                                                                      AS clsyrxz,
+                     e.XXDJBCNR                                                                                     AS xxdjbcnr,
+                     e.SFYC                                                                                         AS SFYC,
+                     e.SSQY                                                                                         AS ssqy,
+                     e.DLYSZH                                                                                       AS dlyszh,
+                     e.TBBZ                                                                                         AS tbbz,
+                     e.AJZT                                                                                         AS ajzt_new,
+                     CASE
+                         WHEN AJZTBM = 'YBJ' THEN '办结'
+                         WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'JCJD' then '检查阶段'
+                         WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'LASP' then '立案审批'
+                         WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'DCQZ' then '调查取证'
+                         WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'SCJD' then '审查决定'
+                         WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'SDZX' then '送达执行'
+                         WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'JA' then '结案报告'
+                         WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'GD' then '归档'
+                         WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'BJ' THEN '办结'
+                         ELSE e.AJZT END                                                                            AS ajzt,
+                     CASE
+                         WHEN AJZTBM = 'YBJ' THEN '办结'
+                         WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'JCJD' then '检查阶段'
+                         WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'LASP' then '立案审批'
+                         WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'DCQZ' then '调查取证'
+                         WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'SCJD' then '审查决定'
+                         WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'SDZX' then '送达执行'
+                         WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'JA' then '结案报告'
+                         WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'GD' then '归档'
+                         WHEN e.sys_code = 'ZFXTBAXT' AND e.NEW_AJZTBM = 'BJ' THEN '办结'
+                         ELSE NULL END                                                                              AS ajjd,
+                     CASE
+                         WHEN AJZTBM = 'YBJ' THEN 'BJ'
+                         WHEN e.sys_code = 'ZFXTBAXT' AND
+                              e.NEW_AJZTBM IN ('JCJD', 'LASP', 'DCQZ', 'SCJD', 'SDZX', 'JA', 'GD', 'BJ')
+                             THEN e.NEW_AJZTBM
+                         ELSE e.AJZTBM END                                                                          AS ajztbm,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.ajcjsj, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS cjsj,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.XGSJ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS xgsj,
+                     e.SYS_CODE                                                                                     AS sys_code,
+                     e.SYS_NAME                                                                                     AS sys_name,
+                     ''                                                                                             AS discretion_datum_num,
+                     ''                                                                                             AS QZCSZL,
+                     ''                                                                                             AS is_revokeCase,
+                     ''                                                                                             AS is_noCaseClosed,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.ZKCLRQ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS suspended_time,
+                     ''                                                                                             AS is_seizureTime,
+                     ''                                                                                             AS car_type_black,
+                     ''                                                                                             AS is_reconsideration,
+                     ''                                                                                             AS XDQRWCL,
+                     ''                                                                                             AS reconsideration_time,
+                     ''                                                                                             AS mandatory_remove_time,
+                     e.KYFSBM                                                                                         AS handle_method_code,
+                     e.KYFS                                                                                         AS handle_method,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.ZLZGRQ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS correct_update_time,
+                     ''                                                                                             AS car_type_cold,
+                     ''                                                                                             AS car_type_black_code,
+                     ''                                                                                             AS XDBCJG,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.CXLARQ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS revokeCase_time,
+                     ''                                                                                             AS reconsideration_code,
+                     ''                                                                                             AS JKSSD,
+                     ''                                                                                             AS infoChange_time,
+                     ''                                                                                             AS KYLXBM,
+                     ''                                                                                             AS mandatory_uninstall_time,
+                     ''                                                                                             AS immediately_substitute_time,
+                     ''                                                                                             AS correct_update,
+                     ''                                                                                             AS KYLX,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.XXDJRQ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS first_register_time,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.JTTLRQ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS discuss_time,
+                     ''                                                                                             AS QLGZ,
+                     ''                                                                                             AS car_type_cold_code,
+                     ''                                                                                             AS penalties,
+                     ''                                                                                             AS QZBCZTBM,
+                     ''                                                                                             AS archive_time,
+                     ''                                                                                             AS reconsideration,
+                     ''                                                                                             AS QZCSZLBM,
+                     ''                                                                                             AS survey_stop,
+                     ''                                                                                             AS BCDD,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.TZRQ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS hear_time,
+                     ''                                                                                             AS enforcement,
+                     ''                                                                                             AS cancelCase_time,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.SSKYRQ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS implement_seize_time,
+                     ''                                                                                             AS QZBCZT,
+                     ''                                                                                             AS is_compulsoryCase,
+                     ''                                                                                             AS seizure_time,
+                     ''                                                                                             AS double_publicity_upload,
+                     ''                                                                                             AS is_caseClosed,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.BYLARQ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS nofilling_time,
+                     ''                                                                                             AS WDKZ,
+                     REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(e.ZZDCRQ, '-', ''), ':', ''), ' ',
+                                    '')                                                                             AS survey_stop_time,
+                     ''                                                                                             AS mandatory_time,
+                     ''                                                                                             AS mandatory_detach_time,
+                     ''                                                                                             AS BCDDBM,
+                     ''                                                                                             AS JSRSSD,
+                     ''                                                                                             AS is_penaltyCaseClosed,
+                     ''                                                                                             AS implement_seized_time,
+                     ''                                                                                             AS XDBCJGBM,
+                     ''                                                                                             AS BAQXTS,
+                     ''                                                                                             AS penaltyCase_time,
+                     e.ZKNR                                                                                         AS suspended_content,
+                     e.ZKNRBM                                                                                       AS suspended_content_code,
+                     ''                                                                                             AS substitute_time,
+                     e.OLD_AJBH                                                                                     AS OLD_AJBH,
+                     e.CYZGZH                                                                                       AS CYZGZH,
+                     ''                                                                                             AS CASE_SOURCE_CODE2,
+                     ''                                                                                             AS CASE_SOURCE2,
+                     e.YQZFJC                                                                                       AS YQZFJC,
+                     CASE WHEN e.YQZFJC = '1' THEN '是' WHEN e.YQZFJC = '0' THEN '否' ELSE '' END                   AS YQZFJCMC,
+                     e.JCDDJWZBJD                                                                                   AS JCDDJWZBJD,
+                     e.JCDDJWZBWD                                                                                   AS JCDDJWZBWD,
+                     e.SFBYLA                                                                                       AS SFBYLA,
+                     e.SFXA                                                                                         AS SFXA,
+                     e.SFZZDC                                                                                       AS SFZZDC,
+                     e.SFJZLZG                                                                                      AS SFJZLZG,
+                     e.SFJZLZGHG                                                                                    AS SFJZLZGHG,
+                     e.SFCX                                                                                         AS SFCX,
+                     e.SFZCCF                                                                                       AS SFZCCF,
+                     e.SFJBCDCZCCF                                                                                  AS SFJBCDCZCCF,
+                     e.CHECK_CASE_ID                                                                                AS CHECK_CASE_ID,
+                     e.DEPT_PATH                                                                                    AS DEPT_PATH,
+                     e.ZMC                                                                                          AS ZMC,
+                     CASE
+                         WHEN e.SYS_CODE = 'GDJTZFGLXT' AND e.DEPT_PATH LIKE '%一大队%' AND e.DEPT_PATH LIKE '%组'
+                             THEN CONCAT(CAST(SUBSTRING(e.ZMC, 5, 2) AS INT), '组')
+                         WHEN e.SYS_CODE = 'GDJTZFGLXT' AND e.DEPT_PATH LIKE '%二大队%' AND e.DEPT_PATH LIKE '%组'
+                             THEN RIGHT(e.DEPT_PATH, 2)
+                         WHEN e.SYS_CODE = 'GDJTZFGLXT' AND e.DEPT_PATH LIKE '%三大队%' AND e.DEPT_PATH LIKE '%组' AND
+                              MOD(CAST(REGEXP_REPLACE(e.ZMC, '组', '') AS INT), 4) > 0
+                             THEN CONCAT(MOD(CAST(REGEXP_REPLACE(e.ZMC, '组', '') AS INT), 4), '组')
+                         WHEN e.SYS_CODE = 'GDJTZFGLXT' AND e.DEPT_PATH LIKE '%三大队%' AND e.DEPT_PATH LIKE '%组' AND
+                              MOD(CAST(REGEXP_REPLACE(e.ZMC, '组', '') AS INT), 4) = 0 THEN CONCAT(4, '组')
+                         WHEN e.SYS_CODE = 'GDJTZFGLXT' AND e.DEPT_PATH LIKE '%四大队%' AND e.DEPT_PATH LIKE '%组'
+                             THEN CONCAT(CAST(REGEXP_REPLACE(e.ZMC, '组', '') AS INT), '组')
+                         WHEN e.SYS_CODE = 'GDJTZFGLXT' AND e.DEPT_PATH LIKE '%五大队%' AND e.DEPT_PATH LIKE '%-%'
+                             THEN CONCAT(CAST(RIGHT(e.DEPT_PATH, 2) AS INT), '组')
+                         ELSE NULL END                                                                              AS NEW_ZMC,
+                     ''                                                                                             AS SCJXJ,
+                     f.CLPH                                                                                         AS CLPH,
+                     CASE
+                         WHEN e.sys_code = 'WLYYCZQCJGFWXT' THEN g.DOC_NO
+                         WHEN e.sys_code = 'GDJTZFGLXT'
+                             THEN m.JDSWH END                                                                       AS WSBH,
+                     n.car_suspended_type_code                                                                      AS car_suspended_type_code,
+                     n.car_suspended_type                                                                           AS car_suspended_type,
+                     ''                                                                                             AS powers_name,
+                     ''                                                                                             AS CFYJ_CODE,
+                     ''                                                                                             AS CFSYFLFG,
+                     ''                                                                                             AS WFSYFLFG,
+                     ''                                                                                             AS CFT,
+                     ''                                                                                             AS CFK,
+                     ''                                                                                             AS CFX,
+                     ''                                                                                             AS WFT,
+                     ''                                                                                             AS WFK,
+                     ''                                                                                             AS WFX,
+                     ''                                                                                             AS WFYJ_CODE,
+                     ''                                                                                             AS IS_COLLECTIVE_DISCUSSION,
+                     ''                                                                                             AS COLLECTIVE_DISCUSSION_DATE,
+                     ''                                                                                             AS COLLECTIVE_DISCUSS_HOST_NAME,
+                     ''                                                                                             AS COLLECTIVE_DISCUSS_ATTENDER,
+                     ''                                                                                             AS INFORMINGBOOK_DELIVERY_DATE,
+                     ''                                                                                             AS WFXWFL_CF,
+                     ''                                                                                             AS CFGSQX_CF,
+                     ''                                                                                             AS SDGSQX_CF,
+                     e.IS_INTERNET                                                                                  AS IS_INTERNET,
+                     e.IS_BUREAU                                                                                    AS IS_BUREAU,
+                     e.IS_INTERENT_TRUE_FALSE                                                                       AS IS_INTERENT_TRUE_FALSE,
+                     e.NEED_TO_BUREAU                                                                               AS IS_BUREAU_TRUE_FALSE,
+                     e.IS_MOBILE                                                                                    AS IS_MOBILE,
+                     e.MOBILE_NO                                                                                    AS MOBILE_NO,
+                     e.LONGITUDE                                                                                    AS LONGITUDE,
+                     e.LATITUDE                                                                                     AS LATITUDE,
+                     e.MSFF_MONEY                                                                                   AS MSFF_MONEY,
+                     e.SPECIAL_TYPE_CODE                                                                            as SPECIAL_TYPE_CODE,
+                     e.CREATE_TIME                                                                                  as CREATE_TIME,
+                     e.GXSJ                                                                                         as GXSJ,
+                     (case when instr(zfwsmain.doc_name, '法制审核意见书') > 0 then '1' else '0' end)               AS isLegalReview
+
+              FROM Gxsjsj.ZFXW_LAXX e
+                       LEFT JOIN Gxsjsj.ZFXW_DSRXX f
+                                 ON
+                                     e.AJID = f.AJID and e.AJBH not in ('测试')
+                       LEFT JOIN Gxsjsj.ZFWS_XZCFJDS g
+                                 ON
+                                     e.AJID = g.CASE_ID
+                       LEFT JOIN Gxsjsj.ZFXW_CFJDXX m
+                                 ON
+                                     e.AJID = m.AJID
+                       LEFT JOIN
+                   (SELECT CASE WHEN CLLX = '251' THEN 'DXC' WHEN CLLX = '252' THEN 'XXC' ELSE '' END       AS car_suspended_type_code,
+                           CASE WHEN CLLX = '251' THEN '大型车' WHEN CLLX = '252' THEN '小型车' ELSE '' END AS car_suspended_type,
+                           AJBH
+                    FROM Gxsjsj.TCC_AJB) n
+                   ON
+                       e.AJID = n.AJBH
+                       LEFT JOIN
+                   (SELECT POWER_CODE,
+                           POWER_NAME
+                    FROM Gxsjsj.WFXW_WFQX
+                    GROUP BY POWER_CODE,
+                             POWER_NAME) o
+                   ON
+                       e.ZQBH = o.POWER_CODE
+                       LEFT JOIN
+                   (SELECT WFXW,
+                           WFQX,
+                           CLJZBM
+                    FROM Gxsjsj.WFXW_WFQX
+                    GROUP BY WFXW,
+                             WFQX,
+                             CLJZBM) p
+                   ON
+                       e.ZQBH = p.CLJZBM
+                           AND e.WFXW = p.WFXW
+                           AND e.WFQX = p.WFQX
+                       left join (select case_id, LISTAGG(doc_name, ',') WITHIN GROUP (ORDER BY case_id) AS doc_name
+                                  from GXSJSJ.ZFWS_MAIN_LIST
+                                  where doc_name = '法制审核意见书'
+                                  group by case_id) zfwsmain on e.ajid = zfwsmain.case_id
+              where e.GXSJ >= #{startDate}
+                and e.GXSJ &lt;= #{endDate})
+    </select>
+    <select id="contrastJcjbxx" resultType="java.lang.Integer">
+        select count(1) from zfjc_jcjbxx where xgsj between #{startDate} and #{endDate}
+    </select>
+    <select id="contrastPunsihInfo" resultType="java.lang.Integer">
+                select count(1) from zfxw_laxx where gxsj between #{startDate} and #{endDate}
+    </select>
+
+    <select id="getZfjcJcmblxQtData" resultType="com.bdsoft.dataTransformation.inspect.entity.ZfjcJcmblxQt">
+        select id, pid, sort, custom_Name, zdid, zd
+        from ZFJC_JCMBLX_QT
+    </select>
+    <select id="getBjLAXX" resultType="java.lang.String">
+        select AJID from GXSJSJ.ZFXW_LAXX
+        where GXSJ >= #{date}  and  AJZTBM in ('YBJ','GDZ')
+    </select>
+</mapper>

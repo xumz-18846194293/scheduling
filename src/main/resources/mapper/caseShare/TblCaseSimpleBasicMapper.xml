@@ -1,0 +1,784 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.caseShare.mapper.TblCaseSimpleBasicMapper">
+    <!--查找新达梦前置机更新失败的数据（除轨道、网约车）-->
+    <select id="selectSimpleBasicError" resultType="com.bdsoft.caseShare.entity.sfj.TblCaseSimpleBasic">
+        select CASE_CODE, RET_DES, RET_TIME
+        from GXZFZD.TBL_CASE_SIMPLE_BASIC
+        where UPDATE_FLAG = '0'
+          AND RET_FLAG = 'false'
+          AND (INFO_SOURCE = 1 or INFO_SOURCE = 3)
+          AND SOURCE_CODE = 'DMQZJ'
+    </select>
+
+    <!-- 老处罚系统simple_basic查询 -->
+    <sql id="select_simple_basic_old">
+        SELECT GET_UUID()                                        AS id,
+               b.case_num                                        AS caseCode,
+               NULL                                              AS subjectId,
+               NULL                                              AS departmentId,
+               b.enforce_people1_name                            AS registrant,
+               to_date(b.check_start_time, 'yyyymmddhh24:mi:ss') AS enforcementDate,
+               to_date(b.operate_date, 'yyyymmddhh24:mi:ss')     AS registrantDate,
+               '关于对当事人' || c.DSRMC || c.CLPH || '号车违反&lt;' || b.WFSYFLFG || '&gt;' || b.Illegal_activities ||
+               '问题'                                            AS name,
+               CASE
+
+                   WHEN b.CLSYRXZ = '0' THEN
+                       '1'
+                   ELSE '2'
+                   END                                           AS partyType,
+               c.DSRMC                                           AS citizenName,
+               NULL                                              AS citizenSex,
+               NULL                                              AS citizenAge,
+               1                                                 AS citizenCardType,
+               c.DSRZJHM                                         AS citizenCardCode,
+               c.ZS                                              AS citizenCompany,
+               CASE
+
+                   WHEN c.DWMC IS NULL
+                       or c.DWMC = '' THEN
+                       '/'
+                   ELSE c.DWMC
+                   END                                           AS citizenAddress,
+               CASE
+
+                   WHEN c.FDDBR IS NULL
+                       or c.FDDBR = '' THEN
+                       '/'
+                   ELSE c.FDDBR
+                   END                                           AS principal,
+               NULL                                              AS organizationCode,
+               CASE
+
+                   WHEN c.DWDZ IS NULL
+                       or c.DWDZ = '' THEN
+                       '/'
+                   ELSE c.DWDZ
+                   END                                           AS address,
+               b.BDBH                                            AS punishmentCode,
+               to_date(b.CJSJ, 'yyyymmddhh24:mi:ss')             AS punishmentDate,
+               1                                                 AS isWarn,
+               0                                                 AS isFine,
+               0                                                 AS fineSum,
+               NULL                                              AS isReconsideration,
+               NULL                                              AS reconsiderationDate,
+               NULL                                              AS reconsiderationResult,
+               NULL                                              AS isLawsuit,
+               NULL                                              AS lawsuitDate,
+               NULL                                              AS lawsuitResult,
+               0                                                 AS isEndCase,
+               to_date(b.case_close_time, 'yyyymmddhh24:mi:ss')  AS closedDate,
+               '05'                                              AS currentState,
+               to_date(b.CJSJ, 'yyyymmddhh24:mi:ss')             AS createDate,
+               0                                                 AS dataSource,
+               NULL                                              AS isDelete,
+               NULL                                              AS bmbh,
+               to_date(b.register_time, 'yyyymmddhh24:mi:ss')    AS filingDate,
+               NULL                                              AS uniformCreditCode,
+               c.DSRLXDH                                         AS contactPhoneCitizen,
+               NULL                                              AS contactPhoneLegalperson,
+               c.DWMC                                            AS companyName,
+               to_date(case_close_time, 'yyyymmddhh24:mi:ss')    AS punishDecisionExecutDate,
+               b.address                                         AS happenPlace,
+               NULL                                              AS otherOrganName,
+               NULL                                              AS otherOrganPhoneNum,
+               NULL                                              AS otherOrganCompanyName,
+               NULL                                              AS otherOrganCode,
+               NULL                                              AS otherOrganAddress,
+               NULL                                              AS isSubmit,
+               0                                                 AS isSelfemployed,
+               NULL                                              AS selfemployedCode,
+               NULL                                              AS selfemployedCharteredCode,
+               NULL                                              AS selfemployedAddress,
+               now()                                             AS updateDate,
+               '1'                                               AS updateFlag,
+               b.IS_INTERNET                                     AS isInternet,
+               b.IS_BUREAU                                       AS isBureau,
+               b.IS_INTERENT_TRUE_FALSE                          AS isInterentTrueFalse,
+               b.IS_BUREAU_TRUE_FALSE                            AS isBureauTrueFalse,
+               b.IS_MOBILE                                       AS isMobile,
+               b.MOBILE_NO                                       AS mobileNo,
+               b.LONGITUDE                                       AS longitude,
+               b.LATITUDE                                        AS latitude,
+               CASE
+
+                   WHEN d.CASE_ID is not null then
+                       1
+                   else 2
+                   end                                           AS isPunishment,
+               NULL                                              AS administration,
+               1                                                 AS infoSource,
+               'DMQZJ'                                           AS sourceCode
+        FROM PUNISH_CASE_INFO b
+                 LEFT JOIN PUNISH_CASE_PARTY c ON b.CASE_NUM = c.CASE_NUM
+                 LEFT JOIN ZFWS_XZCFJDS d on b.case_num = d.CASE_ID
+    </sql>
+
+    <!-- 新系统simple_basic查询 -->
+    <sql id="select_simple_basic">
+        SELECT b.case_num                                            AS id,
+               b.BDBH                                                AS caseCode,
+               NULL                                                  AS subjectId,
+               NULL                                                  AS departmentId,
+               b.enforce_people1_name                                AS registrant,
+               to_date(b.check_start_time, 'yyyymmddhh24:mi:ss')     AS enforcementDate,
+               to_date(b.CJSJ, 'yyyymmddhh24:mi:ss')                 AS registrantDate,
+               '关于对当事人' || c.DSRMC || c.CLPH || '号车违反' || REPLACE(REPLACE(d.SYFLFG, '《', ''), '》', '') ||
+               b.Illegal_activities || '问题'                        AS "name",
+               CASE
+
+                   WHEN b.party_type_code = 'GR' THEN
+                       '1'
+                   ELSE '2'
+                   END                                               AS partyType,
+               c.DSRMC                                               AS citizenName,
+               NULL                                                  AS citizenSex,
+               NULL                                                  AS citizenAge,
+               1                                                     AS citizenCardType,
+               c.DSRZJHM                                             AS citizenCardCode,
+               c.ZS                                                  AS citizenCompany,
+               CASE
+
+                   WHEN c.DWMC IS NULL THEN
+                       '/'
+                   ELSE c.DWMC
+                   END                                               AS citizenAddress,
+               CASE
+
+                   WHEN c.FDDBR IS NULL THEN
+                       '/'
+                   ELSE c.FDDBR
+                   END                                               AS principal,
+               ''                                                    AS organizationCode,
+               CASE
+
+                   WHEN c.DWDZ IS NULL THEN
+                       '/'
+                   ELSE c.DWDZ
+                   END                                               AS address,
+               b.BDBH                                                AS punishmentCode,
+               to_date(b.punish_decision_time, 'yyyymmddhh24:mi:ss') AS punishmentDate,
+               1                                                     AS isWarn,
+               CASE
+
+                   WHEN IFNULL(b.PUNIS_MONEY, 0) &gt; 0 THEN
+                       1
+                   ELSE 0
+                   END                                               AS isFine,
+               IFNULL(b.PUNIS_MONEY, 0)                              AS fineSum,
+               NULL                                                  AS isReconsideration,
+               NULL                                                  AS reconsiderationDate,
+               NULL                                                  AS reconsiderationResult,
+               NULL                                                  AS isLawsuit,
+               NULL                                                  AS lawsuitDate,
+               NULL                                                  AS lawsuitResult,
+               0                                                     AS isEndCase,
+               to_date(b.case_close_time, 'yyyymmddhh24:mi:ss')      AS closedDate,
+               '05'                                                  AS currentState,
+               to_date(b.CJSJ, 'yyyymmddhh24:mi:ss')                 AS createDate,
+               0                                                     AS dataSource,
+               NULL                                                  AS isDelete,
+               NULL                                                  AS bmbh,
+               to_date(b.register_time, 'yyyymmddhh24:mi:ss')        AS filingDate,
+               NULL                                                  AS uniformCreditCode,
+               c.DSRLXDH                                             AS contactPhoneCitizen,
+               NULL                                                  AS contactPhoneLegalperson,
+               c.DWMC                                                AS companyName,
+               to_date(case_close_time, 'yyyymmddhh24:mi:ss')        AS punishDecisionExecutDate,
+               b.address                                             AS happenPlace,
+               NULL                                                  AS otherOrganName,
+               NULL                                                  AS otherOrganPhoneNum,
+               NULL                                                  AS otherOrganCompanyName,
+               NULL                                                  AS otherOrganCode,
+               NULL                                                  AS otherOrganAddress,
+               NULL                                                  AS isSubmit,
+               0                                                     AS isSelfemployed,
+               NULL                                                  AS selfemployedCode,
+               NULL                                                  AS selfemployedCharteredCode,
+               NULL                                                  AS selfemployedAddress,
+               now()                                                 AS updateDate,
+               '1'                                                   AS updateFlag,
+               b.IS_INTERNET                                         AS isInternet,
+               b.IS_BUREAU                                           AS isBureau,
+               b.IS_INTERENT_TRUE_FALSE                              AS isInterentTrueFalse,
+               b.IS_BUREAU_TRUE_FALSE                                AS isBureauTrueFalse,
+               b.IS_MOBILE                                           AS isMobile,
+               b.MOBILE_NO                                           AS mobileNo,
+               b.LONGITUDE                                           AS longitude,
+               b.LATITUDE                                            AS latitude,
+               CASE
+
+                   WHEN (b.punish_way is not null and b.punish_way != '')
+                       or (b.punish_decision_time is not null and b.punish_decision_time != '') then
+                       1
+                   else 2
+                   end                                               AS isPunishment,
+               CASE
+
+                   WHEN (b.punish_way is null or b.punish_way = '')
+                       and (b.punish_decision_time is null or b.punish_decision_time = '') then
+                       0
+                   end                                               AS administration,
+               3                                                     AS infoSource,
+               'DMQZJ'                                               AS sourceCode
+
+        FROM PUNISH_CASE_INFO b
+                 LEFT JOIN PUNISH_CASE_PARTY c ON b.CASE_NUM = c.CASE_NUM
+                 LEFT JOIN (SELECT CLJZBM, WFXW, SYFLFG FROM WFXW_WFQX GROUP BY CLJZBM, WFXW, SYFLFG) d
+                           ON b.powers_num = d.CLJZBM AND b.illegal_activities = d.WFXW
+    </sql>
+
+    <!--网约车系统查询-->
+    <sql id="select_simple_basic_wyc">
+        SELECT b.case_num                                            AS id,
+               b.BDBH                                                AS caseCode,
+               ''                                                    AS subjectId,
+               ''                                                    AS departmentId,
+               b.enforce_people1_name                                AS registrant,
+               to_date(b.check_start_time, 'yyyymmddhh24:mi:ss')     AS enforcementDate,
+               to_date(b.CJSJ, 'yyyymmddhh24:mi:ss')                 AS registrantDate,
+               '关于对当事人' || c.DSRMC || c.CLPH || '号车违反' || REPLACE(REPLACE(d.ZYSYFLFG, '《', ''), '》', '') ||
+               b.Illegal_activities || '问题'                        AS name,
+               CASE
+
+                   WHEN b.party_type_code = 'GR' THEN
+                       '1'
+                   ELSE '2'
+                   END                                               AS partyType,
+               c.DSRMC                                               AS citizenName,
+               NULL                                                  AS citizenSex,
+               NULL                                                  AS citizenAge,
+               1                                                     AS citizenCardType,
+               c.DSRZJHM                                             AS citizenCardCode,
+               c.ZS                                                  AS citizenCompany,
+               CASE
+
+                   WHEN c.DWMC IS NULL THEN
+                       '/'
+                   ELSE c.DWMC
+                   END                                               AS citizenAddress,
+               CASE
+
+                   WHEN c.FDDBR IS NULL THEN
+                       '/'
+                   ELSE c.FDDBR
+                   END                                               AS principal,
+               ''                                                    AS organizationCode,
+               CASE
+
+                   WHEN c.DWDZ IS NULL THEN
+                       '/'
+                   ELSE c.DWDZ
+                   END                                               AS address,
+               b.BDBH                                                AS punishmentCode,
+               to_date(b.punish_decision_time, 'yyyymmddhh24:mi:ss') AS punishmentDate,
+               1                                                     AS isWarn,
+               CASE
+
+                   WHEN IFNULL(b.PUNIS_MONEY, 0) > 0 THEN
+                       1
+                   ELSE 0
+                   END                                               AS isFine,
+               IFNULL(b.PUNIS_MONEY, 0)                              AS fineSum,
+               NULL                                                  AS isReconsideration,
+               NULL                                                  AS reconsiderationDate,
+               NULL                                                  AS reconsiderationResult,
+               NULL                                                  AS isLawsuit,
+               NULL                                                  AS lawsuitDate,
+               NULL                                                  AS lawsuitResult,
+               0                                                     AS isEndCase,
+               to_date(b.case_close_time, 'yyyymmddhh24:mi:ss')      AS closedDate,
+               '05'                                                  AS currentState,
+               to_date(b.CJSJ, 'yyyymmddhh24:mi:ss')                 AS createDate,
+               0                                                     AS dataSource,
+               NULL                                                  AS isDelete,
+               ''                                                    AS bmbh,
+               to_date(b.register_time, 'yyyymmddhh24:mi:ss')        AS filingDate,
+               ''                                                    AS uniformCreditCode,
+               c.DSRLXDH                                             AS contactPhoneCitizen,
+               ''                                                    AS contactPhoneLegalperson,
+               c.DWMC                                                AS companyName,
+               to_date(case_close_time, 'yyyymmddhh24:mi:ss')        AS punishDecisionExecutDate,
+               b.address                                             AS happenPlace,
+               ''                                                    AS otherOrganName,
+               ''                                                    AS otherOrganPhoneNum,
+               ''                                                    AS otherOrganCompanyName,
+               ''                                                    AS otherOrganCode,
+               ''                                                    AS otherOrganAddress,
+               NULL                                                  AS isSubmit,
+               0                                                     AS isSelfemployed,
+               ''                                                    AS selfemployedCode,
+               ''                                                    AS selfemployedCharteredCode,
+               ''                                                    AS selfemployedAddress,
+               now()                                                 AS updateDate,
+               '1'                                                   AS updateFlag,
+               b.IS_INTERNET                                         AS isInternet,
+               b.IS_BUREAU                                           AS isBureau,
+               b.IS_INTERENT_TRUE_FALSE                              AS isInterentTrueFalse,
+               b.IS_BUREAU_TRUE_FALSE                                AS isBureauTrueFalse,
+               b.IS_MOBILE                                           AS isMobile,
+               b.MOBILE_NO                                           AS mobileNo,
+               b.LONGITUDE                                           AS longitude,
+               b.LATITUDE                                            AS latitude,
+               CASE
+
+                   WHEN (b.punish_way IS NOT NULL AND b.punish_way != '')
+                       OR (b.punish_decision_time IS NOT NULL AND b.punish_decision_time != '') THEN
+                       1
+                   ELSE 2
+                   END                                               AS isPunishment,
+               CASE
+
+                   WHEN (b.punish_way IS NULL OR b.punish_way = '')
+                       AND (b.punish_decision_time IS NULL OR b.punish_decision_time = '') THEN
+                       0
+                   END                                               AS administration,
+               2                                                     AS infoSource,
+               'DMQZJ'                                               AS sourceCode
+        FROM PUNISH_CASE_INFO b
+                 LEFT JOIN PUNISH_CASE_PARTY c ON b.CASE_NUM = c.CASE_NUM
+                 LEFT JOIN (SELECT CLJZBM, WFQX, ZYSYFLFG FROM WFXW_WFQX_WYC GROUP BY CLJZBM, WFQX, ZYSYFLFG) d
+                           ON b.clbzbm = d.CLJZBM
+                               AND b.illegal_situation = d.WFQX
+    </sql>
+
+    <!--查询老系统simple_basic上传失败的数据-->
+    <select id="selectUpdateSimpleBasicOld" resultType="com.bdsoft.caseShare.entity.sfj.TblCaseSimpleBasic"
+            parameterType="java.util.List">
+        <include refid="select_simple_basic_old"></include>
+        <where>
+            <include refid="update_condition_old"></include>
+        </where>
+    </select>
+
+    <!--查询老系统simple_basic新增数据-->
+    <select id="selectInsertSimpleBasicOld" resultType="com.bdsoft.caseShare.entity.sfj.TblCaseSimpleBasic"
+            parameterType="java.util.List">
+        <include refid="select_simple_basic_old"></include>
+        <where>
+            <include refid="insert_condition_old"></include>
+        </where>
+    </select>
+
+    <!--根据新系统simple_basic上传失败的数据-->
+    <select id="selectUpdateSimpleBasic" resultType="com.bdsoft.caseShare.entity.sfj.TblCaseSimpleBasic"
+            parameterType="java.util.List">
+        <include refid="select_simple_basic"></include>
+        <where>
+            <include refid="update_condition"></include>
+        </where>
+    </select>
+
+    <!--查询新系统simple_basic新增数据-->
+    <select id="selectInsertSimpleBasic" resultType="com.bdsoft.caseShare.entity.sfj.TblCaseSimpleBasic"
+            parameterType="java.util.List">
+        <include refid="select_simple_basic"></include>
+        <where>
+            <include refid="insert_condition"></include>
+        </where>
+    </select>
+
+    <!--查询网约车系统simple_basic上传失败的数据-->
+    <select id="selectUpdateSimpleBasicWyc" resultType="com.bdsoft.caseShare.entity.sfj.TblCaseSimpleBasic"
+            parameterType="java.util.List">
+        <include refid="select_simple_basic_wyc"></include>
+        <where>
+            <include refid="update_condition_wyc"></include>
+        </where>
+    </select>
+
+    <!--查询网约车系统simple_basic新增数据-->
+    <select id="selectInsertSimpleBasicWyc" resultType="com.bdsoft.caseShare.entity.sfj.TblCaseSimpleBasic"
+            parameterType="java.util.List">
+        <include refid="select_simple_basic_wyc"></include>
+        <where>
+            <include refid="insert_condition_wyc"></include>
+        </where>
+    </select>
+    <!-- 老处罚系统：查询失败案件条件 -->
+    <sql id="update_condition_old">
+        <!--案件ID-->
+        <if test='list != null and list != ""'>
+            and b.case_num in
+            <foreach collection="list" item="item" index="index" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+    </sql>
+
+    <!-- 新系统：查询失败案件条件 -->
+    <sql id="update_condition">
+        <!--案件ID-->
+        <if test='list != null and list != ""'>
+            and b.bdbh in
+            <foreach collection="list" item="item" index="index" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+    </sql>
+
+    <!-- 网约车系统：查询失败案件条件 -->
+    <sql id="update_condition_wyc">
+        <!--案件ID-->
+        <if test='list != null and list != ""'>
+            and b.bdbh in
+            <foreach collection="list" item="item" index="index" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+    </sql>
+
+    <!-- 老处罚系统：查询新增案件条件 -->
+    <sql id="insert_condition_old">
+        NOT EXISTS ( SELECT CASE_CODE FROM "GXZFZD"."TBL_CASE_SIMPLE_BASIC" @LINKS e WHERE b.case_num = e.CASE_CODE )
+        AND b.case_type_code = 'SIMPLE_FLOW'
+        AND b.sys_code = 'OLD_CF'
+        AND b.PUNIS_MONEY = 0
+        AND b.AJZTBM IN ( 'JABG', 'GD', 'BJ' )
+        AND b.CASE_SOURCE_CODE = 'JCAJ'
+        AND len ( b.case_close_time ) &gt;= 8
+        AND LEFT ( b.case_close_time, 8 ) &gt;= '20221212'
+    </sql>
+
+    <!-- 新系统：查询新增案件条件 -->
+    <sql id="insert_condition">
+        NOT EXISTS ( SELECT CASE_CODE FROM "GXZFZD"."TBL_CASE_SIMPLE_BASIC" @LINKS e WHERE b.BDBH = e.CASE_CODE )
+	    AND b.case_type_code = 'SIMPLE_FLOW'
+	    AND b.sys_code = 'ZFXTBAXT'
+	    AND b.case_result_code IN ( 'CFJA', 'JABG', 'GD' )
+	    AND b.AJZTBM IN ( 'JABG', 'GD', 'BJ' )
+    </sql>
+
+    <!-- 网约车系统：查询新增案件条件 -->
+    <sql id="insert_condition_wyc">
+        NOT EXISTS ( SELECT CASE_CODE FROM "GXZFZD"."TBL_CASE_SIMPLE_BASIC" @LINKS e WHERE b.BDBH = e.CASE_CODE )
+			AND b.case_type_code = 'SIMPLE_FLOW'
+			AND b.sys_code = 'WLYYCZQCJGFWXT'
+			AND b.case_result_code IN ( 'CFJA', 'JABG', 'GD' )
+			AND b.AJZTBM IN ( 'JABG', 'GD', 'BJ' )
+    </sql>
+
+    <!--批量新增tbl_case_simple_basic-->
+    <insert id="batchInsertSimpleBasic" parameterType="java.util.List">
+        INSERT INTO GXZFZD.TBL_CASE_SIMPLE_BASIC(
+        ID,
+        CASE_CODE,
+        SUBJECT_ID,
+        DEPARTMENT_ID,
+        REGISTRANT,
+        ENFORCEMENT_DATE,
+        REGISTRANT_DATE,
+        NAME,
+        PARTY_TYPE,
+        CITIZEN_NAME,
+        CITIZEN_SEX,
+        CITIZEN_AGE,
+        CITIZEN_CARD_TYPE,
+        CITIZEN_CARD_CODE,
+        CITIZEN_COMPANY,
+        CITIZEN_ADDRESS,
+        PRINCIPAL,
+        ORGANIZATION_CODE,
+        ADDRESS,
+        PUNISHMENT_CODE,
+        PUNISHMENT_DATE,
+        IS_WARN,
+        IS_FINE,
+        FINE_SUM,
+        IS_RECONSIDERATION,
+        RECONSIDERATION_DATE,
+        RECONSIDERATION_RESULT,
+        IS_LAWSUIT,
+        LAWSUIT_DATE,
+        LAWSUIT_RESULT,
+        IS_END_CASE,
+        CLOSED_DATE,
+        CURRENT_STATE,
+        CREATE_DATE,
+        DATA_SOURCE,
+        IS_DELETE,
+        BMBH,
+        FILING_DATE,
+        UNIFORM_CREDIT_CODE,
+        CONTACT_PHONE_CITIZEN,
+        CONTACT_PHONE_LEGALPERSON,
+        COMPANY_NAME,
+        PUNISH_DECISION_EXECUT_DATE,
+        HAPPEN_PLACE,
+        OTHER_ORGAN_NAME,
+        OTHER_ORGAN_PHONE_NUM,
+        OTHER_ORGAN_COMPANY_NAME,
+        OTHER_ORGAN_CODE,
+        OTHER_ORGAN_ADDRESS,
+        IS_SUBMIT,
+        IS_SELFEMPLOYED,
+        SELFEMPLOYED_CODE,
+        SELFEMPLOYED_CHARTERED_CODE,
+        SELFEMPLOYED_ADDRESS,
+        UPDATE_DATE,
+        UPDATE_FLAG,
+        IS_INTERNET,
+        IS_BUREAU,
+        IS_INTERENT_TRUE_FALSE,
+        IS_BUREAU_TRUE_FALSE,
+        IS_MOBILE,
+        MOBILE_NO,
+        LONGITUDE,
+        LATITUDE,
+        IS_PUNISHMENT,
+        ADMINISTRATION,
+        INFO_SOURCE,
+        SOURCE_CODE
+        )VALUES
+        <foreach collection="list" item="item" index="index" open="" close="" separator=",">
+            (
+            #{item.id},
+            #{item.caseCode},
+            #{item.subjectId},
+            #{item.departmentId},
+            #{item.registrant},
+            #{item.enforcementDate},
+            #{item.registrantDate},
+            #{item.name},
+            #{item.partyType},
+            #{item.citizenName},
+            #{item.citizenSex},
+            #{item.citizenAge},
+            #{item.citizenCardType},
+            #{item.citizenCardCode},
+            #{item.citizenCompany},
+            #{item.citizenAddress},
+            #{item.principal},
+            #{item.organizationCode},
+            #{item.address},
+            #{item.punishmentCode},
+            #{item.punishmentDate},
+            #{item.isWarn},
+            #{item.isFine},
+            #{item.fineSum},
+            #{item.isReconsideration},
+            #{item.reconsiderationDate},
+            #{item.reconsiderationResult},
+            #{item.isLawsuit},
+            #{item.lawsuitDate},
+            #{item.lawsuitResult},
+            #{item.isEndCase},
+            #{item.closedDate},
+            #{item.currentState},
+            #{item.createDate},
+            #{item.dataSource},
+            #{item.isDelete},
+            #{item.bmbh},
+            #{item.filingDate},
+            #{item.uniformCreditCode},
+            #{item.contactPhoneCitizen},
+            #{item.contactPhoneLegalperson},
+            #{item.companyName},
+            #{item.punishDecisionExecutDate},
+            #{item.happenPlace},
+            #{item.otherOrganName},
+            #{item.otherOrganPhoneNum},
+            #{item.otherOrganCompanyName},
+            #{item.otherOrganCode},
+            #{item.otherOrganAddress},
+            #{item.isSubmit},
+            #{item.isSelfemployed},
+            #{item.selfemployedCode},
+            #{item.selfemployedCharteredCode},
+            #{item.selfemployedAddress},
+            #{item.updateDate},
+            #{item.updateFlag},
+            #{item.isInternet},
+            #{item.isBureau},
+            #{item.isInterentTrueFalse},
+            #{item.isBureauTrueFalse},
+            #{item.isMobile},
+            #{item.mobileNo},
+            #{item.longitude},
+            #{item.latitude},
+            #{item.isPunishment},
+            #{item.administration},
+            #{item.infoSource},
+            #{item.sourceCode}
+            )
+        </foreach>
+    </insert>
+
+    <!--批量更新tbl_case_simple_basic-->
+    <update id="batchUpdateSimpleBasic" parameterType="java.util.List">
+        <foreach collection="list" item="item" index="index" open="" close="" separator=";">
+            update GXZFZD.TBL_CASE_SIMPLE_BASIC
+            <set>
+                ID = #{item.id},
+                CASE_CODE =#{item.caseCode},
+                SUBJECT_ID =#{item.subjectId},
+                DEPARTMENT_ID =#{item.departmentId},
+                REGISTRANT =#{item.registrant},
+                ENFORCEMENT_DATE =#{item.enforcementDate},
+                REGISTRANT_DATE =#{item.registrantDate},
+                NAME =#{item.name},
+                PARTY_TYPE =#{item.partyType},
+                CITIZEN_NAME =#{item.citizenName},
+                CITIZEN_SEX =#{item.citizenSex},
+                CITIZEN_AGE =#{item.citizenAge},
+                CITIZEN_CARD_TYPE =#{item.citizenCardType},
+                CITIZEN_CARD_CODE =#{item.citizenCardCode},
+                CITIZEN_COMPANY =#{item.citizenCompany},
+                CITIZEN_ADDRESS =#{item.citizenAddress},
+                PRINCIPAL =#{item.principal},
+                ORGANIZATION_CODE =#{item.organizationCode},
+                ADDRESS =#{item.address},
+                PUNISHMENT_CODE =#{item.punishmentCode},
+                PUNISHMENT_DATE =#{item.punishmentDate},
+                IS_WARN =#{item.isWarn},
+                IS_FINE =#{item.isFine},
+                FINE_SUM =#{item.fineSum},
+                IS_RECONSIDERATION =#{item.isReconsideration},
+                RECONSIDERATION_DATE =#{item.reconsiderationDate},
+                RECONSIDERATION_RESULT =#{item.reconsiderationResult},
+                IS_LAWSUIT =#{item.isLawsuit},
+                LAWSUIT_DATE =#{item.lawsuitDate},
+                LAWSUIT_RESULT =#{item.lawsuitResult},
+                IS_END_CASE =#{item.isEndCase},
+                CLOSED_DATE =#{item.closedDate},
+                CURRENT_STATE =#{item.currentState},
+                CREATE_DATE =#{item.createDate},
+                DATA_SOURCE =#{item.dataSource},
+                IS_DELETE =#{item.isDelete},
+                BMBH =#{item.bmbh},
+                FILING_DATE =#{item.filingDate},
+                UNIFORM_CREDIT_CODE =#{item.uniformCreditCode},
+                CONTACT_PHONE_CITIZEN =#{item.contactPhoneCitizen},
+                CONTACT_PHONE_LEGALPERSON =#{item.contactPhoneLegalperson},
+                COMPANY_NAME =#{item.companyName},
+                PUNISH_DECISION_EXECUT_DATE =#{item.punishDecisionExecutDate},
+                HAPPEN_PLACE =#{item.happenPlace},
+                OTHER_ORGAN_NAME =#{item.otherOrganName},
+                OTHER_ORGAN_PHONE_NUM =#{item.otherOrganPhoneNum},
+                OTHER_ORGAN_COMPANY_NAME =#{item.otherOrganCompanyName},
+                OTHER_ORGAN_CODE =#{item.otherOrganCode},
+                OTHER_ORGAN_ADDRESS =#{item.otherOrganAddress},
+                IS_SUBMIT =#{item.isSubmit},
+                IS_SELFEMPLOYED =#{item.isSelfemployed},
+                SELFEMPLOYED_CODE =#{item.selfemployedCode},
+                SELFEMPLOYED_CHARTERED_CODE =#{item.selfemployedCharteredCode},
+                SELFEMPLOYED_ADDRESS =#{item.selfemployedAddress},
+                UPDATE_DATE =#{item.updateDate},
+                UPDATE_FLAG =#{item.updateFlag},
+                IS_INTERNET =#{item.isInternet},
+                IS_BUREAU =#{item.isBureau},
+                IS_INTERENT_TRUE_FALSE =#{item.isInterentTrueFalse},
+                IS_BUREAU_TRUE_FALSE =#{item.isBureauTrueFalse},
+                IS_MOBILE =#{item.isMobile},
+                MOBILE_NO =#{item.mobileNo},
+                LONGITUDE =#{item.longitude},
+                LATITUDE =#{item.latitude},
+                IS_PUNISHMENT=#{item.isPunishment},
+                ADMINISTRATION=#{item.administration},
+                INFO_SOURCE=#{item.infoSource},
+                SOURCE_CODE=#{item.sourceCode}
+            </set>
+            where CASE_CODE = #{item.caseCode,jdbcType=VARCHAR}
+        </foreach>
+    </update>
+
+    <!-- 查询简易案件类型的案件信息 -->
+    <select id="selectInsertCaseInfo" resultType="com.bdsoft.caseShare.model.sfj.PunishCaseSimpleInfo">
+        select
+        b.sys_code,
+        b.case_num,
+        b.case_source_code,
+        b.case_source,
+        b.case_type_code,
+        b.case_type,
+        b.check_start_time,
+        b.illegal_activities,
+        d.zfyj as wfsyflfg,
+        b.powers_num,
+        b.cjsj,
+        b.punish_Way,
+        cast(b.punis_money as decimal(10, 2)) as punisMoney,
+        b.case_result,
+        b.case_result_code,
+        b.case_close_time,
+        b.punish_decision_word_time,
+        b.punish_decision_time,
+        b.party_type_code,
+        b.party_type,
+        b.enforce_people1_id,
+        b.enforce_People1_Name,
+        b.enforce_people1_code,
+        b.enforce_people1_sfz,
+        b.enforce_people2_id,
+        b.enforce_people2_name,
+        b.enforce_people2_code,
+        b.enforce_people2_sfz,
+        c.tyshxydm,
+        c.dsrmc as dwmc,
+        c.fddbr,
+        c.dwdz,
+        c.dsrmc as dsrmc,
+        c.clph,
+        b.bdbh,
+        c.dsrsfzjlx,
+        c.dsrzjhm,
+        c.zs,
+        c.dsrlxdh,
+        b.ajztbm,
+        b.ajzt,
+        c.jyfsbm,
+        c.zcxsbm,
+        b.register_time,
+        b.is_internet,
+        b.is_bureau,
+        b.is_interent_true_false,
+        b.is_bureau_true_false,
+        b.is_mobile,
+        b.mobile_No,
+        b.longitude,
+        b.latitude,
+        b.enforce_organ_id AS organId,
+        b.enforce_organ_name As organName
+        from AP_DEV_JTW_DATA_ANALYSIS.punish_case_info b
+        left join AP_DEV_JTW_DATA_ANALYSIS.punish_case_party c on b.case_num = c.case_num
+        LEFT JOIN AP_DEV_JTW_DATA_ANALYSIS.ZFWS_XZCFJDS d ON b.case_num = d.CASE_ID
+        LEFT JOIN AP_DEV_JTW_DATA_ANALYSIS.ZFWS_XZCFJKS ks ON b.CASE_NUM = ks.CASE_ID
+        where NOT EXISTS(SELECT CASE_CODE FROM "GXZFZD"."TBL_CASE_SIMPLE_BASIC"@links  basic WHERE
+        b.case_num = basic.CASE_CODE and basic.is_delete = 0 and ret_flag = '200')
+        AND NOT EXISTS(SELECT ID FROM "GXZFZD"."TBL_CASE_SIMPLE_BASIC"@links  basic WHERE
+        b.case_num = basic.ID and basic.is_delete = 0 and ret_flag = '200')
+        AND NOT EXISTS(SELECT CASE_CODE FROM "GXZFZD"."TBL_CASE_SIMPLE_BASIC_1206_历史数据迁移"@links  basic WHERE
+        b.case_num = basic.CASE_CODE and basic.is_delete = 0)
+        AND NOT EXISTS(SELECT ID FROM "GXZFZD"."TBL_CASE_SIMPLE_BASIC_1206_历史数据迁移"@links  basic WHERE
+        b.case_num = basic.ID and basic.is_delete = 0)
+        AND NOT EXISTS(SELECT CASE_ID FROM PUNISH_NOT_TO_SFJ_CASE sfj WHERE
+        b.case_num = sfj.CASE_ID and sfj.ALLOW_PUSH = 0)
+        AND b.sys_code != 'GDJTZFGLXT'
+        -- and c.dsrlxbm is not null
+       --  and c.dsrlxbm != ''
+       --  and b.party_type_code is not null
+       --  and b.party_type_code != ''
+        AND b.sys_code != 'OLD_CF'
+--         and b.enforce_organ_name not like '%区交通局%' and b.enforce_organ_id not in ('732','733','734','735','736','737','738','739','740','741','742')
+<!--        and b.enforce_organ_id not in ('732','734','735','736','739')-->
+        <!-- and b.enforce_organ_id not in ('732','734','735','739') -->
+        <if test="caseTypeCode != null and caseTypeCode!='' ">
+            AND b.case_type_code = #{caseTypeCode}
+        </if>
+        <if test="punishDecisionTime != null and punishDecisionTime!='' ">
+            AND b.punish_decision_time >= #{punishDecisionTime}
+        </if>
+        <if test="checkStartTime != null and checkStartTime!='' ">
+            AND b.check_start_time >= #{checkStartTime}
+        </if>
+        <if test="ajztNews != null and ajztNews.size() > 0">
+            AND b.ajzt_new IN
+            <foreach collection="ajztNews" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+</mapper>

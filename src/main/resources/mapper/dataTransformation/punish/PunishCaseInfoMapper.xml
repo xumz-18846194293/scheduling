@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.dataTransformation.punish.mapper.PunishCaseInfoMapper">
+
+    <delete id="deletePunishCaseInfoData">
+        delete from PUNISH_CASE_INFO
+    </delete>
+
+    <select id="getLastUpdateTime" resultType="java.lang.String">
+        select gxsj from PUNISH_CASE_INFO where gxsj is not null order by gxsj desc limit 1
+    </select>
+
+    <select id="lastLcfUpdateTime" resultType="java.lang.String">
+        select cjsj from PUNISH_CASE_INFO where cjsj is not null order by PUNISH_CASE_INFO.cjsj desc limit 1
+    </select>
+</mapper>

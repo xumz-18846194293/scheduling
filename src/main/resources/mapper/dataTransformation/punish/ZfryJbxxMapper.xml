@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.dataTransformation.punish.mapper.ZfryJbxxMapper">
+
+    <select id="getZfryJbxxData" resultType="java.util.Map">
+           select
+           YHID as YHID,
+        zfzh AS enforce_people1_code,
+        zfzh AS enforce_people2_code
+from
+    ZFRYXGXXSJ.ZFRY_JBXX
+    </select>
+    <select id="getTest" resultType="java.util.Map">
+        select * from ZFRYXGXXSJ.ZFRY_JBXX limit 100
+    </select>
+</mapper>

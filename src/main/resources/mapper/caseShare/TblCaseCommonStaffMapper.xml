@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.caseShare.mapper.TblCaseCommonStaffMapper">
+
+    <!--批量新增tbl_case_common_staff-->
+    <insert id="batchInsertCommonStaff" parameterType="java.util.List">
+        INSERT INTO TBL_CASE_COMMON_STAFF(
+         ID,
+         CASE_ID,
+         IDENTITY_ID,
+         OFFICE_NAME,
+         CARD_CODE,
+         SUBJECT_ID,
+         UPDATE_DATE,
+         UPDATE_FLAG,
+         INFO_SOURCE,
+         SOURCE_CODE,
+         IS_DELETE,
+         CASE_DOCKING_ID
+         )VALUES
+        <foreach collection="list" item="item" index="index" open="" close="" separator=",">
+        (
+          #{item.id},
+          #{item.caseId},
+          #{item.identityId},
+          #{item.officeName},
+          #{item.cardCode},
+          #{item.subjectId},
+          #{item.updateDate},
+          #{item.updateFlag},
+          #{item.infoSource},
+          #{item.sourceCode},
+          #{item.isDelete},
+          #{item.caseDockingId}
+        )
+        </foreach>
+    </insert>
+</mapper>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.punishCase.mapper.CaseArchiveDirectoryMapper">
+
+    <delete id="removeExists">
+        DELETE FROM CASE_ARCHIVE_DIRECTORY
+        WHERE (DOC_USE_ID, CASE_ID) IN
+        <foreach collection="list" item="item" separator="," open="(" close=")">
+            (#{item.docUseId}, #{item.caseId})
+        </foreach>
+        AND ID NOT IN
+        <foreach collection="list" item="item" separator="," open="(" close=")">
+            #{item.id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.bigScreenExtract.zfxn.mapper.DpZfxnYzbbMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.bigScreenExtract.zfxn.entity.DpSkglYzdqyxsnrzbb">
+            <id property="id" column="ID" jdbcType="BIGINT"/>
+            <result property="zl" column="ZL" jdbcType="INTEGER"/>
+            <result property="ynzl" column="YNZL" jdbcType="INTEGER"/>
+            <result property="ffzl" column="FFZL" jdbcType="INTEGER"/>
+            <result property="yzynl" column="YZYNL" jdbcType="INTEGER"/>
+            <result property="yzffl" column="YZFFL" jdbcType="INTEGER"/>
+            <result property="lzynl" column="LZYNL" jdbcType="INTEGER"/>
+            <result property="lzffl" column="LZFFL" jdbcType="INTEGER"/>
+            <result property="gdynl" column="GDYNL" jdbcType="INTEGER"/>
+            <result property="gdffl" column="GDFFL" jdbcType="INTEGER"/>
+            <result property="gjynl" column="GJYNL" jdbcType="INTEGER"/>
+            <result property="gjffl" column="GJFFL" jdbcType="INTEGER"/>
+            <result property="zjynl" column="ZJYNL" jdbcType="INTEGER"/>
+            <result property="zjffl" column="ZJFFL" jdbcType="INTEGER"/>
+            <result property="cjsj" column="CJSJ" jdbcType="TIMESTAMP"/>
+            <result property="gxsj" column="GXSJ" jdbcType="TIMESTAMP"/>
+            <result property="nf" column="NF" jdbcType="VARCHAR"/>
+            <result property="yf" column="YF" jdbcType="VARCHAR"/>
+            <result property="xsnrbh" column="XSNRBH" jdbcType="VARCHAR"/>
+            <result property="xsnr" column="XSNR" jdbcType="VARCHAR"/>
+            <result property="zdqybh" column="ZDQYBH" jdbcType="VARCHAR"/>
+            <result property="zdqy" column="ZDQY" jdbcType="VARCHAR"/>
+            <result property="xycjyl" column="XYCJYL" jdbcType="INTEGER"/>
+            <result property="ffjyxycl" column="FFJYXYCL" jdbcType="INTEGER"/>
+            <result property="wycjyl" column="WYCJYL" jdbcType="INTEGER"/>
+            <result property="ffjywycl" column="FFJYWYCL" jdbcType="INTEGER"/>
+            <result property="lycjyl" column="LYCJYL" jdbcType="INTEGER"/>
+            <result property="ffjylycl" column="FFJYLYCL" jdbcType="INTEGER"/>
+            <result property="kyjkyzjyl" column="KYJKYZJYL" jdbcType="INTEGER"/>
+            <result property="ffjykyjkyzl" column="FFJYKYJKYZL" jdbcType="INTEGER"/>
+            <result property="hyjhyzjyl" column="HYJHYZJYL" jdbcType="INTEGER"/>
+            <result property="ffjyhyl" column="FFJYHYL" jdbcType="INTEGER"/>
+            <result property="hxwxpjyl" column="HXWXPJYL" jdbcType="INTEGER"/>
+            <result property="ffjyhxwxpl" column="FFJYHXWXPL" jdbcType="INTEGER"/>
+            <result property="qxl" column="QXL" jdbcType="INTEGER"/>
+            <result property="ffjyqxl" column="FFJYQXL" jdbcType="INTEGER"/>
+            <result property="zlhyl" column="ZLHYL" jdbcType="INTEGER"/>
+            <result property="ffjyzll" column="FFJYZLL" jdbcType="INTEGER"/>
+            <result property="fjdcgll" column="FJDCGLL" jdbcType="INTEGER"/>
+            <result property="jsypxl" column="JSYPXL" jdbcType="INTEGER"/>
+            <result property="slysl" column="SLYSL" jdbcType="INTEGER"/>
+            <result property="gllzgll" column="GLLZGLL" jdbcType="INTEGER"/>
+            <result property="sfglgll" column="SFGLGLL" jdbcType="INTEGER"/>
+            <result property="glyhzyl" column="GLYHZYL" jdbcType="INTEGER"/>
+            <result property="glyjgll" column="GLYJGLL" jdbcType="INTEGER"/>
+            <result property="aqscl" column="AQSCL" jdbcType="INTEGER"/>
+            <result property="fxczcl" column="FXCZCL" jdbcType="INTEGER"/>
+            <result property="gdzxll" column="GDZXLL" jdbcType="INTEGER"/>
+            <result property="gdbhql" column="GDBHQL" jdbcType="INTEGER"/>
+            <result property="gjl" column="GJL" jdbcType="INTEGER"/>
+            <result property="zjl" column="ZJL" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID,ZL,YNZL,
+        FFZL,YZYNL,YZFFL,
+        LZYNL,LZFFL,GDYNL,
+        GDFFL,GJYNL,GJFFL,
+        ZJYNL,ZJFFL,CJSJ,
+        GXSJ,NF,YF,
+        XSNRBH,XSNR,ZDQYBH,
+        ZDQY,XYCJYL,FFJYXYCL,
+        WYCJYL,FFJYWYCL,LYCJYL,
+        FFJYLYCL,KYJKYZJYL,FFJYKYJKYZL,
+        HYJHYZJYL,FFJYHYL,HXWXPJYL,
+        FFJYHXWXPL,QXL,FFJYQXL,
+        ZLHYL,FFJYZLL,FJDCGLL,
+        JSYPXL,SLYSL,GLLZGLL,
+        SFGLGLL,GLYHZYL,GLYJGLL,
+        AQSCL,FXCZCL,GDZXLL,
+        GDBHQL,GJL,ZJL
+    </sql>
+
+    <delete id="deleteZfxnYzbb" parameterType="java.util.HashMap">
+        DELETE
+        FROM
+            AP_DEV_JTW_DATA_ANALYSIS.DP_ZFXN_YZBB
+        WHERE concat(NF, YF) &gt;= #{startTime}
+          AND concat(NF, YF) &lt;= #{endTime}
+    </delete>
+
+    <insert id="getSetZfxnYzbb" parameterType="java.util.HashMap">
+        INSERT
+INTO
+		AP_DEV_JTW_DATA_ANALYSIS.DP_ZFXN_YZBB
+		(
+			JCL,
+			LAL,
+			CFL,
+			CJSJ,
+			GXSJ,
+			NF,
+			YF
+		)
+SELECT
+        JCL,
+        LAL,
+        CFL,
+        NOW() AS CJSJ,
+        NOW() AS GXSJ,
+        SUBSTRING(DATE_YF.NY,0,4) AS NF,
+        SUBSTRING(DATE_YF.NY,5,2) AS YF
+FROM
+        (
+                SELECT
+                        TO_CHAR(DATE_DAY, 'YYYYMM') as NY
+                FROM
+                        AP_DEV_JTW_DATA_ANALYSIS.PT_BASE_CALENDAR
+                WHERE
+                        TO_CHAR(DATE_DAY, 'YYYYMM') &gt;= #{startTime}
+                    AND TO_CHAR(DATE_DAY, 'YYYYMM') &lt;= #{endTime}
+                GROUP BY
+                        TO_CHAR(DATE_DAY, 'YYYYMM')
+        )
+        DATE_YF
+LEFT JOIN
+        (
+                SELECT
+                        COUNT(case_id)        AS JCL,
+                        substring(JCKSSJ, 0, 6) AS NY
+                FROM
+                        AP_DEV_JTW_DATA_ANALYSIS.ZFJC_JCJBXX
+                WHERE
+                        substring(JCKSSJ, 0, 6) &gt;= #{startTime}
+                    AND substring(JCKSSJ, 0, 6) &lt;= #{endTime}
+                GROUP BY
+                        substring(JCKSSJ, 0, 6)
+        )
+        DATA_JCL
+ON
+        DATE_YF.NY = DATA_JCL.NY
+LEFT JOIN
+        (
+                select
+                        substring(check_start_time, 0, 6) AS NY,
+                        count(1) as LAL
+                from
+                        AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                where
+                        substring(check_start_time, 0, 6) &lt;= #{endTime}
+                    and substring(check_start_time, 0, 6) &gt;= #{startTime}
+                group by
+                        substring(check_start_time, 0, 6)
+        )
+        DATA_LAL
+ON
+        DATE_YF.NY = DATA_LAL.NY
+LEFT JOIN
+        (
+                SELECT
+                        SUBSTRING(punish_decision_time, 0, 6) AS NY,
+                        COUNT(*)                              AS CFL
+                FROM
+                        AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                WHERE
+                        substring(punish_decision_time, 0, 6) &lt;= #{endTime}
+                    AND substring(punish_decision_time, 0, 6) &gt;= #{startTime}
+                GROUP BY
+                        SUBSTRING(punish_decision_time, 0, 6)
+        )
+        DATA_CFL
+ON
+        DATE_YF.NY = DATA_CFL.NY
+    </insert>
+
+</mapper>

@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.bigScreenExtract.jsjb.mapper.DpJsjbRzdptzbbMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.bigScreenExtract.jsjb.entity.DpJsjbRzdptzbb">
+        <id property="id" column="ID" jdbcType="BIGINT"/>
+        <result property="zl" column="ZL" jdbcType="INTEGER"/>
+        <result property="ptysl" column="PTYSL" jdbcType="INTEGER"/>
+        <result property="ptesl" column="PTESL" jdbcType="INTEGER"/>
+        <result property="ptszfsl" column="PTSZFSL" jdbcType="INTEGER"/>
+        <result property="ptzdsl" column="PTZDSL" jdbcType="INTEGER"/>
+        <result property="ptmtsl" column="PTMTSL" jdbcType="INTEGER"/>
+        <result property="ptldjbajsl" column="PTLDJBAJSL" jdbcType="INTEGER"/>
+        <result property="ptqtsl" column="PTQTSL" jdbcType="INTEGER"/>
+        <result property="cjsj" column="CJSJ" jdbcType="TIMESTAMP"/>
+        <result property="gxsj" column="GXSJ" jdbcType="TIMESTAMP"/>
+        <result property="nyr" column="NYR" jdbcType="VARCHAR"/>
+        <result property="zdid" column="ZDID" jdbcType="VARCHAR"/>
+        <result property="zd" column="ZD" jdbcType="VARCHAR"/>
+        <result property="xsnrbh" column="XSNRBH" jdbcType="VARCHAR"/>
+        <result property="xsnr" column="XSNR" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID
+        ,ZL,PTYSL,
+        PTESL,PTSZFSL,PTZDSL,
+        PTMTSL,PTLDJBAJSL,PTQTSL,
+        CJSJ,GXSJ,NYR,
+        ZDID,ZD,XSNRBH,
+        XSNR
+    </sql>
+
+    <delete id="deleteJsjbRzdptzbb" parameterType="java.util.HashMap">
+        DELETE
+        FROM DP_JSJB_RZDPTZBB
+        WHERE NYR &gt;= #{startTime}
+          AND NYR &lt;= #{endTime}
+    </delete>
+
+    <insert id="getSetJsjbRzdptzbb" parameterType="java.util.HashMap">
+
+        INSERT
+        INTO DP_JSJB_RZDPTZBB
+        (ZL,
+         PTYSL,
+         PTESL,
+         PTSZFSL,
+         PTZDSL,
+         PTMTSL,
+         PTLDJBAJSL,
+         PTQTSL,
+         CJSJ,
+         GXSJ,
+         NYR,
+         ZDID,
+         ZD,
+         XSNRBH,
+         XSNR)
+        select ZL,
+               PTYSL,
+               PTESL,
+               PTSZFSL,
+               PTZDSL,
+               PTMTSL,
+               PTLDJBAJSL,
+               PTQTSL,
+               NOW() AS CJSJ,
+               NOW() AS GXSJ,
+               TO_CHAR(DATE_ZD.NYR, 'YYYY-MM-DD'),
+               DATE_ZD.ZDID,
+               DATE_ZD.ZD,
+               DATE_ZD.XSNRBH,
+               DATE_ZD.XSNR
+        FROM (
+                 select NYR      as NYR,
+                        NODEID   AS ZDID,
+                        NODENAME AS ZD,
+                        XSNRBH   AS XSNRBH,
+                        XSNR     AS XSNR
+                 from (
+                          SELECT TO_CHAR(DATE_DAY, 'YYYYMMDD') as NYR
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.PT_BASE_CALENDAR
+                          WHERE TO_CHAR(DATE_DAY, 'YYYYMMDD') &gt;= #{startTime}
+                            AND TO_CHAR(DATE_DAY, 'YYYYMMDD') &lt;= #{endTime}
+                      ),
+                      (
+                          select NODEID,
+                                 NODENAME
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.s_treenode
+                          WHERE DESCRIPTION IS NOT NULL
+                          GROUP BY NODEID,
+                                   NODENAME
+                          union
+
+                          select '1' as NODEID, '没有支队' as NODENAME
+                          union
+
+                          select '119' as NODEID, '执法总队' as NODENAME
+                          union
+
+                          select '124' as NODEID, '案件审理处' as NODENAME
+                      ),
+                      (SELECT XSNRBH AS XSNRBH, XSNR AS XSNR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.DP_XSNR_XSNRBH
+                       WHERE TYPE = 'DP_JSJB_RZDPTZBB')
+                 ORDER BY NYR, XSNRBH,
+                          NODEID
+             ) DATE_ZD
+                 LEFT JOIN
+             (
+                 SELECT count(*)                                       AS ZL,
+                        sum(case when TSLYBM = '01' then 1 else 0 end) AS PTYSL,
+                        sum(case when TSLYBM = '02' then 1 else 0 end) AS PTESL,
+                        sum(case when TSLYBM = '03' then 1 else 0 end) AS PTSZFSL,
+                        sum(case when TSLYBM = '04' then 1 else 0 end) AS PTZDSL,
+                        sum(case when TSLYBM = '05' then 1 else 0 end) AS PTMTSL,
+                        sum(case when TSLYBM = '06' then 1 else 0 end) AS PTLDJBAJSL,
+                        sum(case when TSLYBM = '99' then 1 else 0 end) AS PTQTSL,
+                        NYR                                            AS NYR,
+                        ZDID                                           AS ZDID,
+                        ZDMC                                           AS ZD,
+                        ('JS')                                         AS XSNRBH,
+                        ('接收数量')                                       AS XSNR
+
+                 FROM (SELECT *,
+                              substring(DJRQ, 0, 8) as NYR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.ZFXW_TSDJ_ALL
+                       WHERE substring(DJRQ, 0, 8) &gt;= #{startTime}
+                         AND substring(DJRQ, 0, 8) &lt;= #{endTime}
+                         and ZTBM IN ('JS','CB', 'BJ', 'ZXDC')
+                      )
+                 GROUP BY NYR, ZDID, ZDMC
+                 UNION
+                 SELECT count(*)                                       AS ZL,
+                        sum(case when TSLYBM = '01' then 1 else 0 end) AS PTYSL,
+                        sum(case when TSLYBM = '02' then 1 else 0 end) AS PTESL,
+                        sum(case when TSLYBM = '03' then 1 else 0 end) AS PTSZFSL,
+                        sum(case when TSLYBM = '04' then 1 else 0 end) AS PTZDSL,
+                        sum(case when TSLYBM = '05' then 1 else 0 end) AS PTMTSL,
+                        sum(case when TSLYBM = '06' then 1 else 0 end) AS PTLDJBAJSL,
+                        sum(case when TSLYBM = '99' then 1 else 0 end) AS PTQTSL,
+                        NYR                                            AS NYR,
+                        ZDID                                           AS ZDID,
+                        ZDMC                                           AS ZD,
+                        ('TH')                                         AS XSNRBH,
+                        ('退回数量')                                       AS XSNR
+
+                 FROM (SELECT *,
+                              substring(DJRQ, 0, 8) as NYR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.ZFXW_TSDJ_ALL
+                       WHERE substring(DJRQ, 0, 8) &gt;= #{startTime}
+                         AND substring(DJRQ, 0, 8) &lt;= #{endTime}
+                         and ZTBM = 'TH'
+                      )
+                 GROUP BY NYR, ZDID, ZDMC
+                 UNION
+                 SELECT count(*)                                       AS ZL,
+                        sum(case when TSLYBM = '01' then 1 else 0 end) AS PTYSL,
+                        sum(case when TSLYBM = '02' then 1 else 0 end) AS PTESL,
+                        sum(case when TSLYBM = '03' then 1 else 0 end) AS PTSZFSL,
+                        sum(case when TSLYBM = '04' then 1 else 0 end) AS PTZDSL,
+                        sum(case when TSLYBM = '05' then 1 else 0 end) AS PTMTSL,
+                        sum(case when TSLYBM = '06' then 1 else 0 end) AS PTLDJBAJSL,
+                        sum(case when TSLYBM = '99' then 1 else 0 end) AS PTQTSL,
+                        NYR                                            AS NYR,
+                        ZDID                                           AS ZDID,
+                        ZDMC                                           AS ZD,
+                        ('CB')                                         AS XSNRBH,
+                        ('承办数量')                                       AS XSNR
+
+                 FROM (SELECT *,
+                              substring(DJRQ, 0, 8) as NYR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.ZFXW_TSDJ_ALL
+                       WHERE substring(DJRQ, 0, 8) &gt;= #{startTime}
+                         AND substring(DJRQ, 0, 8) &lt;= #{endTime}
+                         and ZTBM IN ('CB','BJ')
+                      )
+                 GROUP BY NYR, ZDID, ZDMC
+                 UNION
+                 SELECT count(*)                                       AS ZL,
+                        sum(case when TSLYBM = '01' then 1 else 0 end) AS PTYSL,
+                        sum(case when TSLYBM = '02' then 1 else 0 end) AS PTESL,
+                        sum(case when TSLYBM = '03' then 1 else 0 end) AS PTSZFSL,
+                        sum(case when TSLYBM = '04' then 1 else 0 end) AS PTZDSL,
+                        sum(case when TSLYBM = '05' then 1 else 0 end) AS PTMTSL,
+                        sum(case when TSLYBM = '06' then 1 else 0 end) AS PTLDJBAJSL,
+                        sum(case when TSLYBM = '99' then 1 else 0 end) AS PTQTSL,
+                        NYR                                            AS NYR,
+                        ZDID                                           AS ZDID,
+                        ZDMC                                           AS ZD,
+                        ('BJ')                                         AS XSNRBH,
+                        ('办结数量')                                       AS XSNR
+
+                 FROM (SELECT *,
+                              substring(DJRQ, 0, 8) as NYR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.ZFXW_TSDJ_ALL
+                       WHERE substring(DJRQ, 0, 8) &gt;= #{startTime}
+                         AND substring(DJRQ, 0, 8) &lt;= #{endTime}
+                         and ZTBM = 'BJ'
+                      )
+                 GROUP BY NYR, ZDID, ZDMC
+                 UNION
+                 SELECT count(*)                                       AS ZL,
+                        sum(case when TSLYBM = '01' then 1 else 0 end) AS PTYSL,
+                        sum(case when TSLYBM = '02' then 1 else 0 end) AS PTESL,
+                        sum(case when TSLYBM = '03' then 1 else 0 end) AS PTSZFSL,
+                        sum(case when TSLYBM = '04' then 1 else 0 end) AS PTZDSL,
+                        sum(case when TSLYBM = '05' then 1 else 0 end) AS PTMTSL,
+                        sum(case when TSLYBM = '06' then 1 else 0 end) AS PTLDJBAJSL,
+                        sum(case when TSLYBM = '99' then 1 else 0 end) AS PTQTSL,
+                        NYR                                            AS NYR,
+                        ZDID                                           AS ZDID,
+                        ZDMC                                           AS ZD,
+                        ('ZXDC')                                       AS XSNRBH,
+                        ('自行调查数量')                                     AS XSNR
+
+                 FROM (SELECT *,
+                              substring(DJRQ, 0, 8) as NYR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.ZFXW_TSDJ_ALL
+                       WHERE substring(DJRQ, 0, 8) &gt;= #{startTime}
+                         AND substring(DJRQ, 0, 8) &lt;= #{endTime}
+                         and ZTBM = 'ZXDC'
+                      )
+                 GROUP BY NYR, ZDID, ZDMC
+                 UNION
+                 SELECT count(*)                                       AS ZL,
+                        sum(case when TSLYBM = '01' then 1 else 0 end) AS PTYSL,
+                        sum(case when TSLYBM = '02' then 1 else 0 end) AS PTESL,
+                        sum(case when TSLYBM = '03' then 1 else 0 end) AS PTSZFSL,
+                        sum(case when TSLYBM = '04' then 1 else 0 end) AS PTZDSL,
+                        sum(case when TSLYBM = '05' then 1 else 0 end) AS PTMTSL,
+                        sum(case when TSLYBM = '06' then 1 else 0 end) AS PTLDJBAJSL,
+                        sum(case when TSLYBM = '99' then 1 else 0 end) AS PTQTSL,
+                        NYR                                            AS NYR,
+                        ZDID                                           AS ZDID,
+                        ZDMC                                           AS ZD,
+                        ('ZCFXTCLZ')                                   AS XSNRBH,
+                        ('转处罚系统处理中数量')                                 AS XSNR
+
+                 FROM (SELECT *,
+                              substring(DJRQ, 0, 8) as NYR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.ZFXW_TSDJ_ALL
+                       WHERE substring(DJRQ, 0, 8) &gt;= #{startTime}
+                         AND substring(DJRQ, 0, 8) &lt;= #{endTime}
+                         and ZCFZTBM = 'CLZ'
+                      )
+                 GROUP BY NYR, ZDID, ZDMC
+                 UNION
+                 SELECT count(*)                                       AS ZL,
+                        sum(case when TSLYBM = '01' then 1 else 0 end) AS PTYSL,
+                        sum(case when TSLYBM = '02' then 1 else 0 end) AS PTESL,
+                        sum(case when TSLYBM = '03' then 1 else 0 end) AS PTSZFSL,
+                        sum(case when TSLYBM = '04' then 1 else 0 end) AS PTZDSL,
+                        sum(case when TSLYBM = '05' then 1 else 0 end) AS PTMTSL,
+                        sum(case when TSLYBM = '06' then 1 else 0 end) AS PTLDJBAJSL,
+                        sum(case when TSLYBM = '99' then 1 else 0 end) AS PTQTSL,
+                        NYR                                            AS NYR,
+                        ZDID                                           AS ZDID,
+                        ZDMC                                           AS ZD,
+                        ('ZCFXTBYCF')                                  AS XSNRBH,
+                        ('转处罚系统不予处罚数量')                                AS XSNR
+
+                 FROM (SELECT *,
+                              substring(DJRQ, 0, 8) as NYR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.ZFXW_TSDJ_ALL
+                       WHERE substring(DJRQ, 0, 8) &gt;= #{startTime}
+                         AND substring(DJRQ, 0, 8) &lt;= #{endTime}
+                         and ZCFZTBM = 'BYCF'
+                      )
+                 GROUP BY NYR, ZDID, ZDMC
+                 UNION
+                 SELECT count(*)                                       AS ZL,
+                        sum(case when TSLYBM = '01' then 1 else 0 end) AS PTYSL,
+                        sum(case when TSLYBM = '02' then 1 else 0 end) AS PTESL,
+                        sum(case when TSLYBM = '03' then 1 else 0 end) AS PTSZFSL,
+                        sum(case when TSLYBM = '04' then 1 else 0 end) AS PTZDSL,
+                        sum(case when TSLYBM = '05' then 1 else 0 end) AS PTMTSL,
+                        sum(case when TSLYBM = '06' then 1 else 0 end) AS PTLDJBAJSL,
+                        sum(case when TSLYBM = '99' then 1 else 0 end) AS PTQTSL,
+                        NYR                                            AS NYR,
+                        ZDID                                           AS ZDID,
+                        ZDMC                                           AS ZD,
+                        ('ZCFXTYCF')                                   AS XSNRBH,
+                        ('转处罚系统已处罚数量')                                 AS XSNR
+
+                 FROM (SELECT *,
+                              substring(DJRQ, 0, 8) as NYR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.ZFXW_TSDJ_ALL
+                       WHERE substring(DJRQ, 0, 8) &gt;= #{startTime}
+                         AND substring(DJRQ, 0, 8) &lt;= #{endTime}
+                         and ZCFZTBM = 'YCF'
+                      )
+                 GROUP BY NYR, ZDID, ZDMC
+             ) DATE_RESULT
+             ON
+                     DATE_ZD.NYR = DATE_RESULT.NYR
+                     AND
+                     DATE_ZD.ZDID = DATE_RESULT.ZDID
+                     AND
+                     DATE_ZD.XSNRBH = DATE_RESULT.XSNRBH
+    </insert>
+</mapper>

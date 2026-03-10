@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.qiAnAn.mapper.GxjtwMapper">
+
+        <select id="getJcdxx" resultType="com.bdsoft.qiAnAn.model.JcdxxModel">
+                select
+                DISTINCT jbxx.CASE_ID as checklistId,
+                jbxx.JCRQ as checkDateTime,
+                mm.checkerName,
+                qy.ENT_NAME as checkPlaceName,
+                jcdx.JYCS as checkPlaceAdress,
+                case when jcdx.TYSHXYDM_1 is null and jcdx.TYSHXYDM_2 is not null then jcdx.TYSHXYDM_2 when
+                jcdx.TYSHXYDM_1 is null and jcdx.TYSHXYDM_2 is null and jcdx.TYSHXYDM_3 is not null then jcdx.TYSHXYDM_3
+                else jcdx.TYSHXYDM_1 end as socialUnifiedCreditCode,
+                jcdx.JYZ as siteLeaderName,
+                jcdx.LXFS_1 as siteLeaderMobile,
+                jcdx.ZJHM as siteLeaderCard,
+                '3' as sourceCode,
+                '市交通委' as sourceName,
+                '市交通委' as checkerDept,
+                jcdx.MC_1 as mc1,
+                jcdx.TYSHXYDM_1 as tyshxydm1,
+                jcdx.JYZ as jyz,
+                jcdx.JYCS as jycs,
+                jcdx.LXFS as lxfs,
+                jcdx.MC_2 as mc2,
+                jcdx.TYSHXYDM_2 as tyshxydm2,
+                jcdx.ZS_1 as zs1,
+                jcdx.FDDBR as fddbr,
+                jcdx.LXFS_2 as lxfs2,
+                jcdx.TYSHXYDM_3 as tyshxydm3,
+                jcdx.MC_3 as mc3,
+                jcdx.ZS_2 as zs2,
+                jcdx.FZRXM as fzrxm,
+                jcdx.LXFS_3 as lxfs3,
+                jcdx.XZJCDXSXLX as xzjcdxsxlx
+                from
+                Gxsjsj.ZFJC_JCJBXX jbxx
+                left join Gxsjsj.ZFJC_JCDXXX jcdx
+                on
+                jbxx.CASE_ID =jcdx.CASE_ID
+                left join ZFZD_JXW_SCJDGLQYDJZCJBXX qy
+                on qy.UNI_SCID= (case when jcdx.TYSHXYDM_1 is null and jcdx.TYSHXYDM_2 is not null then jcdx.TYSHXYDM_2
+                when jcdx.TYSHXYDM_1 is null and jcdx.TYSHXYDM_2 is null and jcdx.TYSHXYDM_3 is not null then
+                jcdx.TYSHXYDM_3 else jcdx.TYSHXYDM_1 end)
+                left join (select wm_concat(PERSON_NAME) as checkerName,case_ID from( select case_ID,blry.PERSON_NAME
+                from Gxsjsj.ZFJC_JCBLRY blry group by case_id,blry.PERSON_NAME) group by case_id ) mm on
+                jbxx.case_ID=mm.case_Id
+                where jbxx.SYS_CODE='YDZHZFGLZXT'
+                and jbxx.XGSJ between #{starDate} and #{endDate}
+                <!-- 不推送区交通局检查单 -->
+                and jbxx.zdmc not like '%区交通局%' and jbxx.zdid not in ('732','733','734','735','736','737','738','739','740','741','742')
+                <!-- 新推送条件：入户检查，is_qaa等于1 -->
+                and jbxx.jclx = '2'
+                and jbxx.IS_QAA = '1'
+                <!-- 推送成功的不再推送 -->
+                and not exists(select checklist_id from push_qianan_record where checklist_id = jbxx.case_id and status
+                = 'true' and data_type = '0')
+        </select>
+</mapper>

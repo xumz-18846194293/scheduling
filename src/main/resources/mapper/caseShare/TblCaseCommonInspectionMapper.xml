@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.caseShare.mapper.TblCaseCommonInspectionMapper">
+
+    <select id="getxcjcByGxsjsj" resultType="java.util.Map">
+        select
+            ID as id,
+            CASE_ID as caseId,
+            jcdh as inspectionCode,
+            XZJCDXLX as inspectionObject,
+            JCLB as inspectionItem,
+            JCRQ as inspectionDate,
+            JCDD as inspectionAddress,
+            (case when JCFS in('双随机一公开','双随机一公开监管') then '01' else '04' end) as inspectionType
+        from
+            GXSJSJ.ZFJC_JCJBXX
+        where
+            CASE_ID = #{id}
+    </select>
+</mapper>

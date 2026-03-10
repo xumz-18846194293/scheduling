@@ -1,0 +1,873 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.caseShare.mapper.TXyRecordsPunishSjtwMapper">
+
+    <sql id="select_insert_sgs_old">
+        SELECT b.case_num                                              AS id,
+               CASE
+
+                   WHEN b.PARTY_TYPE_CODE = 'GR' THEN
+                       c.DSRMC
+                   WHEN 'QY' THEN
+                       c.DWMC
+                   ELSE ''
+                   END                                                 AS cfXdrMc,
+               CASE
+
+                   WHEN b.PARTY_TYPE_CODE = 'GR' THEN
+                       '自然人'
+                   WHEN b.PARTY_TYPE_CODE = 'QY' THEN
+                       '法人及非法人组织'
+                   ELSE ''
+                   END                                                 AS cfXdrLb,
+               CASE
+
+                   WHEN b.PARTY_TYPE_CODE = 'QY' THEN
+                       c.TYSHXYDM
+                   ELSE ''
+                   END                                                 AS cfXdrShxym,
+               ''                                                      AS cfXdrGszc,
+               ''                                                      AS cfXdrZzjg,
+               ''                                                      AS cfXdrSwdj,
+               CASE
+
+                   WHEN b.PARTY_TYPE_CODE = 'QY' THEN
+                       c.FDDBR
+                   ELSE ''
+                   END                                                 AS cfFrdb,
+               b.WSBH                                                  AS cfWsh,
+               to_date(LEFT ( punish_decision_time, 8 ), 'yyyy-mm-dd') AS cfJdrq,
+               '北京市交通委员会'                                      AS cfCfjg,
+               ''                                                      AS bz,
+               CASE
+
+                   WHEN b.PARTY_TYPE_CODE = 'GR'
+                       OR c.TYSHXYDM IS NULL THEN
+                       c.DSRZJHM
+                   ELSE ''
+                   END                                                 AS cfXdrZjhm,
+               b.Illegal_activities                                    AS cfWfxw,
+               ''                                                      AS cfXdrSydw,
+               ''                                                      AS cfXdrShzz,
+               ''                                                      AS cfFrZjlx,
+               ''                                                      AS cfFrZjhm,
+               CASE
+
+                   WHEN b.PARTY_TYPE_CODE = 'GR'
+                       OR c.TYSHXYDM IS NULL THEN
+                       '身份证'
+                   ELSE ''
+                   END                                                 AS cfXdrZjlx,
+               CASE
+
+                   WHEN b.punis_money > 0 THEN
+                       '罚款'
+                   WHEN d.cfjg LIKE '%停业%' THEN
+                       '责令停产停业'
+                   ELSE '警告'
+                   END                                                 AS cfCflb,
+               cast(b.punis_money * 1. / 10000 AS DECIMAL(18, 6))      AS cfNrFk,
+               cast(b.MSFF_MONEY * 1. / 10000 AS DECIMAL(18, 6))       AS cfNrWfff,
+               NULL                                                    AS cfNrZkdx,
+               to_date('2099-12-31', 'yyyy-mm-dd')                     AS cfYxq,
+               to_date(
+                       add_months(to_date(LEFT ( b.punish_decision_time, 8 ), 'yyyy-mm-dd'), REPLACE(b.CFGSQX_CF, '个月', '')),
+                       'yyyy-mm-dd')                                   AS cfGsjzq,
+               '11110000000021063W'                                    AS cfCfjgdm,
+               '北京市交通运输综合执法总队'                            AS cfSjly,
+               '11110000MB1D3102XX'                                    AS cfSjlydm,
+               now()                                                   AS createTime,
+               now()                                                   AS updateTime,
+               '0'                                                     AS isDel,
+               CASE
+
+                   WHEN b.PARTY_TYPE_CODE = 'GR' THEN
+                       '1'
+                   ELSE '0'
+                   END                                                 AS dataFlag,
+               ''                                                      AS optMemo,
+               CASE
+
+                   WHEN INSTR(d.wfssjzj, '此行为违反') = 0 THEN
+                       d.wfssjzj
+                   ELSE substr(d.wfssjzj, 0, INSTR(d.wfssjzj, '此行为违反') - 1)
+                   END                                                 AS cfSy,
+               d.ZFYJ                                                  AS cfYj,
+               CASE
+
+                   WHEN INSTR(d.wfssjzj, '此行为违反') = 0 THEN
+                       d.wfssjzj
+                   ELSE substr(d.wfssjzj, 0, INSTR(d.wfssjzj, '此行为违反') - 1)
+                   END                                                 AS cfNr,
+               b.WFXWFL_CF                                             AS cfWfxwfl,
+               b.CFGSQX_CF                                             AS cfCfgsqx,
+               b.SDGSQX_CF                                             AS cfKsqsdgsq,
+               b.CLBZBM                                                AS cfJym,
+               '0'                                                     AS isFlag,
+               now()                                                   AS upTime
+        FROM PUNISH_CASE_INFO b
+                 LEFT JOIN PUNISH_CASE_PARTY c ON b.CASE_NUM = c.CASE_NUM
+                 LEFT JOIN ZFWS_XZCFJDS d ON b.case_num = d.CASE_ID
+                 LEFT JOIN PUNISH_NOT_TO_SGS_CASE h ON b.CASE_NUM = h.CASE_ID
+    </sql>
+
+    <!-- 老处罚系统新增查询 -->
+    <select id="selectInsertSgsCaseOld" resultType="com.bdsoft.caseShare.entity.sgs.TXyRecordsPunishSjtw">
+        <include refid="select_insert_sgs_old"></include>
+        <where>
+            NOT EXISTS ( SELECT id FROM "GXZFZD"."t_xy_records_punish_sjtw" @LINKS sjtw WHERE b.case_num = sjtw.id )
+            AND b.SYS_CODE = 'OLD_CF'
+            AND len ( b.punish_decision_time ) >= 8
+            AND LEFT ( b.PUNISH_DECISION_TIME, 8 ) >= '20221027'
+            AND to_date ( LEFT ( b.PUNISH_DECISION_TIME, 8 ), 'yyyy-mm-dd' ) > add_days ( now( ), #{days} )
+            <!--AND (
+            ( b.PARTY_TYPE_CODE = 'GR' AND c.DSRZJHM IS NOT NULL )
+            OR ( b.PARTY_TYPE_CODE = 'QY' AND c.TYSHXYDM IS NOT NULL )
+            )-->
+            AND c.CASE_NUM IS NOT NULL
+            AND d.CASE_ID IS NOT NULL
+            AND b.CFGSQX_CF IS NOT NULL
+            AND b.CFGSQX_CF != ''
+            AND b.CFGSQX_CF != '不公示'
+            and b.CFGSQX_CF != 'null'
+            and b.CFGSQX_CF != '0'
+            AND (h.ALLOW_PUSH is null or h.ALLOW_PUSH = 1)
+            <!--AND c.DSRMC NOT LIKE '%测试%' AND c.DWMC NOT LIKE '%测试%'-->
+        </where>
+    </select>
+
+    <sql id="select_insert_sgs_wyc">
+        SELECT b.case_num AS id,
+        CASE
+
+        WHEN b.PARTY_TYPE_CODE = 'GR' THEN
+        c.DSRMC
+        WHEN 'QY' THEN
+        c.DWMC
+        ELSE ''
+        END AS cfXdrMc,
+        CASE
+
+        WHEN b.PARTY_TYPE_CODE = 'GR' THEN
+        '自然人'
+        WHEN b.PARTY_TYPE_CODE = 'QY' THEN
+        '法人及非法人组织'
+        ELSE ''
+        END AS cfXdrLb,
+        CASE
+
+        WHEN b.PARTY_TYPE_CODE = 'QY' THEN
+        c.TYSHXYDM
+        ELSE ''
+        END AS cfXdrShxym,
+        '' AS cfXdrGszc,
+        '' AS cfXdrZzjg,
+        '' AS cfXdrSwdj,
+        CASE
+
+        WHEN b.PARTY_TYPE_CODE = 'QY' THEN
+        c.FDDBR
+        ELSE ''
+        END AS cfFrdb,
+        d.DOC_NO AS cfWsh,
+        to_date(LEFT ( punish_decision_time, 8 ), 'yyyy-mm-dd') AS cfJdrq,
+        '北京市交通委员会' AS cfCfjg,
+        '' AS bz,
+        CASE
+
+        WHEN b.PARTY_TYPE_CODE = 'GR'
+        OR c.TYSHXYDM IS NULL THEN
+        c.DSRZJHM
+        ELSE ''
+        END AS cfXdrZjhm,
+        b.Illegal_activities AS cfWfxw,
+        '' AS cfXdrSydw,
+        '' AS cfXdrShzz,
+        '' AS cfFrZjlx,
+        '' AS cfFrZjhm,
+        CASE
+
+        WHEN b.PARTY_TYPE_CODE = 'GR'
+        OR c.TYSHXYDM IS NULL THEN
+        '身份证'
+        ELSE ''
+        END AS cfXdrZjlx,
+        CASE
+
+        WHEN b.punis_money > 0 THEN
+        '罚款'
+        WHEN d.cfjg LIKE '%停业%' THEN
+        '责令停产停业'
+        ELSE '警告'
+        END AS cfCflb,
+        cast(b.punis_money * 1. / 10000 AS DECIMAL(18, 6)) AS cfNrFk,
+        cast(b.MSFF_MONEY * 1. / 10000 AS DECIMAL(18, 6)) AS cfNrWfff,
+        NULL AS cfNrZkdx,
+        to_date('2099-12-31', 'yyyy-mm-dd') AS cfYxq,
+        to_date(add_months(to_date(LEFT ( b.punish_decision_time, 8 ), 'yyyy-mm-dd'), REPLACE ( e.CFGSQX, '个月', '' )),
+        'yyyy-mm-dd') AS cfGsjzq,
+        '11110000000021063W' AS cfCfjgdm,
+        '北京市交通运输综合执法总队' AS cfSjly,
+        '11110000MB1D3102XX' AS cfSjlydm,
+        now() AS createTime,
+        now() AS updateTime,
+        '0' AS isDel,
+        CASE
+
+        WHEN b.PARTY_TYPE_CODE = 'GR' THEN
+        '1'
+        ELSE '0'
+        END AS dataFlag,
+        '' AS optMemo,
+        b.wzsy AS cfSy,
+        e.zysyflfg AS cfYj,
+        concat(
+        '经查事实清楚，根据《中华人民共和国行政处罚法》第二十八条第二款、',
+        concat(
+        concat('《', e.zysyflfg, '》'),
+        CASE
+
+        WHEN e.zycft IS NOT NULL THEN
+        concat('第', e.zycft, '条')
+        ELSE ''
+        END,
+        CASE
+
+        WHEN e.zycfk IS NOT NULL THEN
+        concat('第', e.zycfk, '款')
+        ELSE ''
+        END,
+        CASE
+
+        WHEN e.zycfx IS NOT NULL THEN
+        concat('第(', e.zycfx, ')项')
+        ELSE ''
+        END
+        ),
+        CASE
+
+        WHEN e.qtsyflfg IS NOT NULL THEN
+        concat(
+        concat('、《', e.qtsyflfg, '》'),
+        CASE
+
+        WHEN e.qtcft IS NOT NULL THEN
+        concat('第', e.qtcft, '条')
+        ELSE ''
+        END,
+        CASE
+
+        WHEN e.qtcfk IS NOT NULL THEN
+        concat('第', e.qtcfk, '款')
+        ELSE ''
+        END,
+        CASE
+
+        WHEN e.qtcfx IS NOT NULL THEN
+        concat('第(', e.qtcfx, ')项')
+        ELSE ''
+        END
+        )
+        ELSE ''
+        END,
+        '，本机关决定给予当事人如下行政处罚：',
+        d.cfjg,
+        '同时，根据《中华人民共和国行政处罚法》第二十八条第一款的规定，本机关决定：责令当事人改正违法行为。'
+        ) AS cfNr,
+        e.WFXWFL AS cfWfxwfl,
+        e.CFGSQX AS cfCfgsqx,
+        e.KYSQSDGSQ AS cfKsqsdgsq,
+        e.JYM AS cfJym,
+        '0' AS isFlag,
+        now() AS upTime
+        FROM PUNISH_CASE_INFO b
+        LEFT JOIN PUNISH_CASE_PARTY c ON b.CASE_NUM = c.CASE_NUM
+        LEFT JOIN ZFWS_XZCFJDS d ON b.case_num = d.CASE_ID
+        LEFT JOIN WFXW_WFQX_WYC e ON
+        <!--b.Illegal_activities = e.WFXW-->
+        b.Illegal_activities_code = e.WFXW_CODE
+        AND b.CLBZBM = e.CLJZBM
+        <!--AND b.CLBZ = e.CLJZ-->
+        AND b.Illegal_situation_code = e.WFQX_CODE
+        <!--AND b.Illegal_situation = e.WFQX-->
+        LEFT JOIN WFXW_NOT_TO_SGS sgs ON e.hylb = sgs.hylb
+        AND e.wfxw = sgs.wfxw
+        AND e.wfqx = sgs.wfqx
+        LEFT JOIN PUNISH_NOT_TO_SGS_CASE h ON b.CASE_NUM = h.CASE_ID
+    </sql>
+
+    <!-- 网约车系统新增查询 -->
+    <select id="selectInsertSgsCaseWyc" resultType="com.bdsoft.caseShare.entity.sgs.TXyRecordsPunishSjtw">
+        <include refid="select_insert_sgs_wyc"></include>
+        <where>
+            NOT EXISTS ( SELECT id FROM "GXZFZD"."t_xy_records_punish_sjtw" @LINKS sjtw WHERE b.case_num = sjtw.id )
+            AND b.SYS_CODE = 'WLYYCZQCJGFWXT'
+            AND len ( b.punish_decision_time ) >= 8
+            AND LEFT ( b.PUNISH_DECISION_TIME, 8 ) >= '20221027'
+            AND to_date ( LEFT ( b.PUNISH_DECISION_TIME, 8 ), 'yyyy-mm-dd' ) > add_days ( now( ), #{days} )
+            <!--AND b.punish_decision_word_time IS NOT NULL-->
+            AND ( b.case_result IS NULL OR b.case_result NOT LIKE '%销案%' )
+            AND c.CASE_NUM IS NOT NULL
+            <!--AND d.CASE_ID IS NOT NULL-->
+            AND e.WFXWFL != '不纳入'
+            AND e.CFGSQX != '0'
+            AND e.CFGSQX != 'null'
+            AND e.CFGSQX is not null
+            AND sgs.hylb IS NULL
+            AND (h.ALLOW_PUSH is null or h.ALLOW_PUSH = 1)
+            <!--AND c.DSRMC NOT LIKE '%测试%' AND c.DWMC NOT LIKE '%测试%'-->
+        </where>
+    </select>
+
+    <sql id="select_insert_sgs_gd">
+        SELECT b.case_num                                                     AS id,
+               CASE
+
+                   WHEN b.PARTY_TYPE_CODE = 'GR' THEN
+                       c.DSRMC
+                   WHEN b.PARTY_TYPE_CODE = 'QY' THEN
+                       c.DWMC
+                   END                                                        AS cfXdrMc,
+               CASE
+
+                   WHEN b.PARTY_TYPE_CODE = 'GR' THEN
+                       '自然人'
+                   WHEN b.PARTY_TYPE_CODE = 'QY' THEN
+                       '法人及非法人组织'
+                   END                                                        AS cfXdrLb,
+               CASE
+
+                   WHEN b.PARTY_TYPE_CODE = 'QY' THEN
+                       c.TYSHXYDM
+                   END                                                        AS cfXdrShxym,
+               NULL                                                           AS cfXdrGszc,
+               NULL                                                           AS cfXdrZzjg,
+               NULL                                                           AS cfXdrSwdj,
+               CASE
+
+                   WHEN b.PARTY_TYPE_CODE = 'QY' THEN
+                       c.FDDBR
+                   END                                                        AS cfFrdb,
+               b.WSBH                                                         AS cfWsh,
+               to_date(LEFT ( b.PUNISH_DECISION_WORD_TIME, 8 ), 'yyyy-mm-dd') AS cfJdrq,
+               '北京市交通委员会'                                             AS cfCfjg,
+               NULL                                                           AS bz,
+               CASE
+
+                   WHEN b.PARTY_TYPE_CODE = 'GR' THEN
+                       c.DSRZJHM
+                   END                                                        AS cfXdrZjhm,
+               b.Illegal_activities                                           AS cfWfxw,
+               NULL                                                           AS cfXdrSydw,
+               NULL                                                           AS cfXdrShzz,
+               NULL                                                           AS cfFrZjlx,
+               NULL                                                           AS cfFrZjhm,
+               CASE
+
+                   WHEN b.PARTY_TYPE_CODE = 'GR' THEN
+                       decode(c.DSRSFZJLX, '01', '身份证')
+                   END                                                        AS cfXdrZjlx,
+               b.punish_way                                                   AS cfCflb,
+               cast(b.punis_money * 1. / 10000 AS DECIMAL(18, 6))             AS cfNrFk,
+               cast(b.MSFF_MONEY * 1. / 10000 AS DECIMAL(18, 6))              AS cfNrWfff,
+               NULL                                                           AS cfNrZkdx,
+               to_date('2099-12-31', 'yyyy-mm-dd')                            AS cfYxq,
+               CASE
+
+                   WHEN LEFT ( b.PUNISH_DECISION_WORD_TIME, 8 ) &lt;= '20200630' AND LEFT ( b.PUNISH_DECISION_WORD_TIME, 8 ) >=
+            '20190701' THEN
+            to_date ( add_months ( to_date ( LEFT ( b.PUNISH_DECISION_WORD_TIME, 8 ), 'yyyy-mm-dd' ), 12 ), 'yyyy-mm-dd' )
+            ELSE to_date (
+            add_months ( to_date ( LEFT ( b.PUNISH_DECISION_WORD_TIME, 8 ), 'yyyy-mm-dd' ), REPLACE ( e.CFGSQX, '个月', '' )
+            ), 'yyyy-mm-dd'
+            )
+        END
+        AS cfGsjzq,
+        '11110000000021063W' AS cfCfjgdm,
+        '北京市交通运输综合执法总队' AS cfSjly,
+        '11110000MB1D3102XX' AS cfSjlydm,
+        now( ) AS createTime,
+        now( ) AS updateTime,
+        '0' AS isDel,
+        CASE
+
+        WHEN b.PARTY_TYPE_CODE = 'GR' THEN
+        '1' ELSE '0'
+        END
+        AS dataFlag,
+        NULL AS optMemo,
+        f.WFSS AS cfSy,
+        f.CFYJ AS cfYj,
+        f.WFSS AS cfNr,
+        e.WFXWFL AS cfWfxwfl,
+        e.CFGSQX AS cfCfgsqx,
+        e.KYSQSDGSQ AS cfKsqsdgsq,
+        e.JYM AS cfJym,
+        '0' AS isFlag,
+        now( ) AS upTime
+        FROM
+        PUNISH_CASE_INFO b
+        LEFT JOIN PUNISH_CASE_PARTY c ON b.CASE_NUM = c.CASE_NUM
+        LEFT JOIN ZFWS_XZCFJDS d ON b.case_num = d.CASE_ID
+        LEFT JOIN WFXW_WFQX_GD e ON b.POWERS_NUM = e.POWER_CODE
+        AND b.illegal_situation = e.WFQX
+        LEFT JOIN "Gxsjsj"."ZFXW_CFJDXX" @LINKS f ON b.case_num = f.AJID
+        LEFT JOIN PUNISH_NOT_TO_SGS_CASE h ON b.CASE_NUM = h.CASE_ID
+    </sql>
+
+    <!-- 轨道系统新增查询 -->
+    <select id="selectInsertSgsCaseGd" resultType="com.bdsoft.caseShare.entity.sgs.TXyRecordsPunishSjtw">
+        <include refid="select_insert_sgs_gd"></include>
+        <where>
+            NOT EXISTS ( SELECT id FROM "GXZFZD"."t_xy_records_punish_sjtw" @LINKS sjtw WHERE b.case_num = sjtw.id )
+            AND b.SYS_CODE = 'GDJTZFGLXT'
+            AND len ( b.PUNISH_DECISION_WORD_TIME ) >= 8
+            AND LEFT ( b.PUNISH_DECISION_WORD_TIME, 8 ) >= '20221027'
+            AND to_date ( LEFT ( b.PUNISH_DECISION_WORD_TIME, 8 ), 'yyyy-mm-dd' ) > add_days ( now( ), #{days} )
+            AND c.CASE_NUM IS NOT NULL
+            AND d.CASE_ID IS NOT NULL
+            AND e.WFXWFL != '不纳入'
+            AND e.CFGSQX != '0'
+            and e.CFGSQX != 'null'
+            and e.CFGSQX is not null
+            AND (h.ALLOW_PUSH is null or h.ALLOW_PUSH = 1)
+            <!--AND c.DSRMC NOT LIKE '%测试%' AND c.DWMC NOT LIKE '%测试%'-->
+        </where>
+    </select>
+
+    <sql id="select_insert_sgs_new">
+        SELECT b.case_num AS id,
+        CASE
+
+        WHEN b.PARTY_TYPE_CODE = 'GR' THEN
+        c.DSRMC
+        WHEN 'QY' THEN
+        c.DWMC
+        WHEN 'INDIV_BUSI' THEN
+        c.DSRMC
+        WHEN 'NON_COR_ORG' THEN
+        c.DWMC
+        ELSE ''
+        END AS cfXdrMc,
+        CASE
+
+        WHEN b.PARTY_TYPE_CODE = 'GR' THEN
+        '自然人'
+        WHEN b.PARTY_TYPE_CODE = 'QY' THEN
+        '法人及非法人组织'
+        WHEN b.PARTY_TYPE_CODE = 'NON_COR_ORG' THEN
+        '法人及非法人组织'
+        WHEN b.PARTY_TYPE_CODE = 'INDIV_BUSI' THEN
+        '个体工商户'
+        ELSE ''
+        END AS cfXdrLb,
+        CASE
+
+        WHEN b.PARTY_TYPE_CODE = 'QY' THEN
+        c.TYSHXYDM
+        WHEN b.PARTY_TYPE_CODE = 'INDIV_BUSI' THEN
+        c.TYSHXYDM
+        WHEN b.PARTY_TYPE_CODE = 'NON_COR_ORG' THEN
+        c.TYSHXYDM
+        ELSE ''
+        END AS cfXdrShxym,
+        '' AS cfXdrGszc,
+        '' AS cfXdrZzjg,
+        '' AS cfXdrSwdj,
+        CASE
+
+        WHEN b.PARTY_TYPE_CODE = 'QY' THEN
+        c.FDDBR
+        WHEN b.PARTY_TYPE_CODE = 'NON_COR_ORG' THEN
+        c.FDDBR
+        WHEN b.PARTY_TYPE_CODE = 'INDIV_BUSI' THEN
+        c.DSRMC
+        ELSE ''
+        END AS cfFrdb,
+        b.bdbh AS cfWsh,
+        to_date(LEFT ( punish_decision_time, 8 ), 'yyyy-mm-dd') AS cfJdrq,
+        '北京市交通委员会' AS cfCfjg,
+        '' AS bz,
+        CASE
+        WHEN b.PARTY_TYPE_CODE = 'GR' THEN
+        c.DSRZJHM
+        ELSE ''
+        END AS cfXdrZjhm,
+        b.Illegal_activities AS cfWfxw,
+        '' AS cfXdrSydw,
+        '' AS cfXdrShzz,
+        '' AS cfFrZjlx,
+        '' AS cfFrZjhm,
+        CASE
+        WHEN b.PARTY_TYPE_CODE in ('INDIV_BUSI','QY','NON_COR_ORG') THEN
+        ''
+        WHEN c.DSRSFZJLX = '01' THEN
+        '身份证'
+        WHEN c.DSRSFZJLX = '04' THEN
+        '港澳居民往来内地通行证'
+        WHEN c.DSRSFZJLX = '05' THEN
+        '台湾居民往来大陆通行证'
+        END AS cfXdrZjlx,
+        b.punish_way AS cfCflb,
+        cast(b.punis_money * 1. / 10000 AS DECIMAL(18, 6)) AS cfNrFk,
+        cast(b.MSFF_MONEY * 1. / 10000 AS DECIMAL(18, 6)) AS cfNrWfff,
+        NULL AS cfNrZkdx,
+        to_date('2099-12-31', 'yyyy-mm-dd') AS cfYxq,
+        yibao.CF_GSJZQ AS cfGsjzq,
+        '11110000000021063W' AS cfCfjgdm,
+        '北京市交通运输综合执法总队' AS cfSjly,
+        '11110000MB1D3102XX' AS cfSjlydm,
+        now() AS createTime,
+        now() AS updateTime,
+        '0' AS isDel,
+        CASE
+
+        WHEN b.PARTY_TYPE_CODE = 'GR' THEN
+        '1'
+        ELSE '0'
+        END AS dataFlag,
+        '' AS optMemo,
+        CASE
+
+        WHEN b.wzsy IS NOT NULL THEN
+        b.wzsy
+        ELSE b.case_reason
+        END AS cfSy,
+        yibao.CF_YJ AS cfYj,
+        concat('经查事实清楚，根据《中华人民共和国行政处罚法》第二十八条第二款、', yibao.CF_YJ, '，本机关决定给予当事人如下行政处罚：',
+        d.cfjg,
+        '同时，根据《中华人民共和国行政处罚法》第二十八条第一款的规定，本机关决定：责令当事人改正违法行为。') AS cfNr,
+        yibao.CF_WFXWFL AS cfWfxwfl,
+        yibao.CF_CFGSQX AS cfCfgsqx,
+        yibao.CF_KSQSDGSQ AS cfKsqsdgsq,
+        yibao.CF_JYM AS cfJym,
+        '0' AS isFlag,
+        now() AS upTime
+        FROM PUNISH_CASE_INFO b
+        LEFT JOIN PUNISH_CASE_PARTY c ON b.CASE_NUM = c.CASE_NUM
+        LEFT JOIN ZFWS_XZCFJDS d ON b.case_num = d.CASE_ID
+        LEFT JOIN punish_sgs_case_feedback sgs on b.case_num=sgs.case_id
+        LEFT JOIN Gxsjsj.ZFXW_GX_SGSXX@links yibao on b.case_num = yibao.AJID
+    </sql>
+
+    <!-- 新系统新增查询-计算数据从一包获取 -->
+    <select id="selectInsertSgsCase" resultType="com.bdsoft.caseShare.entity.sgs.TXyRecordsPunishSjtw">
+        <include refid="select_insert_sgs_new"></include>
+        <where>
+            sgs.case_id is not null
+            AND sgs.need_push = 1 and need_push_desc like '校验通过：%' and sgs.qzj_status is null
+        </where>
+    </select>
+
+
+    <!--查询老系统最新的数据-->
+    <select id="selectUpdateSgsCaseOld" resultType="com.bdsoft.caseShare.entity.sgs.TXyRecordsPunishSjtw">
+        <include refid="select_insert_sgs_old"></include>
+        <where>
+            EXISTS ( SELECT id FROM "GXZFZD"."t_xy_records_punish_sjtw" @LINKS sjtw WHERE b.case_num = sjtw.id )
+            AND b.SYS_CODE = 'OLD_CF'
+            AND len ( b.punish_decision_time ) &gt;= 8
+            AND LEFT ( b.PUNISH_DECISION_TIME, 8 ) &gt;= '20221027'
+            AND to_date ( LEFT ( b.PUNISH_DECISION_TIME, 8 ), 'yyyy-mm-dd' ) &gt; add_days ( now( ), - 10 )
+            AND cc.DSRZJHM IS NOT NULL
+            AND cc.DSRZJHM != '133022196705072811'
+            AND cc.CASE_NUM IS NOT NULL
+            AND d.CASE_ID IS NOT NULL
+            AND b.CFGSQX_CF IS NOT NULL
+            AND b.CFGSQX_CF != ''
+            AND b.CFGSQX_CF != '不公示'
+        </where>
+    </select>
+
+    <!--查询网约车最新的数据-->
+    <select id="selectUpdateSgsCaseWyc" resultType="com.bdsoft.caseShare.entity.sgs.TXyRecordsPunishSjtw">
+        <include refid="select_insert_sgs_wyc"></include>
+        <where>
+            EXISTS ( SELECT id FROM "GXZFZD"."t_xy_records_punish_sjtw" @LINKS sjtw WHERE b.case_num = sjtw.id )
+            AND b.SYS_CODE = 'WLYYCZQCJGFWXT'
+            AND len ( b.punish_decision_time ) &gt;= 8
+            AND LEFT ( b.PUNISH_DECISION_TIME, 8 ) &gt;= '20221027'
+            AND to_date ( LEFT ( b.PUNISH_DECISION_TIME, 8 ), 'yyyy-mm-dd' ) &gt; add_days ( now( ), - 10 )
+            AND b.punish_decision_word_time IS NOT NULL
+            AND ( b.case_result IS NULL OR b.case_result NOT LIKE '%销案%' )
+            AND cc.CASE_NUM IS NOT NULL
+            AND d.CASE_ID IS NOT NULL
+            AND e.WFXWFL != '不纳入'
+        </where>
+    </select>
+
+    <!--查询轨道最新的数据-->
+    <select id="selectUpdateSgsCaseGd" resultType="com.bdsoft.caseShare.entity.sgs.TXyRecordsPunishSjtw">
+        <include refid="select_insert_sgs_gd"></include>
+        <where>
+            EXISTS ( SELECT id FROM "GXZFZD"."t_xy_records_punish_sjtw" @LINKS sjtw WHERE b.case_num = sjtw.id )
+            AND b.SYS_CODE = 'GDJTZFGLXT'
+            AND len ( b.PUNISH_DECISION_WORD_TIME ) &gt;= 8
+            AND LEFT ( b.PUNISH_DECISION_WORD_TIME, 8 ) &gt;= '20221027'
+            AND to_date ( LEFT ( b.PUNISH_DECISION_WORD_TIME, 8 ), 'yyyy-mm-dd' ) &gt; add_days ( now( ), - 10 )
+            AND cc.CASE_NUM IS NOT NULL
+            AND d.CASE_ID IS NOT NULL
+            AND e.WFXWFL != '不纳入'
+        </where>
+    </select>
+    <!--查询新系统最新的数据-->
+    <!--    <select id="selectUpdateSgsCase" resultType="com.bdsoft.caseShare.entity.sgs.TXyRecordsPunishSjtw">-->
+    <!--        <include refid="select_insert_sgs"></include>-->
+    <!--        <where>-->
+    <!--            EXISTS ( SELECT id FROM "GXZFZD"."t_xy_records_punish_sjtw" @LINKS sjtw WHERE b.case_num = sjtw.ID )-->
+    <!--            AND b.sys_code = 'ZFXTBAXT'-->
+    <!--            AND len ( b.punish_decision_time ) &gt;= 8-->
+    <!--            AND LEFT ( b.PUNISH_DECISION_TIME, 8 ) &gt;= '20221027'-->
+    <!--            AND to_date ( LEFT ( b.PUNISH_DECISION_TIME, 8 ), 'yyyy-mm-dd' ) &gt; add_days ( now( ), - 10 )-->
+    <!--            AND b.punish_decision_word_time IS NOT NULL-->
+    <!--            AND ( b.case_result IS NULL OR (b.case_result NOT LIKE '%销案%' and b.case_result NOT LIKE '%XA%' and-->
+    <!--            b.case_result NOT LIKE '%BYLA%') )-->
+    <!--            AND cc.CASE_NUM IS NOT NULL-->
+    <!--            AND d.CASE_ID IS NOT NULL-->
+    <!--            AND b.NEED_TO_BUREAU = 1-->
+    <!--        </where>-->
+    <!--    </select>-->
+
+    <!--批量更新-->
+    <update id="batchUpdate" parameterType="java.util.List">
+        <foreach collection="list" item="item" index="index" open="" close="" separator=";">
+            update GXZFZD.T_XY_RECORDS_PUNISH_SJTW
+            <set>
+                ID=#{item.id},
+                CF_XDR_MC=#{item.cfXdrMc},
+                CF_XDR_LB=#{item.cfXdrLb},
+                CF_XDR_SHXYM=#{item.cfXdrShxym},
+                CF_XDR_GSZC=#{item.cfXdrGszc},
+                CF_XDR_ZZJG=#{item.cfXdrZzjg},
+                CF_XDR_SWDJ=#{item.cfXdrSwdj},
+                CF_FRDB=#{item.cfFrdb},
+                CF_WSH=#{item.cfWsh},
+                CF_JDRQ=#{item.cfJdrq},
+                CF_CFJG=#{item.cfCfjg},
+                BZ=#{item.bz},
+                CF_XDR_ZJHM=#{item.cfXdrZjhm},
+                CF_WFXW=#{item.cfWfxw},
+                CF_XDR_SYDW=#{item.cfXdrSydw},
+                CF_XDR_SHZZ=#{item.cfXdrShzz},
+                CF_FR_ZJLX=#{item.cfFrZjlx},
+                CF_FR_ZJHM=#{item.cfFrZjhm},
+                CF_XDR_ZJLX=#{item.cfXdrZjlx},
+                CF_CFLB=#{item.cfCflb},
+                CF_NR_FK=#{item.cfNrFk},
+                CF_NR_WFFF=#{item.cfNrWfff},
+                CF_NR_ZKDX=#{item.cfNrZkdx},
+                CF_YXQ=#{item.cfYxq},
+                CF_GSJZQ=#{item.cfGsjzq},
+                CF_CFJGDM=#{item.cfCfjgdm},
+                CF_SJLY=#{item.cfSjly},
+                CF_SJLYDM=#{item.cfSjlydm},
+                UPDATE_TIME=#{item.updateTime},
+                IS_DEL=#{item.isDel},
+                DATA_FLAG=#{item.dataFlag},
+                OPT_MEMO=#{item.optMemo},
+                CF_SY=#{item.cfSy},
+                CF_YJ=#{item.cfYj},
+                CF_NR=#{item.cfNr},
+                CF_WFXWFL=#{item.cfWfxwfl},
+                CF_CFGSQX=#{item.cfCfgsqx},
+                CF_KSQSDGSQ=#{item.cfKsqsdgsq},
+                CF_JYM=#{item.cfJym},
+                IS_FLAG=#{item.isFlag},
+                UP_TIME=#{item.upTime}
+            </set>
+            where ID = #{item.id,jdbcType=VARCHAR}
+        </foreach>
+    </update>
+
+    <!--批量新增T_XY_RECORDS_PUNISH_SJTW-->
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO GXZFZD.T_XY_RECORDS_PUNISH_SJTW(
+        ID,
+        CF_XDR_MC,
+        CF_XDR_LB,
+        CF_XDR_SHXYM,
+        CF_XDR_GSZC,
+        CF_XDR_ZZJG,
+        CF_XDR_SWDJ,
+        CF_FRDB,
+        CF_WSH,
+        CF_JDRQ,
+        CF_CFJG,
+        BZ,
+        CF_XDR_ZJHM,
+        CF_WFXW,
+        CF_XDR_SYDW,
+        CF_XDR_SHZZ,
+        CF_FR_ZJLX,
+        CF_FR_ZJHM,
+        CF_XDR_ZJLX,
+        CF_CFLB,
+        CF_NR_FK,
+        CF_NR_WFFF,
+        CF_NR_ZKDX,
+        CF_YXQ,
+        CF_GSJZQ,
+        CF_CFJGDM,
+        CF_SJLY,
+        CF_SJLYDM,
+        CREATE_TIME,
+        UPDATE_TIME,
+        IS_DEL,
+        DATA_FLAG,
+        OPT_MEMO,
+        CF_SY,
+        CF_YJ,
+        CF_NR,
+        CF_WFXWFL,
+        CF_CFGSQX,
+        CF_KSQSDGSQ,
+        CF_JYM,
+        IS_FLAG,
+        UP_TIME
+        )VALUES
+        <foreach collection="list" item="item" index="index" open="" close="" separator=",">
+            (
+            #{item.id},
+            #{item.cfXdrMc},
+            #{item.cfXdrLb},
+            #{item.cfXdrShxym},
+            #{item.cfXdrGszc},
+            #{item.cfXdrZzjg},
+            #{item.cfXdrSwdj},
+            #{item.cfFrdb},
+            #{item.cfWsh},
+            #{item.cfJdrq},
+            #{item.cfCfjg},
+            #{item.bz},
+            #{item.cfXdrZjhm},
+            #{item.cfWfxw},
+            #{item.cfXdrSydw},
+            #{item.cfXdrShzz},
+            #{item.cfFrZjlx},
+            #{item.cfFrZjhm},
+            #{item.cfXdrZjlx},
+            #{item.cfCflb},
+            #{item.cfNrFk},
+            #{item.cfNrWfff},
+            #{item.cfNrZkdx},
+            #{item.cfYxq},
+            #{item.cfGsjzq},
+            #{item.cfCfjgdm},
+            #{item.cfSjly},
+            #{item.cfSjlydm},
+            #{item.createTime},
+            #{item.updateTime},
+            #{item.isDel},
+            #{item.dataFlag},
+            #{item.optMemo},
+            #{item.cfSy},
+            #{item.cfYj},
+            #{item.cfNr},
+            #{item.cfWfxwfl},
+            #{item.cfCfgsqx},
+            #{item.cfKsqsdgsq},
+            #{item.cfJym},
+            #{item.isFlag},
+            #{item.upTime}
+            )
+        </foreach>
+    </insert>
+
+    <!-- 查询上一次更新feedback表的立案信息最新的gxsj -->
+    <select id="getLastUpdateDate" resultType="java.lang.String">
+        select front_gxsj
+        from PUNISH_SGS_CASE_FEEDBACK
+        where front_gxsj is not null
+        order by front_gxsj desc limit 1
+    </select>
+
+    <!-- 查询需要更新的前置机案件 -->
+    <select id="getFrontList" resultType="com.bdsoft.laxxGpsZh.entity.ZfxwLaxx" parameterType="java.lang.String">
+        select a.ajid as ajid, a.sgsajsc as sgsajsc, a.gxsj as gxsj, yibao.CF_CFGSQX as sysCode, a.zdid as zdid, a.zdmc as zdmc,
+        a.cfjdsj as cfjdsj,dsr.ajid as ajlx,a.sys_code as sysName,a.cffs
+        from zfxw_laxx a
+                 LEFT JOIN ZFXW_GX_SGSXX yibao on a.ajid = yibao.AJID
+        LEFT JOIN ZFXW_DSRXX dsr on a.ajid = dsr.ajid
+        where a.GXSJ >= #{date1}
+    </select>
+
+    <!-- 根据案件id查询feedback数据 -->
+    <select id="getByCaseIds" resultType="com.bdsoft.caseShare.entity.sgs.PunishSgsCaseFeedback"
+            parameterType="java.util.List">
+        select * from
+        PUNISH_SGS_CASE_FEEDBACK
+        where
+        case_id in
+        <foreach collection="list" item="item" index="index" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+
+    <!-- 查询前置机上还没有更新双公示反馈状态或者双公示显示失败的案件 -->
+    <select id="getNotWlStatusList" resultType="com.bdsoft.caseShare.entity.sgs.PunishSgsCaseFeedback"
+            parameterType="java.util.List">
+        select case_id,
+               need_push,
+               qzj_status,
+               wl_status,
+               sgs_status,
+               create_date,
+               update_date,
+               qzj_desc,
+               sgs_desc,
+               front_gxsj,
+               cf_wsh,
+               cf_jdrq
+        from PUNISH_SGS_CASE_FEEDBACK
+        where need_push = 1
+          and qzj_status = 1
+          and (wl_status is null
+            or wl_status = 2)
+    </select>
+
+    <!-- 查询前置机上还没有更新双公示反馈状态或者双公示显示失败的案件 -->
+    <select id="getNotSgsStatusList" resultType="com.bdsoft.caseShare.entity.sgs.PunishSgsCaseFeedback"
+            parameterType="java.util.List">
+        select case_id,
+               need_push,
+               qzj_status,
+               wl_status,
+               sgs_status,
+               create_date,
+               update_date,
+               qzj_desc,
+               sgs_desc,
+               front_gxsj,
+               cf_wsh,
+               cf_jdrq
+        from PUNISH_SGS_CASE_FEEDBACK
+        where need_push = 1
+          and qzj_status = 1
+          and wl_status = 1
+          and sgs_status is null
+    </select>
+
+    <select id="getErrorInfo" resultType="com.bdsoft.caseShare.vo.SgsErrorFeedbackVo">
+        select cf_wsh as cfWsh, error_meg as errorMeg
+        from T_XY_FEEDBACK_PUNISH_SJTW where is_del='0' and error_meg is not null and error_meg != ''
+        and id in
+        <foreach collection="list" item="item" index="index" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+
+    <select id="getZdNodeIdList" resultType="java.lang.String">
+        select nodeid from s_treenode
+        where parentid='119'
+    </select>
+
+    <select id="selectGxzfzdSgsId" resultType="java.lang.String">
+        SELECT id FROM "GXZFZD"."t_xy_records_punish_sjtw" @LINKS sjtw WHERE sjtw.ID = #{caseNum}
+    </select>
+
+    <select id="selectPunishNotToSgsCase" resultType="java.lang.String">
+        SELECT allow_push FROM PUNISH_NOT_TO_SGS_CASE h WHERE h.case_id = #{caseNum}
+    </select>
+</mapper>

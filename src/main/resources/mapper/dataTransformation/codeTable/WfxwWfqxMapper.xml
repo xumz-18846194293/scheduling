@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.dataTransformation.codeTable.mapper.WfxwWfqxMapper">
+
+    <delete id="delWfxwWfqxData">
+        delete from WFXW_WFQX
+    </delete>
+    <select id="getWfxwWfqx" resultType="java.util.Map">
+        select * from WFXW_WFQX
+    </select>
+</mapper>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.dataTransformation.inspect.mapper.SfjMapper">
+
+
+    <select id="getSfjJcxx" resultType="com.bdsoft.dataTransformation.inspect.entity.ZfjcJcjbxx">
+  select
+        LIST_ID               as XZJCDMBBH,
+        LIST_NAME             as JCDMC    ,
+        OBJECT_NAME           as XZJCDXLX ,
+        LIST_CHECK_NUMBER     as JCDH     ,
+        INSP_START_TIME       as JCKSSJ   ,
+        INSP_END_TIME         as JCJSSJ   ,
+        case when INSP_TYPE='1' then '现场检查' when INSP_TYPE='2' then '非现场检查'  else '' end  as JCLB,
+        INSP_METHOD           as JCFS     ,
+        INSP_RESULT           as XZJCJG   ,
+        IS_ORDER_TYPE         as ZLZGLX   ,
+        IS_ORDER_RESULT       as ZLZGJG   ,
+        IS_EXEC_PUNISH        as SFCF     ,
+        CREATE_TIME           as CJSJ     ,
+        CREATE_ID             as CJRY     ,
+        UPDATE_ID             as XGRJ     ,
+        UPDATE_TIME           as XGSJ     ,
+        REVIEW_RESULT         as ZGFCJG   ,
+        REVIEW_RESULT_EXPLAIN as ZGFCJGMC ,
+        SUBJECT_NAME          as XZZFZT   ,
+        CASE_ID               as CASE_ID  ,
+        INSP_METHOD_NUMBER    as SSJSWH,
+        IS_DELETE as is_delete
+from
+        sfj.TBL_INSP_RECORD_BASE
+    </select>
+    <select id="getSfjDsrxx" resultType="com.bdsoft.dataTransformation.punish.entity.PunishCaseParty">
+  select
+        CASE_CODE as case_num,
+        CITIZEN_NAME                                                                                                                                                                                                                                        as DSRMC   ,
+        CITIZEN_CARD_CODE                                                                                                                                                                                                                                   as DSRZJHM ,
+        CITIZEN_ADDRESS                                                                                                                                                                                                                                     as DWDZ    ,
+        PRINCIPAL                                                                                                                                                                                                                                           as FDDBR   ,
+        ORGANIZATION_CODE                                                                                                                                                                                                                                   as TYSHXYDM,
+        case when COMPANY_NAME is null and OTHER_ORGAN_COMPANY_NAME is not null then OTHER_ORGAN_COMPANY_NAME when COMPANY_NAME is null and OTHER_ORGAN_COMPANY_NAME is null and SELFEMPLOYED_NAME is not null then SELFEMPLOYED_NAME else COMPANY_NAME end as DWMC    ,
+        case when ADDRESS      is null and OTHER_ORGAN_ADDRESS is not null      then OTHER_ORGAN_ADDRESS when ADDRESS is null and OTHER_ORGAN_ADDRESS is null and SELFEMPLOYED_ADDRESS is not null then SELFEMPLOYED_ADDRESS          else ADDRESS      end as zs
+from
+        sfj.TBL_CASE_COMMON_BASIC
+
+union all
+
+select
+        CASE_CODE as case_num,
+        CITIZEN_NAME                                                                                                                                                                                                                                        as DSRMC   ,
+        CITIZEN_CARD_CODE                                                                                                                                                                                                                                   as DSRZJHM ,
+        CITIZEN_ADDRESS                                                                                                                                                                                                                                     as DWDZ    ,
+        PRINCIPAL                                                                                                                                                                                                                                           as FDDBR   ,
+        ORGANIZATION_CODE                                                                                                                                                                                                                                   as TYSHXYDM,
+        case when COMPANY_NAME is null and OTHER_ORGAN_COMPANY_NAME is not null then OTHER_ORGAN_COMPANY_NAME when COMPANY_NAME is null and OTHER_ORGAN_COMPANY_NAME is null and SELFEMPLOYED_NAME is not null then SELFEMPLOYED_NAME else COMPANY_NAME end as DWMC    ,
+        case when ADDRESS      is null and OTHER_ORGAN_ADDRESS is not null      then OTHER_ORGAN_ADDRESS when ADDRESS is null and OTHER_ORGAN_ADDRESS is null and SELFEMPLOYED_ADDRESS is not null then SELFEMPLOYED_ADDRESS          else ADDRESS      end as zs
+from
+        sfj.TBL_CASE_SIMPLE_BASIC
+    </select>
+
+
+   <select id="getsfjCfxx" resultType="com.bdsoft.dataTransformation.punish.entity.PunishCaseInfoSfj">
+ select
+        REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( ENFORCEMENT_DATE, '-', '' ), ':', '' ), ' ', '' )           as checkStartTime    ,
+        REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( CLOSED_DATE, '-', '' ), ':', '' ), ' ', '' )                as caseCloseTime     ,
+        REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( REGISTRANT_DATE, '-', '' ), ':', '' ), ' ', '' )            as inputTime         ,
+        REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( PUNISHMENT_DATE, '-', '' ), ':', '' ), ' ', '' )            as punishDecisionTime,
+        REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( FILING_DATE, '-', '' ), ':', '' ), ' ', '' )                as registerTime      ,
+        REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( STARTDATE_WITHHOLD, '-', '' ), ':', '' ), ' ', '' )         as suspendedTime     ,
+        REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( PP_SENT_DATE, '-', '' ), ':', '' ), ' ', '' )               as paymentCheckTime  ,
+        REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( COLLECTIVE_DISCUSSION_DATE, '-', '' ), ':', '' ), ' ', '' ) as discussTime       ,
+        REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( ORDERCORRECT_NOTIC_DATE, '-', '' ), ':', '' ), ' ', '' )    as correctUpdateTime ,
+        REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( HEARING_HOST, '-', '' ), ':', '' ), ' ', '' )               as hearTime          ,
+        REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( ORGAN_ENFORCEMENT_DATE, '-', '' ), ':', '' ), ' ', '' )     as mandatoryTime     ,
+        CASE_CODE                                                                                                      as caseNum           ,
+        FINE_SUM                                                                                                       as punisMoney        ,
+        IS_TD_LICENSE                                                                                                  as suspendedContent  ,
+        IS_ORTHER_FORCE                                                                                                as handleMethod      ,
+        case CASE_SOURCE when '1' then '现场检查' when '2' then '投诉' when '3' then '举报' when '4' then '上级机关交办' when '5' then '其他机关移送' when '6' then '媒体曝光' when '0' then '非现场检查' else '其他' end as caseSource,
+        HAPPEN_PLACE                                                                                                   as carCheckAddress   ,
+        IS_BUREAU_TRUE_FALSE                                                                                           as caseType          ,
+        IS_ORDERCORRECT_DECISION                                                                                       as correctUpdate     ,
+case  when CLOSED_STATE='04' and CURRENT_STATE='05'  then '不予处罚'   when CLOSED_STATE='05' and CURRENT_STATE='05'  then '撤销处罚决定'  when CLOSED_STATE='01' and CURRENT_STATE='05'  then '结案阶段' when CLOSED_STATE='07' and CURRENT_STATE='05'  then '案件终结'  else '' end   as ajzt,
+        IS_DELETE                                                                                                      as isdelete,
+        		FILING_NUMBER as bdbh
+
+from
+        sfj.TBL_CASE_COMMON_BASIC
+
+        union all
+
+
+      select
+        REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( ENFORCEMENT_DATE, '-', '' ), ':', '' ), ' ', '' ) as checkStartTime    ,
+        REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( CLOSED_DATE, '-', '' ), ':', '' ), ' ', '' )      as caseCloseTime     ,
+        REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( REGISTRANT_DATE, '-', '' ), ':', '' ), ' ', '' )  as inputTime         ,
+        REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( PUNISHMENT_DATE, '-', '' ), ':', '' ), ' ', '' )  as punishDecisionTime,
+        REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( FILING_DATE, '-', '' ), ':', '' ), ' ', '' )      as registerTime      ,
+        ''                                                                                                   as suspendedTime     ,
+        ''                                                                                                   as paymentCheckTime  ,
+        ''                                                                                                   as discussTime       ,
+        ''                                                                                                   as correctUpdateTime ,
+        ''                                                                                                   as hearTime          ,
+        ''                                                                                                   as mandatoryTime     ,
+        CASE_CODE                                                                                            as caseNum           ,
+        FINE_SUM                                                                                             as punisMoney        ,
+        ''                                                                                                   as suspendedContent  ,
+        ''                                                                                                   as handleMethod      ,
+        ''                                                                                                   as caseSource        ,
+        HAPPEN_PLACE                                                                                         as carCheckAddress   ,
+        ''                                                                                                   as caseType          ,
+        ''                                                                                                   as correctUpdate     ,
+        ''                                                                                                   as ajzt              ,
+        IS_DELETE                                                                                            as isdelete,
+		CASE_CODE as bdbh
+from
+        sfj.TBL_CASE_SIMPLE_BASIC
+   </select>
+</mapper>

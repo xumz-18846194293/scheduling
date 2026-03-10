@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.dataTransformation.codeTable.mapper.WfxwDrsjMapper">
+
+    <delete id="deleteWfxwData">
+        delete from  WFXW
+    </delete>
+    <select id="getWfxwWfqxWyc" resultType="java.util.Map">
+       select
+        d.powers_num                                                AS powers_num ,
+        d.WFXW                                                      AS powers_name,
+        d.qtsyflfg                                                  AS CFSYFLFG   ,
+        d.zysyflfg                                                  AS WFSYFLFG   ,
+        d.ZYCFT                                                     AS CFT        ,
+        d.ZYCFK                                                     AS CFK        ,
+        d.ZYCFX                                                     AS CFX        ,
+        d.ZYWFT                                                     AS WFT        ,
+        d.ZTWFK                                                     AS WFK        ,
+        d.ZYWFX                                                     AS WFX        ,
+        CASE WHEN sgs.hylb IS NOT NULL THEN '不纳入' ELSE d.WFXWFL END AS WFXWFL_CF  ,
+        d.CFGSQX                                                    AS CFGSQX_CF  ,
+        d.KYSQSDGSQ                                                 AS SDGSQX_CF,
+        d.ZT as CFDX
+from
+        WFXW_WFQX_WYC d
+        LEFT JOIN WFXW_NOT_TO_SGS sgs
+        ON d.hylb = sgs.hylb
+		AND d.wfxw = sgs.wfxw
+		AND d.wfqx = sgs.wfqx
+    </select>
+
+
+</mapper>

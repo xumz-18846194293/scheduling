@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.bigScreenExtract.skgl.mapper.DpSkglNhfyzzbbMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.bigScreenExtract.skgl.entity.DpSkglNhfyzzbb">
+        <id property="id" column="ID" jdbcType="BIGINT"/>
+        <result property="cfl" column="CFL" jdbcType="INTEGER"/>
+        <result property="qymc" column="QYMC" jdbcType="VARCHAR"/>
+        <result property="cjsj" column="CJSJ" jdbcType="TIMESTAMP"/>
+        <result property="gxsj" column="GXSJ" jdbcType="TIMESTAMP"/>
+        <result property="nf" column="NF" jdbcType="VARCHAR"/>
+        <result property="hfyzbh" column="HFYZBH" jdbcType="VARCHAR"/>
+        <result property="hfyz" column="HFYZ" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID
+        ,CFL,QYMC,
+        CJSJ,GXSJ,NF,
+        HFYZBH,HFYZ
+    </sql>
+
+    <delete id="deleteSkglNhfyzzbb" parameterType="java.util.HashMap">
+        DELETE
+        FROM AP_DEV_JTW_DATA_ANALYSIS.DP_SKGL_NHFYZZBB
+        WHERE SUBSTRING(NF, 0, 4) &gt;= #{startTime}
+          AND SUBSTRING(NF, 0, 4) &lt;= #{endTime}
+    </delete>
+
+    <insert id="getsetSkglNhfyzzbb" parameterType="java.util.HashMap">
+        INSERT
+        INTO DP_SKGL_NHFYZZBB
+        (NF,
+         HFYZBH,
+         HFYZ,
+         CFL,
+         QYMC,
+         CJSJ,
+         GXSJ)
+        SELECT DATE_ZD.NF,
+               DATE_ZD.HFYZBH,
+               DATE_ZD.HFYZ,
+               CFL,
+               QYMC,
+               NOW() AS CJSJ,
+               NOW() AS GXSJ
+        FROM (
+                 select NF,
+                        XSNRBH AS HFYZBH,
+                        XSNR   AS HFYZ
+                 from (
+                          SELECT cast(YEAR as VARCHAR) as NF
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.PT_BASE_CALENDAR
+                          WHERE cast(YEAR as VARCHAR) &gt;= #{startTime}
+                            AND cast(YEAR as VARCHAR) &lt;= #{endTime}
+                          GROUP BY cast(YEAR as VARCHAR)
+                      ) PT_BASE_CALENDAR,
+                      AP_DEV_JTW_DATA_ANALYSIS.DP_XSNR_XSNRBH
+                 WHERE TYPE = 'DP_SKGL_NHFYZZBB'
+                 ORDER BY NF,
+                          HFYZBH
+             ) DATE_ZD
+                 LEFT JOIN
+             (
+                 SELECT NVL(COUNT(k.case_id), 0) as CFL,
+                        p.DWMC                   as QYMC,
+                        SUBSTRING(k.punish_decision_time, 0, 4)   as NF,
+                        industry_type_code       as HFYZBH,
+                        industry_type            as HFYZ
+                 FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO k
+                          LEFT JOIN AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_PARTY p
+                                    ON
+                                        k.case_num = p.case_num
+                 WHERE industry_type_code IN
+                       ('HXY', 'HWY', 'HLY', 'HKY', 'HHY', 'HWX', 'HQX', 'HZL', 'HJP', 'HSL', 'HZX', 'HTC')
+                   AND SUBSTRING(punish_decision_time, 0, 4) &gt;= #{startTime}
+                   AND SUBSTRING(punish_decision_time, 0, 4) &lt;= #{endTime}
+                   AND p.DWMC is not null
+                   AND DSRLXBM = 'QY'
+                 GROUP BY p.DWMC,
+                          k.industry_type_code,
+                          k.industry_type,
+                          SUBSTRING(k.punish_decision_time, 0, 4)
+             ) CASE_RESULT
+             ON DATE_ZD.NF = CASE_RESULT.NF
+                 AND DATE_ZD.HFYZBH = CASE_RESULT.HFYZBH
+    </insert>
+
+</mapper>

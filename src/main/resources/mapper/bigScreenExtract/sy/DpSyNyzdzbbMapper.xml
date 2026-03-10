@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.bigScreenExtract.sy.mapper.DpSyNyzdzbbMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.bigScreenExtract.sy.entity.DpSyNyzdzbb">
+        <result property="id" column="ID" jdbcType="BIGINT"/>
+        <result property="cyzfrys" column="CYZFRYS" jdbcType="INTEGER"/>
+        <result property="cjsj" column="CJSJ" jdbcType="TIMESTAMP"/>
+        <result property="gxsj" column="GXSJ" jdbcType="TIMESTAMP"/>
+        <result property="nf" column="NF" jdbcType="VARCHAR"/>
+        <result property="yf" column="YF" jdbcType="VARCHAR"/>
+        <result property="zdid" column="ZDID" jdbcType="VARCHAR"/>
+        <result property="zd" column="ZD" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID
+        ,CYZFRYS,CJSJ,
+        GXSJ,NF,YF,
+        ZDID,ZD
+    </sql>
+
+    <delete id="deleteSyNyzdzbb" parameterType="java.util.HashMap">
+        DELETE
+        FROM AP_DEV_JTW_DATA_ANALYSIS.DP_SY_NYZDZBB
+        WHERE NF &gt;= #{startTime}
+          AND NF &lt;= #{endTime}
+    </delete>
+
+    <select id="getSetZfxnNzd" parameterType="java.util.HashMap"
+            resultType="com.bdsoft.bigScreenExtract.sy.entity.DpSyNyzdzbb">
+        SELECT c.ZDID AS ZDID,
+        case when c.ZDID IS NULL OR c.ZDID = '' THEN '除支队外' else f.NODENAME end AS ZD,
+        c.CYZFRYS AS CYZFRYS,
+        substr(#{ny}, 0, 4) AS NF,
+        CASE
+
+        WHEN len(#{ny}) = 6 THEN
+        substr(#{ny}, 5, 2)
+        END AS YF,
+        NOW() as CJSJ,
+        NOW() as GXSJ
+        FROM (
+        SELECT b.ZDID AS zdid,
+        sum(e.CYZFRYS) AS CYZFRYS
+        from (
+        <include refid="cyzfrys">
+            <property name="ny" value="#{ny}"/>
+        </include>
+        ) e
+        LEFT JOIN (
+        <include refid="com.bdsoft.bigScreenExtract.sy.mapper.DpSyZdzbbMapper.streenode_id_stat"></include>
+        ) b ON e.SSJGID = b.ID
+        GROUP BY b.ZDID) c
+        LEFT JOIN AP_DEV_JTW_DATA_ANALYSIS."s_treenode" f
+        ON c.ZDID = f.NODEID
+    </select>
+    <sql id="cyzfrys">
+        SELECT SUM(
+                       CASE
+
+                           WHEN EXISTS(
+                                        SELECT 1
+                                        FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO PUN
+                                        WHERE CAST(a.NC AS VARCHAR2) = PUN."enforce_people1_name"
+                                          AND (PUN.SYS_CODE = 'OLD_CF' OR PUN.SYS_CODE = 'WLYYCZQCJGFWXT')
+                                          AND PUN.CHECK_START_TIME LIKE concat(#{ny}, '%')
+                                    )
+                               OR EXISTS(
+                                        SELECT 1
+                                        FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO PUN
+                                        WHERE CAST(a.ZWXM AS VARCHAR2) = PUN."enforce_people2_name"
+                                          AND (PUN.SYS_CODE = 'OLD_CF' OR PUN.SYS_CODE = 'WLYYCZQCJGFWXT')
+                                          AND PUN.CHECK_START_TIME LIKE concat(#{ny}, '%')
+                                    )
+                               OR EXISTS(
+                                        SELECT 1
+                                        FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO PUN
+                                        WHERE a.YHID = PUN."enforce_people1_id"
+                                          AND PUN.SYS_CODE = 'ZFXTBAXT'
+                                          AND PUN.CHECK_START_TIME LIKE concat(#{ny}, '%')
+                                    )
+                               OR EXISTS(
+                                        SELECT 1
+                                        FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO PUN
+                                        WHERE a.YHID = PUN."enforce_people2_id"
+                                          AND PUN.SYS_CODE = 'ZFXTBAXT'
+                                          AND PUN.CHECK_START_TIME LIKE concat(#{ny}, '%')
+                                    )
+                               OR EXISTS(
+                                        SELECT 1
+                                        FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO PUN
+                                        WHERE a.ZFZH = PUN."enforce_people1_id"
+                                          AND PUN.SYS_CODE = 'GDJTZFGLXT'
+                                          AND PUN.CHECK_START_TIME LIKE concat(#{ny}, '%')
+                                    )
+                               OR EXISTS(
+                                        SELECT 1
+                                        FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO PUN
+                                        WHERE a.ZFZH = PUN."enforce_people2_id"
+                                          AND PUN.SYS_CODE = 'GDJTZFGLXT'
+                                          AND PUN.CHECK_START_TIME LIKE concat(#{ny}, '%')
+                                    )
+                               OR EXISTS(
+                                        SELECT 1
+                                        FROM AP_DEV_JTW_DATA_ANALYSIS.ZFJC_JCBLRY PUN
+                                                 LEFT JOIN AP_DEV_JTW_DATA_ANALYSIS.ZFJC_JCJBXX JCJB ON JCJB.CASE_ID = PUN.CASE_ID
+                                        WHERE a.ZFZH = PUN."PERSON_EVIDENCE"
+                                          AND (PUN.SYS_CODE = 'YDZHZFGLZXT' OR
+                                               PUN.SYS_CODE = 'XCJCXT' OR PUN.SYS_CODE = 'GDJTZFGLXT')
+                                          AND PUN."PERSON_TYPE" != '02'
+						AND PUN.CJSJ LIKE concat(#{ny},'%')
+						AND JCJB.SCSFJJG = 'OK'
+						) THEN
+                               1
+                           ELSE 0
+                           END
+                   )    AS CYZFRYS,
+            SUM(CASE WHEN a.RYLX = 0 and ZFZH IS NOT NULL THEN 1 ELSE 0 END) AS AGRYS,
+               a.SSJGID AS SSJGID
+        FROM ZFRYXGXXSJ.ZFRY_JBXX@LINKS a
+        WHERE a.RYLX = 0
+          AND a.ZFZH IS NOT NULL
+          AND a.QYZT = '1'
+        GROUP BY a.SSJGID
+
+    </sql>
+</mapper>

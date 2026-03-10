@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.bigScreenExtract.skgl.mapper.DpSkglNxsnrzbbMapper">
+
+    <!--    <resultMap id="BaseResultMap" type="com.bdsoft.bigScreenExtract.skgl.entity.DpSkglNxsnrzbb">-->
+    <!--            <id property="id" column="ID" jdbcType="BIGINT"/>-->
+    <!--            <result property="zl" column="ZL" jdbcType="INTEGER"/>-->
+    <!--            <result property="ynzl" column="YNZL" jdbcType="INTEGER"/>-->
+    <!--            <result property="ffzl" column="FFZL" jdbcType="INTEGER"/>-->
+    <!--            <result property="yzynl" column="YZYNL" jdbcType="INTEGER"/>-->
+    <!--            <result property="yzffl" column="YZFFL" jdbcType="INTEGER"/>-->
+    <!--            <result property="lzynl" column="LZYNL" jdbcType="INTEGER"/>-->
+    <!--            <result property="lzffl" column="LZFFL" jdbcType="INTEGER"/>-->
+    <!--            <result property="gdynl" column="GDYNL" jdbcType="INTEGER"/>-->
+    <!--            <result property="gdffl" column="GDFFL" jdbcType="INTEGER"/>-->
+    <!--            <result property="gjynl" column="GJYNL" jdbcType="INTEGER"/>-->
+    <!--            <result property="gjffl" column="GJFFL" jdbcType="INTEGER"/>-->
+    <!--            <result property="zjynl" column="ZJYNL" jdbcType="INTEGER"/>-->
+    <!--            <result property="zjffl" column="ZJFFL" jdbcType="INTEGER"/>-->
+    <!--            <result property="cjsj" column="CJSJ" jdbcType="TIMESTAMP"/>-->
+    <!--            <result property="gxsj" column="GXSJ" jdbcType="TIMESTAMP"/>-->
+    <!--            <result property="nf" column="NF" jdbcType="VARCHAR"/>-->
+    <!--            <result property="xsnrbh" column="XSNRBH" jdbcType="VARCHAR"/>-->
+    <!--            <result property="xsnr" column="XSNR" jdbcType="VARCHAR"/>-->
+    <!--    </resultMap>-->
+
+    <sql id="Base_Column_List">
+        ID
+        ,ZL,YNZL,
+        FFZL,YZYNL,YZFFL,
+        LZYNL,LZFFL,GDYNL,
+        GDFFL,GJYNL,GJFFL,
+        ZJYNL,ZJFFL,CJSJ,
+        GXSJ,NF,XSNRBH,
+        XSNR
+    </sql>
+    <delete id="deleteSkglNxsnrzbb" parameterType="java.util.HashMap">
+        DELETE
+        FROM AP_DEV_JTW_DATA_ANALYSIS.DP_SKGL_NXSNRZBB
+        WHERE SUBSTRING(NF, 0, 4) &gt;= #{startTime}
+          AND SUBSTRING(NF, 0, 4) &lt;= #{endTime}
+    </delete>
+
+    <insert id="getsetSkglNxsnrzbb" parameterType="java.util.HashMap">
+        INSERT
+        INTO DP_SKGL_NXSNRZBB
+        (ZL,
+         YNZL,
+         FFZL,
+         YZYNL,
+         YZFFL,
+         LZYNL,
+         LZFFL,
+         GDYNL,
+         GDFFL,
+         GJYNL,
+         GJFFL,
+         ZJYNL,
+         ZJFFL,
+         CJSJ,
+         GXSJ,
+         NF,
+         XSNRBH,
+         XSNR)
+        SELECT ZL,
+               YNZL,
+               FFZL,
+               YZYNL,
+               YZFFL,
+               LZYNL,
+               LZFFL,
+               GDYNL,
+               GDFFL,
+               GJYNL,
+               GJFFL,
+               ZJYNL,
+               ZJFFL,
+               NOW() AS CJSJ,
+               NOW() AS GXSJ,
+               DATA_ZD.NF,
+               DATA_ZD.XSNRBH,
+               DATA_ZD.XSNR
+        FROM (
+                 select NF,
+                        XSNRBH,
+                        XSNR
+                 from (
+                          SELECT cast(YEAR as VARCHAR) as NF
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.PT_BASE_CALENDAR
+                          WHERE cast(YEAR as VARCHAR) &gt;= #{startTime}
+                            AND cast(YEAR as VARCHAR) &lt;= #{endTime}
+                          GROUP BY cast(YEAR as VARCHAR)
+                      ),
+                      AP_DEV_JTW_DATA_ANALYSIS.DP_XSNR_XSNRBH
+                 WHERE TYPE = 'DP_SKGL_NXSNRZBB'
+                 ORDER BY NF,
+                          XSNRBH
+             ) DATA_ZD
+                 LEFT JOIN
+             (
+                 SELECT COUNT(*)                                                             as ZL,
+                        SUM(case when FIT_HYBM not like 'F%' then 1 else 0 end)               as YNZL,
+                        SUM(case when FIT_HYBM like 'F%' then 1 else 0 end)                       as FFZL,
+                        SUM(case when FIT_HYBM not like 'F%' and HYBKBM = 'YZ' then 1 else 0 end) as YZYNL,
+                        SUM(case when FIT_HYBM like 'F%' and HYBKBM = 'YZ' then 1 else 0 end)     as YZFFL,
+                        SUM(case when FIT_HYBM not like 'F%' and HYBKBM = 'LZ' then 1 else 0 end) as LZYNL,
+                        SUM(case when FIT_HYBM like 'F%' and HYBKBM = 'LZ' then 1 else 0 end)     as LZFFL,
+                        SUM(case when FIT_HYBM not like 'F%' and HYBKBM = 'GD' then 1 else 0 end) as GDYNL,
+                        SUM(case when FIT_HYBM like 'F%' and HYBKBM = 'GD' then 1 else 0 end)     as GDFFL,
+                        SUM(case when FIT_HYBM not like 'F%' and HYBKBM = 'GJ' then 1 else 0 end) as GJYNL,
+                        SUM(case when FIT_HYBM like 'F%' and HYBKBM = 'GJ' then 1 else 0 end)     as GJFFL,
+                        SUM(case when FIT_HYBM not like 'F%' and HYBKBM = 'ZJ' then 1 else 0 end) as ZJYNL,
+                        SUM(case when FIT_HYBM like 'F%' and HYBKBM = 'ZJ' then 1 else 0 end)     as ZJFFL,
+                        NF,
+                        ('JCL')                                                               as XSNRBH,
+                        ('检查量')                                                               as XSNR
+                 FROM (
+                          SELECT SUBSTRING(JCKSSJ, 0, 4) as NF,
+                                 id,
+                                 CJSJ,
+                                 FIT_HYBM,
+                                 HYBKBM
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.ZFJC_JCJBXX
+                          WHERE SUBSTRING(JCKSSJ, 0, 4) &gt;= #{startTime}
+                            AND SUBSTRING(JCKSSJ, 0, 4) &lt;= #{endTime}
+                      )
+                 GROUP BY NF
+
+                 UNION
+
+                 SELECT COUNT(case_id)                                                                             as ZL,
+                        SUM(case when industry_type_code not like 'F%' then 1 else 0 end)                          as YNZL,
+                        SUM(case when industry_type_code like 'F%' then 1 else 0 end)                              as FFZL,
+                        SUM(case
+                                when industry_type_code not like 'F%' and industry_code = 'YZ' then 1
+                                else 0 end)                                                                        as YZYNL,
+                        SUM(case
+                                when industry_type_code like 'F%' and industry_code = 'YZ' then 1
+                                else 0 end)                                                                        as YZFFL,
+                        SUM(case
+                                when industry_type_code not like 'F%' and industry_code = 'LZ' then 1
+                                else 0 end)                                                                        as LZYNL,
+                        SUM(case
+                                when industry_type_code like 'F%' and industry_code = 'LZ' then 1
+                                else 0 end)                                                                        as LZFFL,
+                        SUM(case
+                                when industry_type_code not like 'F%' and industry_code = 'GD' then 1
+                                else 0 end)                                                                        as GDYNL,
+                        SUM(case
+                                when industry_type_code like 'F%' and industry_code = 'GD' then 1
+                                else 0 end)                                                                        as GDFFL,
+                        SUM(case
+                                when industry_type_code not like 'F%' and industry_code = 'GJ' then 1
+                                else 0 end)                                                                        as GJYNL,
+                        SUM(case
+                                when industry_type_code like 'F%' and industry_code = 'GJ' then 1
+                                else 0 end)                                                                        as GJFFL,
+                        SUM(case
+                                when industry_type_code not like 'F%' and industry_code = 'ZJ' then 1
+                                else 0 end)                                                                        as ZJYNL,
+                        SUM(case
+                                when industry_type_code like 'F%' and industry_code = 'ZJ' then 1
+                                else 0 end)                                                                        as ZJFFL,
+                        NF,
+                        ('CFL')                                                                                    as XSNRBH,
+                        ('处罚量')                                                                                    as XSNR
+                 FROM (
+                          SELECT SUBSTRING(punish_decision_time, 0, 4) as NF,
+                                 case_id,
+                                 check_start_time,
+                                 industry_type_code,
+                                 industry_code
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                          WHERE SUBSTRING(punish_decision_time, 0, 4) &gt;= #{startTime}
+                            AND SUBSTRING(punish_decision_time, 0, 4) &lt;= #{endTime}
+                      )
+                 GROUP BY NF
+             ) DATA_RESULT
+             ON
+                     DATA_ZD.NF = DATA_RESULT.NF
+                     AND DATA_ZD.XSNRBH = DATA_RESULT.XSNRBH
+    </insert>
+</mapper>

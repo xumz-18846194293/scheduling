@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.hbTicketingData.mapper.PwzhifaDmMapper">
+
+    <select id="selectMaxNum" resultType="java.lang.Long">
+        select max(${id})
+            from
+
+        /*实载率/上座率小时统计*/
+        <if test="tableName == 'PWZHIFA_AD_BILL_FLOW_V'">
+            PWZHIFA_AD_BILL_FLOW_V
+        </if>
+
+        /*站点信息*/
+        <if test="tableName == 'PWZHIFA_AD_BUS_STOP_V'">
+            PWZHIFA_AD_BUS_STOP_V
+        </if>
+
+        /*运营车辆*/
+        <if test="tableName == 'PWZHIFA_AD_BUS_V'">
+            PWZHIFA_AD_BUS_V
+        </if>
+
+        /*运营企业*/
+        <if test="tableName == 'PWZHIFA_AD_CARRIER_V'">
+            PWZHIFA_AD_CARRIER_V
+        </if>
+
+        /*结算单*/
+        <if test="tableName == 'PWZHIFA_AD_PRINT_BILL_V'">
+            PWZHIFA_AD_PRINT_BILL_V
+        </if>
+
+        /*线路票价到站报*/
+        <if test="tableName == 'PWZHIFA_AD_ROUTE_PRICE_STOP_V'">
+            PWZHIFA_AD_ROUTE_PRICE_STOP_V
+        </if>
+
+        /*线路票价方案表*/
+        <if test="tableName == 'PWZHIFA_AD_ROUTE_PRICE_V'">
+            PWZHIFA_AD_ROUTE_PRICE_V
+        </if>
+
+        /*路线*/
+        <if test="tableName == 'PWZHIFA_AD_ROUTE_V'">
+            PWZHIFA_AD_ROUTE_V
+        </if>
+
+        /*班次计划表到站*/
+        <if test="tableName == 'PWZHIFA_AD_SCH_PLAN_STOP_V'">
+            PWZHIFA_AD_SCH_PLAN_STOP_V
+        </if>
+
+        /*班次计划表*/
+        <if test="tableName == 'PWZHIFA_AD_SCH_PLAN_V'">
+            PWZHIFA_AD_SCH_PLAN_V
+        </if>
+
+        /*班次表*/
+        <if test="tableName == 'PWZHIFA_AD_SCHEDULE_V'">
+            PWZHIFA_AD_SCHEDULE_V
+        </if>
+
+        /*售票点*/
+        <if test="tableName == 'PWZHIFA_AD_STATION_V'">
+            PWZHIFA_AD_STATION_V
+        </if>
+
+        /*实时售票表  */
+        <if test="tableName == 'PWZHIFA_SA_TICKET_V'">
+            PWZHIFA_SA_TICKET_V
+        </if>
+
+        /*字典表*/
+        <if test="tableName == 'pwzhifa_sy_serv_dict_item_v'">
+            pwzhifa_sy_serv_dict_item_v
+        </if>
+    </select>
+</mapper>

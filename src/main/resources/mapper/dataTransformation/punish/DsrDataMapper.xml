@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.dataTransformation.punish.mapper.DsrDataMapper">
+
+    <select id="getDsr"  resultType="java.util.Map">
+  SELECT
+	*
+FROM
+	(
+		(
+		SELECT
+			c.JCBH AS AJID,
+		CASE
+				m.punish_status
+				WHEN '1000000000' THEN
+				'GR'
+				WHEN '0000000000' THEN
+				'QY' ELSE ''
+			END AS DSRLXBM,
+		CASE
+				m.punish_status
+				WHEN '1000000000' THEN
+				'处罚个人'
+				WHEN '0000000000' THEN
+				'处罚企业' ELSE ''
+			END AS DSRLX,
+			c.DSR AS DSRMC,
+			'' AS DSRSFZJLX,
+			c.SFZH AS DSRZJHM,
+			c.LXDH AS DSRLXDH,
+			c.YB AS DSRYB,
+			c.DWBH AS DWBH,
+			c.DLYSZH AS JYXKZ,
+		CASE
+
+				WHEN m.punish_status = '0000000000' THEN
+				j.DZ ELSE ''
+			END AS DWDZ,
+			m.dwyb AS TYSHXYDM,
+			c.DWMC AS DWMC,
+			c.DSR AS WTDLRXM,
+			c.SFZH AS WTRSFZH,
+			c.LXDH AS WTRLXFS,
+			c.ZZ AS WTRZZ,
+			'' AS WTRYX,
+			c.FRDB AS FDDBR,
+			'' AS ZSXZQH,
+			c.ZZ AS ZS,
+			'' AS ZCDZXZQH,
+			'' AS ZCDZ,
+			c.CZBH AS CZBH,
+			c.CZMC AS CZMC,
+			'' AS CZLX,
+			c.SJHM AS SJHM,
+			c.CLPH AS CLPH,
+			c.CX AS PPXH,
+			c.ZJZH AS ZJZH,
+			'' AS XSGLS,
+			c.YS AS YS,
+			'' AS CX,
+			'' AS CXBM,
+			c.CSZS AS CSZS,
+			c.CSFS AS CSFS,
+			'' AS CJSJ,
+			'' AS XGSJ,
+			'' AS CJRY,
+			'' AS XGRJ,
+			'' AS CLYSZ,
+			'' AS CLYSZJH,
+			'' AS CLXZBM,
+			'' AS CLXZ,
+			'' AS CLSYRXZBM,
+			'' AS CLSYRXZ,
+			c.JCBH AS DSRID,
+/*                          '' AS ID, */
+			'' AS CREATE_TIME,
+			'OLD_CF' AS SYS_CODE,
+			'老处罚系统' AS SYS_NAME,
+			 '' as  RBRQAJID
+		FROM
+			tleis_zd.TLEIS_WFWZ_JTZFJCRB c
+			LEFT JOIN tleis_zd.TLEIS_MVIEW_WFWZ_LASP m ON c.JCBH = m.JCBH
+			LEFT JOIN tleis_zd.TLEIS_WFWZ_XZCFJDS j ON c.JCBH = j.JCBH
+		WHERE
+			c.STATUS != '-1' and  c.RBRQ >= #{Date}
+		) d
+		LEFT JOIN (
+		SELECT
+		CASE
+				TCCID
+				WHEN '402880ee22869074012286b467850004' THEN
+				'中福丽宫北侧停车场'
+				WHEN '402880ee22869074012286b467850003' THEN
+				'宝明停车场'
+				WHEN '402880ee22869074012286b467850006' THEN
+				'红兴物业停车场'
+				WHEN '402880ee22869074012286b467850007' THEN
+				'罗马嘉园停车场'
+				WHEN '402880ee22869074012286b467850005' THEN
+				'龙爪树停车场'
+				WHEN '402880ee22869074012286b467850002' THEN
+				'将府家园停车场'
+				WHEN '402880ee22869074012286b467850001' THEN
+				'万泉永兴停车场' ELSE ''
+			END AS TCC,
+		CASE
+				TCCID
+				WHEN '402880ee22869074012286b467850004' THEN
+				'01'
+				WHEN '402880ee22869074012286b467850003' THEN
+				'02'
+				WHEN '402880ee22869074012286b467850006' THEN
+				'03'
+				WHEN '402880ee22869074012286b467850007' THEN
+				'04'
+				WHEN '402880ee22869074012286b467850005' THEN
+				'05'
+				WHEN '402880ee22869074012286b467850002' THEN
+				'06'
+				WHEN '402880ee22869074012286b467850001' THEN
+				'07' ELSE ''
+			END AS TCCBM,
+			JCBH AS JCBH
+		FROM
+			tleis_zd.TLEIS_VIEW_PARK_CAR
+		GROUP BY
+			TCCID,
+			JCBH
+		) t ON d.AJID = t.jcbh
+	)
+	LEFT JOIN ( SELECT cjh AS cjh, JCBH AS JCBH FROM tleis_zd.TLEIS_VIEW_PARK_CAR GROUP BY cjh, JCBH ) c ON d.AJID = c.JCBH
+    </select>
+
+</mapper>

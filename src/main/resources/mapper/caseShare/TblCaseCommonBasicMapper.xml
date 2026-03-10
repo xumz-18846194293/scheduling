@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.caseShare.mapper.TblCaseCommonBasicMapper">
+    <!-- 查询指定案件类型的案件信息 -->
+    <select id="selectInsertCaseInfo" resultType="com.bdsoft.caseShare.model.sfj.PunishCaseCommonInfo">
+        select
+        b.sys_code,
+        b.case_num,
+        b.case_source_code,
+        b.case_source,
+        b.case_type_code,
+        b.case_type,
+        b.complaint_num,
+        tsdj.TSLY as complainSource,
+        tsdj.TSRXM as complainPerson,
+        tsdj.TSRDH as complainPhone,
+        tsdj.wzxw as complainItem,
+        tsdj.TSSJ as complainDate,
+        b.cjsj,
+        b.check_start_time,
+        b.illegal_activities,
+        d.zfyj as wfsyflfg,
+        b.powers_num,
+        b.punish_way,
+        cast(b.punis_money as decimal(10, 2)) as punisMoney,
+        b.case_result,
+        b.case_result_code,
+        b.case_close_time,
+        b.punish_decision_word_time,
+        b.punish_decision_time,
+        b.party_type_code,
+        b.party_type,
+        b.enforce_people1_id,
+        b.enforce_People1_Name,
+        b.enforce_people1_code,
+        b.enforce_people1_sfz,
+        b.enforce_people2_id,
+        b.enforce_people2_name,
+        b.enforce_people2_code,
+        b.enforce_people2_sfz,
+        c.tyshxydm,
+        c.dwmc as dwmc,
+        c.fddbr,
+        c.dwdz,
+        c.dsrmc as dsrmc,
+        c.clph,
+        b.bdbh,
+        c.dsrsfzjlx,
+        c.dsrzjhm,
+        c.zs,
+        c.dsrlxdh,
+        b.register_time,
+        b.ajztbm,
+        b.ajzt,
+        c.jyfsbm,
+        c.zcxsbm,
+        REPLACE(ks.TZRQ, '-', '') as tzrq,
+        REPLACE(jks.SDSJ, '-', '') as sdsj2,
+        REPLACE(cfs.SDSJ, '-', '') AS sdsj1,
+        d.cfje AS FINE_SUM,
+        d.DTAIN_DAYS AS dtainDays,
+        d.CONFISCATE_MONEY AS confiscateMoney,
+        d.CONFISCATE_PRO_MONEY AS confiscateProMon,
+        d.DETAIN_PERMIT_DAYS AS detainPermitDays,
+        d.STARTDATE_WITHHOLD AS startdateWithhold,
+        d.ENDDATE_WITHHOLD AS enddateWithhold,
+        d.STARTDATE_DETAIN AS startdateDetain,
+        d.ENDDATE_DETAIN AS enddateDetain,
+        d.STARTDATE_LIMIT_PRODUCE AS startdateLimitProduce,
+        d.ENDDATE_LIMIT_PRODUCE AS enddateLimitProduce,
+        d.ORDER_CLOSURE_DETAIL AS orderClosureDetail,
+        d.LIMIT_PRODUCE_DETAIL AS limitProduceDetail,
+        d.STARTDATE_LIMIT_BUSINESS AS startdateLimitBusiness,
+        d.ENDDATE_LIMIT_BUSINESS AS enddateLimitBusiness,
+        d.LIMIT_BUSINESS_DETAIL AS limitBusinessDetail,
+        d.LOWER_GRADE_HIS AS lowerGradeHis,
+        d.LOWER_GRADE_NEW AS lowerGradeNew,
+        d.LOWER_GRADE_DATE AS lowerGradeDate,
+        d.ORDER_SHUT_DATE AS orderShutDate,
+        b.IS_COLLECTIVE_DISCUSSION AS isCollectiveDiscussion,
+        b.COLLECTIVE_DISCUSS_HOST_NAME AS collectiveDiscussHostName,
+        b.COLLECTIVE_DISCUSS_ATTENDER AS collectiveDiscussAttender,
+        REPLACE(
+        REPLACE(
+        REPLACE(REPLACE(REPLACE(b.COLLECTIVE_DISCUSSION_DATE, '年', ''), '月', ''), '日',
+        ''),
+        '时',
+        ''
+        ),
+        '分',
+        ''
+        ) AS collectiveDiscussionDate,
+        d.STARTDATE_ORDER_CLOSURE AS startdateOrderClosure,
+        d.ENDDATE_ORDER_CLOSURE AS enddateOrderClosure,
+        d.LIMIT_PRODUCE_DETAIL AS limitProduceDetail,
+        d.STARTDATE_LIMIT_BUSINESS AS startdateLimitBusiness,
+        d.ENDDATE_LIMIT_BUSINESS AS enddateLimitBusiness,
+        d.LIMIT_BUSINESS_DETAIL AS limitBusinessDetail,
+        d.LOWER_GRADE_HIS AS lowerGradeHis,
+        d.LOWER_GRADE_NEW AS lowerGradeNew,
+        d.LOWER_GRADE_DATE AS lowerGradeDate,
+        d.ORDER_SHUT_DATE AS orderShutDate,
+        -- case when b.sys_code='ZFXTBAXT' then REPLACE(gzsNew.SDSJ, '-', '') when b.sys_code='WLYYCZQCJGFWXT' then
+        --  REPLACE(gzsWyc.qlgzsfssj, '-', '') else b.INFORMINGBOOK_DELIVERY_DATE END AS
+        --  informingbookDeliveryDate,
+        case when b.sys_code='ZFXTBAXT' then gzsNew.SDSJ when b.sys_code='WLYYCZQCJGFWXT' then
+        gzsWyc.qlgzsfssj else b.INFORMINGBOOK_DELIVERY_DATE END AS informingbookDeliveryDate,
+
+        b.inspection_type as inspectionType,
+        b.check_case_id as inspectionId,
+        b.inspection_method as inspectionMethod,
+        b.is_internet,
+        b.is_bureau,
+        b.is_interent_true_false,
+        b.is_bureau_true_false,
+        b.is_mobile,
+        b.mobile_No,
+        b.longitude,
+        b.latitude,
+        b.order_closure_detail,
+        b.inspection_type,
+        b.inspection_method,
+        b.address,
+        la.cbr1,
+        la.cbr2,
+        la.cbryj,
+        la.cbrspsj,
+        la.zdfzr,
+        la.zdfzryj,
+        la.zdfzrspsj,
+        la.bz as laspbz,
+        la.wfss as laspwfss，
+        b.check_result as checkResult,
+        c.AGGIGN_DATE as assignDate,
+        c.ASSIGN_ITEM as assignItem,
+        c.ASSIGN_NAME as assignName,
+        c.ORGAN_MOVE_DATE as organMoveDate,
+        c.ORGAN_MOVE_ITEM as organMoveItem,
+        b.enforce_organ_id AS organId,
+        b.enforce_organ_name As organName,
+        b.IS_LEGAL_REVIEW AS isLegalReview
+        from AP_DEV_JTW_DATA_ANALYSIS.punish_case_info b
+        left join AP_DEV_JTW_DATA_ANALYSIS.punish_case_party c on b.case_num = c.case_num
+        LEFT JOIN AP_DEV_JTW_DATA_ANALYSIS.ZFWS_XZCFJDS d ON b.case_num = d.CASE_ID
+        LEFT JOIN AP_DEV_JTW_DATA_ANALYSIS.ZFWS_XZCFJKS ks ON b.CASE_NUM = ks.CASE_ID
+        LEFT JOIN AP_DEV_JTW_DATA_ANALYSIS.ZFWS_LASP la ON b.CASE_NUM = la.CASE_ID
+        LEFT JOIN AP_DEV_JTW_DATA_ANALYSIS.ZFXW_TSDJ tsdj ON b.complaint_num = cast(tsdj.DJCLLSH as varchar)
+        LEFT JOIN (SELECT case_id,wm_concat(sdsj) as sdsj
+        FROM AP_DEV_JTW_DATA_ANALYSIS.ZFWS_XZCFSDHZ
+        WHERE SDWSMCWH1 LIKE '%缴款书%'
+        OR SDWSMCWH2 LIKE '%缴款书%' group by case_id) jks
+        ON b.case_num = jks.CASE_ID
+        LEFT JOIN (SELECT case_id,wm_concat(sdsj) as sdsj
+        FROM AP_DEV_JTW_DATA_ANALYSIS.ZFWS_XZCFSDHZ
+        WHERE SDWSMCWH1 LIKE '%处罚决定书%'
+        OR SDWSMCWH2 LIKE '%处罚决定书%' group by case_id) cfs
+        ON b.case_num = cfs.CASE_ID
+        LEFT JOIN(
+        SELECT case_id,wm_concat(sdsj) as sdsj
+        FROM AP_DEV_JTW_DATA_ANALYSIS.ZFWS_XZCFSDHZ
+        WHERE SDWSMCWH1 like '%告知书%' group by case_id
+        )gzsNew on b.case_num = gzsNew.CASE_ID
+        LEFT JOIN AP_DEV_JTW_DATA_ANALYSIS.zfws_qlgzs gzsWyc on b.case_num = gzsWyc.CASE_ID
+
+        where NOT EXISTS(SELECT CASE_CODE FROM "GXZFZD"."TBL_CASE_COMMON_BASIC"@links basic WHERE
+        b.case_num = basic.CASE_CODE and basic.is_delete = 0 and ret_flag = '200')
+        AND NOT EXISTS(SELECT ID FROM "GXZFZD"."TBL_CASE_COMMON_BASIC"@links basic WHERE
+        b.case_num = basic.ID and basic.is_delete = 0  and ret_flag = '200')
+        AND NOT EXISTS(SELECT CASE_CODE FROM "GXZFZD"."TBL_CASE_COMMON_BASIC_1206_历史数据迁移"@links basic WHERE
+        b.case_num = basic.CASE_CODE and basic.is_delete = 0)
+        AND NOT EXISTS(SELECT ID FROM "GXZFZD"."TBL_CASE_COMMON_BASIC_1206_历史数据迁移"@links basic WHERE
+        b.case_num = basic.ID and basic.is_delete = 0)
+        AND NOT EXISTS(SELECT CASE_ID FROM PUNISH_NOT_TO_SFJ_CASE sfj WHERE b.case_num = sfj.CASE_ID and sfj.ALLOW_PUSH = 0)
+        AND b.sys_code != 'GDJTZFGLXT'
+       -- and b.case_source_code is not null
+       -- and b.case_source_code != ''
+       -- and c.dsrlxbm is not null
+      --  and c.dsrlxbm != ''
+        AND b.sys_code != 'OLD_CF'
+      --  and b.party_type_code is not null and b.party_type_code != ''
+--       and b.enforce_organ_name not like '%区交通局%' and b.enforce_organ_id not in ('732','733','734','735','736','737','738','739','740','741','742')
+<!--        and b.enforce_organ_id not in ('732','734','735','736','739')-->
+        and b.enforce_organ_id not in ('732','734','735','739')
+        <if test="caseTypeCode != null and caseTypeCode!='' and caseTypeCode1 != null and caseTypeCode1!='' ">
+            AND (b.case_type_code = #{caseTypeCode} or b.case_type_code = #{caseTypeCode1})
+        </if>
+        <if test="punishDecisionTime != null and punishDecisionTime!='' ">
+         --   AND len(b.punish_decision_time) >= 8
+            AND b.punish_decision_time >= #{punishDecisionTime}
+        </if>
+        <if test="checkStartTime != null and checkStartTime!='' ">
+            AND len(b.check_start_time) >= 4
+            AND b.check_start_time >= #{checkStartTime}
+        </if>
+    </select>
+    <!--b.IS_LEGAL_REVIEW AS isLegalReview 新增字段是否法制审核（1是，0否）-->
+
+
+    <select id="countLegalReview" resultType="Long">
+        select
+            count(case_id)
+        from
+            GXZFZD.TBL_CASE_COMMON_STAFF_FZSH
+        where
+            case_id = #{caseNum}
+    </select>
+
+    <select id="selectInsertErroCaseInfo" resultType="com.bdsoft.caseShare.model.sfj.PunishCaseCommonInfo">
+        select
+        b.sys_code,
+        b.case_num,
+        b.case_source_code,
+        b.case_source,
+        b.case_type_code,
+        b.case_type,
+        b.complaint_num,
+        tsdj.TSLY as complainSource,
+        tsdj.TSRXM as complainPerson,
+        tsdj.TSRDH as complainPhone,
+        tsdj.wzxw as complainItem,
+        tsdj.TSSJ as complainDate,
+        b.cjsj,
+        b.check_start_time,
+        b.illegal_activities,
+        d.zfyj as wfsyflfg,
+        b.powers_num,
+        b.punish_way,
+        cast(b.punis_money as decimal(10, 2)) as punisMoney,
+        b.case_result,
+        b.case_result_code,
+        b.case_close_time,
+        b.punish_decision_word_time,
+        b.punish_decision_time,
+        b.party_type_code,
+        b.party_type,
+        b.enforce_people1_id,
+        b.enforce_People1_Name,
+        b.enforce_people1_code,
+        b.enforce_people1_sfz,
+        b.enforce_people2_id,
+        b.enforce_people2_name,
+        b.enforce_people2_code,
+        b.enforce_people2_sfz,
+        c.tyshxydm,
+        c.dwmc as dwmc,
+        c.fddbr,
+        c.dwdz,
+        c.dsrmc as dsrmc,
+        c.clph,
+        b.bdbh,
+        c.dsrsfzjlx,
+        c.dsrzjhm,
+        c.zs,
+        c.dsrlxdh,
+        b.register_time,
+        b.ajztbm,
+        b.ajzt,
+        c.jyfsbm,
+        c.zcxsbm,
+        REPLACE(ks.TZRQ, '-', '') as tzrq,
+        REPLACE(jks.SDSJ, '-', '') as sdsj2,
+        REPLACE(cfs.SDSJ, '-', '') AS sdsj1,
+        d.cfje AS FINE_SUM,
+        d.DTAIN_DAYS AS dtainDays,
+        d.CONFISCATE_MONEY AS confiscateMoney,
+        d.CONFISCATE_PRO_MONEY AS confiscateProMon,
+        d.DETAIN_PERMIT_DAYS AS detainPermitDays,
+        d.STARTDATE_WITHHOLD AS startdateWithhold,
+        d.ENDDATE_WITHHOLD AS enddateWithhold,
+        d.STARTDATE_DETAIN AS startdateDetain,
+        d.ENDDATE_DETAIN AS enddateDetain,
+        d.STARTDATE_LIMIT_PRODUCE AS startdateLimitProduce,
+        d.ENDDATE_LIMIT_PRODUCE AS enddateLimitProduce,
+        d.ORDER_CLOSURE_DETAIL AS orderClosureDetail,
+        d.LIMIT_PRODUCE_DETAIL AS limitProduceDetail,
+        d.STARTDATE_LIMIT_BUSINESS AS startdateLimitBusiness,
+        d.ENDDATE_LIMIT_BUSINESS AS enddateLimitBusiness,
+        d.LIMIT_BUSINESS_DETAIL AS limitBusinessDetail,
+        d.LOWER_GRADE_HIS AS lowerGradeHis,
+        d.LOWER_GRADE_NEW AS lowerGradeNew,
+        d.LOWER_GRADE_DATE AS lowerGradeDate,
+        d.ORDER_SHUT_DATE AS orderShutDate,
+        b.IS_COLLECTIVE_DISCUSSION AS isCollectiveDiscussion,
+        b.COLLECTIVE_DISCUSS_HOST_NAME AS collectiveDiscussHostName,
+        b.COLLECTIVE_DISCUSS_ATTENDER AS collectiveDiscussAttender,
+        REPLACE(
+        REPLACE(
+        REPLACE(REPLACE(REPLACE(b.COLLECTIVE_DISCUSSION_DATE, '年', ''), '月', ''), '日',
+        ''),
+        '时',
+        ''
+        ),
+        '分',
+        ''
+        ) AS collectiveDiscussionDate,
+        d.STARTDATE_ORDER_CLOSURE AS startdateOrderClosure,
+        d.ENDDATE_ORDER_CLOSURE AS enddateOrderClosure,
+        d.LIMIT_PRODUCE_DETAIL AS limitProduceDetail,
+        d.STARTDATE_LIMIT_BUSINESS AS startdateLimitBusiness,
+        d.ENDDATE_LIMIT_BUSINESS AS enddateLimitBusiness,
+        d.LIMIT_BUSINESS_DETAIL AS limitBusinessDetail,
+        d.LOWER_GRADE_HIS AS lowerGradeHis,
+        d.LOWER_GRADE_NEW AS lowerGradeNew,
+        d.LOWER_GRADE_DATE AS lowerGradeDate,
+        d.ORDER_SHUT_DATE AS orderShutDate,
+        -- case when b.sys_code='ZFXTBAXT' then REPLACE(gzsNew.SDSJ, '-', '') when b.sys_code='WLYYCZQCJGFWXT' then
+        --  REPLACE(gzsWyc.qlgzsfssj, '-', '') else b.INFORMINGBOOK_DELIVERY_DATE END AS
+        --  informingbookDeliveryDate,
+        case when b.sys_code='ZFXTBAXT' then gzsNew.SDSJ when b.sys_code='WLYYCZQCJGFWXT' then
+        gzsWyc.qlgzsfssj else b.INFORMINGBOOK_DELIVERY_DATE END AS informingbookDeliveryDate,
+
+        b.inspection_type as inspectionType,
+        b.check_case_id as inspectionId,
+        b.inspection_method as inspectionMethod,
+        b.is_internet,
+        b.is_bureau,
+        b.is_interent_true_false,
+        b.is_bureau_true_false,
+        b.is_mobile,
+        b.mobile_No,
+        b.longitude,
+        b.latitude,
+        b.order_closure_detail,
+        b.inspection_type,
+        b.inspection_method,
+        b.address,
+        la.cbr1,
+        la.cbr2,
+        la.cbryj,
+        la.cbrspsj,
+        la.zdfzr,
+        la.zdfzryj,
+        la.zdfzrspsj,
+        la.bz as laspbz,
+        la.wfss as laspwfss，
+        b.check_result as checkResult,
+        c.AGGIGN_DATE as assignDate,
+        c.ASSIGN_ITEM as assignItem,
+        c.ASSIGN_NAME as assignName,
+        c.ORGAN_MOVE_DATE as organMoveDate,
+        c.ORGAN_MOVE_ITEM as organMoveItem,
+        b.enforce_organ_id AS organId,
+        b.enforce_organ_name As organName,
+        b.IS_LEGAL_REVIEW AS isLegalReview
+        from AP_DEV_JTW_DATA_ANALYSIS.punish_case_info b
+        left join AP_DEV_JTW_DATA_ANALYSIS.punish_case_party c on b.case_num = c.case_num
+        LEFT JOIN AP_DEV_JTW_DATA_ANALYSIS.ZFWS_XZCFJDS d ON b.case_num = d.CASE_ID
+        LEFT JOIN AP_DEV_JTW_DATA_ANALYSIS.ZFWS_XZCFJKS ks ON b.CASE_NUM = ks.CASE_ID
+        LEFT JOIN AP_DEV_JTW_DATA_ANALYSIS.ZFWS_LASP la ON b.CASE_NUM = la.CASE_ID
+        LEFT JOIN AP_DEV_JTW_DATA_ANALYSIS.ZFXW_TSDJ tsdj ON b.complaint_num = cast(tsdj.DJCLLSH as varchar)
+        LEFT JOIN (SELECT case_id,wm_concat(sdsj) as sdsj
+        FROM AP_DEV_JTW_DATA_ANALYSIS.ZFWS_XZCFSDHZ
+        WHERE SDWSMCWH1 LIKE '%缴款书%'
+        OR SDWSMCWH2 LIKE '%缴款书%' group by case_id) jks
+        ON b.case_num = jks.CASE_ID
+        LEFT JOIN (SELECT case_id,wm_concat(sdsj) as sdsj
+        FROM AP_DEV_JTW_DATA_ANALYSIS.ZFWS_XZCFSDHZ
+        WHERE SDWSMCWH1 LIKE '%处罚决定书%'
+        OR SDWSMCWH2 LIKE '%处罚决定书%' group by case_id) cfs
+        ON b.case_num = cfs.CASE_ID
+        LEFT JOIN(
+        SELECT case_id,wm_concat(sdsj) as sdsj
+        FROM AP_DEV_JTW_DATA_ANALYSIS.ZFWS_XZCFSDHZ
+        WHERE SDWSMCWH1 like '%告知书%' group by case_id
+        )gzsNew on b.case_num = gzsNew.CASE_ID
+        LEFT JOIN AP_DEV_JTW_DATA_ANALYSIS.zfws_qlgzs gzsWyc on b.case_num = gzsWyc.CASE_ID
+
+        where EXISTS(SELECT CASE_CODE FROM "GXZFZD"."TBL_CASE_COMMON_BASIC"@links basic WHERE
+        b.bdbh = basic.CASE_CODE and basic.is_delete = 0 and ret_flag != '200' and ret_des like CONCAT('%',#{erroMsg},'%'))
+        AND EXISTS(SELECT ID FROM "GXZFZD"."TBL_CASE_COMMON_BASIC"@links basic WHERE
+        b.case_num = basic.ID and basic.is_delete = 0  and ret_flag != '200' and ret_des like CONCAT('%',#{erroMsg},'%'))
+
+        AND NOT EXISTS(SELECT CASE_CODE FROM "GXZFZD"."TBL_CASE_COMMON_BASIC_1206_历史数据迁移"@links basic WHERE
+        b.case_num = basic.CASE_CODE and basic.is_delete = 0)
+        AND NOT EXISTS(SELECT ID FROM "GXZFZD"."TBL_CASE_COMMON_BASIC_1206_历史数据迁移"@links basic WHERE
+        b.case_num = basic.ID and basic.is_delete = 0)
+        AND NOT EXISTS(SELECT CASE_ID FROM PUNISH_NOT_TO_SFJ_CASE sfj WHERE b.case_num = sfj.CASE_ID and sfj.ALLOW_PUSH = 0)
+        AND b.sys_code != 'GDJTZFGLXT'
+        -- and b.case_source_code is not null
+        -- and b.case_source_code != ''
+        -- and c.dsrlxbm is not null
+        --  and c.dsrlxbm != ''
+        AND b.sys_code != 'OLD_CF'
+        --  and b.party_type_code is not null and b.party_type_code != ''
+        --       and b.enforce_organ_name not like '%区交通局%' and b.enforce_organ_id not in ('732','733','734','735','736','737','738','739','740','741','742')
+        and b.enforce_organ_id not in ('732','734','735','736','739')
+        <if test="caseTypeCode != null and caseTypeCode!='' and caseTypeCode1 != null and caseTypeCode1!='' ">
+            AND (b.case_type_code = #{caseTypeCode} or b.case_type_code = #{caseTypeCode1})
+        </if>
+        <if test="punishDecisionTime != null and punishDecisionTime!='' ">
+            --   AND len(b.punish_decision_time) >= 8
+            AND b.punish_decision_time >= #{punishDecisionTime}
+        </if>
+        <if test="checkStartTime != null and checkStartTime!='' ">
+            AND len(b.check_start_time) >= 4
+            AND b.check_start_time >= #{checkStartTime}
+        </if>
+    </select>
+
+    <update id="updateHistoryData">
+        UPDATE GXZFZD.TBL_CASE_COMMON_STAFF
+        SET CARD_CODE =
+                CASE
+                    WHEN OFFICE_NAME = '张希来' THEN '01000017164'
+                    WHEN OFFICE_NAME = '龚阿一' THEN '01000017352'
+                    WHEN OFFICE_NAME = '朱瑞华' THEN '01000017157'
+                    WHEN OFFICE_NAME = '闫福良' THEN '01000017443'
+                    END
+        WHERE OFFICE_NAME IN (
+                              '张希来','龚阿一','朱瑞华','闫福良'
+            ) AND (CARD_CODE IS NULL OR CARD_CODE = 'null')
+    </update>
+</mapper>

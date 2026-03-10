@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.dataTransformation.punish.mapper.ZfxwDsrxxbMapper">
+
+    <delete id="delZfxwDsrxxbData">
+        delete from ZFXW_DSRXXB
+    </delete>
+    <select id="getPunishCasePartyData"
+            resultType="com.bdsoft.dataTransformation.punish.entity.PunishCaseParty">
+        SELECT
+            AJID AS case_num,
+            DSRLXBM AS DSRLXBM,
+            DSRLX AS DSRLX,
+            DSRMC AS DSRMC,
+            DSRSFZJLX AS DSRSFZJLX,
+            DSRZJHM AS DSRZJHM,
+            DSRLXDH AS DSRLXDH,
+            DSRYB AS DSRYB,
+            DWBH AS DWBH,
+            JYXKZ AS JYXKZ,
+            DWDZ AS DWDZ,
+            TYSHXYDM AS TYSHXYDM,
+            DWMC AS DWMC,
+            WTDLRXM AS WTDLRXM,
+            WTRSFZH AS WTRSFZH,
+            WTRLXFS AS WTRLXFS,
+            WTRZZ AS WTRZZ,
+            WTRYX AS WTRYX,
+            FDDBR AS FDDBR,
+            ZSXZQH AS ZSXZQH,
+            ZS AS ZS,
+            ZCDZXZQH AS ZCDZXZQH,
+            ZCDZ AS ZCDZ,
+            CZBH AS CZBH,
+            CZMC AS CZMC,
+            CZLX AS CZLX,
+            SJHM AS SJHM,
+            CLPH AS CLPH,
+            PPXH AS PPXH,
+            ZJZH AS ZJZH,
+            CJH AS CJH,
+            XSGLS AS XSGLS,
+            YS AS YS,
+            CX AS CX,
+            CXBM AS CXBM,
+            CXMC AS CXMC,
+            CSZS AS CSZS,
+            CSFS AS CSFS,
+            CJSJ AS CJSJ,
+            XGSJ AS XGSJ,
+            CJRY AS CJRY,
+            XGRJ AS XGRJ,
+            CLYSZ AS CLYSZ,
+            CLYSZJH AS CLYSZJH,
+            '' AS QYDH,
+            CLXZBM AS CLXZBM,
+            CLXZ AS CLXZ,
+            CLSYRXZBM AS CLSYRXZBM,
+            CLSYRXZ AS CLSYRXZ,
+            TCCBM AS TCCBM,
+            TCC AS TCC,
+            CREATE_TIME as createTime,
+            JYFSBM AS JYFSBM
+    FROM
+	    ZFXW_DSRXXB
+	    where CREATE_TIME >=#{Date}
+    </select>
+
+    <select id="getPunishCasePartyDataWithDate"
+            resultType="com.bdsoft.dataTransformation.punish.entity.PunishCaseParty">
+        SELECT
+            AJID AS case_num,
+            DSRLXBM AS DSRLXBM,
+            DSRLX AS DSRLX,
+            DSRMC AS DSRMC,
+            DSRSFZJLX AS DSRSFZJLX,
+            DSRZJHM AS DSRZJHM,
+            DSRLXDH AS DSRLXDH,
+            DSRYB AS DSRYB,
+            DWBH AS DWBH,
+            JYXKZ AS JYXKZ,
+            DWDZ AS DWDZ,
+            TYSHXYDM AS TYSHXYDM,
+            DWMC AS DWMC,
+            WTDLRXM AS WTDLRXM,
+            WTRSFZH AS WTRSFZH,
+            WTRLXFS AS WTRLXFS,
+            WTRZZ AS WTRZZ,
+            WTRYX AS WTRYX,
+            FDDBR AS FDDBR,
+            ZSXZQH AS ZSXZQH,
+            ZS AS ZS,
+            ZCDZXZQH AS ZCDZXZQH,
+            ZCDZ AS ZCDZ,
+            CZBH AS CZBH,
+            CZMC AS CZMC,
+            CZLX AS CZLX,
+            SJHM AS SJHM,
+            CLPH AS CLPH,
+            PPXH AS PPXH,
+            ZJZH AS ZJZH,
+            CJH AS CJH,
+            XSGLS AS XSGLS,
+            YS AS YS,
+            CX AS CX,
+            CXBM AS CXBM,
+            CSZS AS CSZS,
+            CSFS AS CSFS,
+            CJSJ AS CJSJ,
+            XGSJ AS XGSJ,
+            CJRY AS CJRY,
+            XGRJ AS XGRJ,
+            CLYSZ AS CLYSZ,
+            CLYSZJH AS CLYSZJH,
+            '' AS QYDH,
+            CLXZBM AS CLXZBM,
+            CLXZ AS CLXZ,
+            CLSYRXZBM AS CLSYRXZBM,
+            CLSYRXZ AS CLSYRXZ,
+            TCCBM AS TCCBM,
+            TCC AS TCC,
+            JYFSBM AS JYFSBM
+        FROM
+            ZFXW_DSRXXB
+        where CREATE_TIME >=#{startDate} and CREATE_TIME &lt;= #{endDate}
+    </select>
+    <select id="getLastUpdateTime" resultType="java.lang.String">
+          select CREATE_TIME from ZFXW_DSRXXB where create_time is not null order by CREATE_TIME desc limit 1
+    </select>
+
+</mapper>

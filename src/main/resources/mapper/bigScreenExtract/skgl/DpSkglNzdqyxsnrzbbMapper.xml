@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.bigScreenExtract.skgl.mapper.DpSkglNzdqyxsnrzbbMapper">
+
+    <delete id="deleteSkglNzdqyxsnrzbb" parameterType="java.util.HashMap">
+        DELETE
+        FROM AP_DEV_JTW_DATA_ANALYSIS.DP_SKGL_NZDQYXSNRZBB
+        WHERE NF &gt;= #{startTime}
+          AND NF &lt;= #{endTime}
+    </delete>
+
+    <insert id="getsetSkglNzdqyxsnrzbb" parameterType="java.util.HashMap">
+        INSERT
+        INTO DP_SKGL_NZDQYXSNRZBB
+        (ZL,
+         YNZL,
+         FFZL,
+         YZYNL,
+         YZFFL,
+         LZYNL,
+         LZFFL,
+         GDYNL,
+         GDFFL,
+         GJYNL,
+         GJFFL,
+         ZJYNL,
+         ZJFFL,
+         XYCJYL,
+         WYCJYL,
+         LYCJYL,
+         HYJHYZJYL,
+         HXWXPJYL,
+         KYJKYZJYL,
+         QXL,
+         JSYPXL,
+         SLYSL,
+         ZLHYL,
+         TCGLL,
+         FJDCGLL,
+         FFJYJSYPXL,
+         FFJYHXWXPL,
+         FFJYKYJKYZL,
+         FFJYXYCL,
+         FFJYLYCL,
+         FFJYQXL,
+         FFJYSLYSL,
+         FFJYZLL,
+         FFJYWYCL,
+         FFJYHYL,
+         CXYSL,
+         DLYHYFWL,
+         GLCQWHL,
+         GZHIJL,
+         GBJL,
+         GXJL,
+         GAJL,
+         GZHANJL,
+         GDQTL,
+         CZL,
+         XLZDL,
+         CLL,
+         CSDLL,
+         GLL,
+         GDYHL,
+         CJSJ,
+         GXSJ,
+         NF,
+         XSNRBH,
+         XSNR,
+         ZDQYBH,
+         ZDQY)
+
+        SELECT ZL,
+               YNZL,
+               FFZL,
+               YZYNL,
+               YZFFL,
+               LZYNL,
+               LZFFL,
+               GDYNL,
+               GDFFL,
+               GJYNL,
+               GJFFL,
+               ZJYNL,
+               ZJFFL,
+               XYCJYL,
+               WYCJYL,
+               LYCJYL,
+               HYJHYZJYL,
+               HXWXPJYL,
+               KYJKYZJYL,
+               QXL,
+               JSYPXL,
+               SLYSL,
+               ZLHYL,
+               TCGL,
+               FJDCGLL,
+               FFJYJSYPXL,
+               FFJYHXWXPL,
+               FFJYKYJKYZL,
+               FFJYXYCL,
+               FFJYLYCL,
+               FFJYQXL,
+               FFJYSLYSL,
+               FFJYZLL,
+               FFJYWYCL,
+               FFJYHYL,
+               CXYSL,
+               DLYHYFWL,
+               GLCQWHL,
+               GZHIJL,
+               GBJL,
+               GXJL,
+               GAJL,
+               GZHANJL,
+               GDQTL,
+               CZL,
+               XLZDL,
+               CLL,
+               CSDLL,
+               GLL,
+               GDYHL,
+               NOW() AS CJSJ,
+               NOW() AS GXSJ,
+               DATE_ZD.NF,
+               DATE_ZD.XSNRBH,
+               DATE_ZD.XSNR,
+               DATE_ZD.QYBH,
+               DATE_ZD.QY
+
+        FROM (
+                 select NF     as NF,
+                        XSNRBH AS XSNRBH,
+                        XSNR   AS XSNR,
+                        QYBH   AS QYBH,
+                        QY     AS QY
+                 from (
+                          SELECT cast(YEAR as VARCHAR) as NF
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.PT_BASE_CALENDAR
+                          WHERE cast(YEAR as VARCHAR) &lt;= #{endTime}
+                            AND cast(YEAR as VARCHAR) >= #{startTime}
+                          GROUP BY cast(YEAR as VARCHAR)
+                      ),
+                      (select XSNRBH AS XSNRBH, XSNR AS XSNR
+                       FROM DP_XSNR_XSNRBH
+                       WHERE TYPE = 'DP_SKGL_NZDQYXSNRZBB'
+                         AND TYPE2 = '1'),
+                      (select XSNRBH AS QYBH, XSNR AS QY
+                       FROM DP_XSNR_XSNRBH
+                       WHERE TYPE = 'DP_SKGL_NZDQYXSNRZBB'
+                         AND TYPE2 = '2')
+                 ORDER BY NF,
+                          XSNRBH,
+                          QYBH
+             ) DATE_ZD
+
+                 LEFT JOIN
+             (SELECT count(*)                                                             as ZL,
+                     SUM(CASE WHEN FIT_HYBM NOT LIKE 'F%' THEN 1 ELSE 0 END)                   AS YNZL,
+                     SUM(CASE WHEN FIT_HYBM LIKE 'F%' THEN 1 ELSE 0 END)                       AS FFZL,
+                     SUM(CASE WHEN FIT_HYBM NOT LIKE 'F%' AND HYBKBM = 'YZ' THEN 1 ELSE 0 END) AS YZYNL,
+                     SUM(CASE WHEN FIT_HYBM LIKE 'F%' AND HYBKBM = 'YZ' THEN 1 ELSE 0 END)     AS YZFFL,
+                     SUM(CASE WHEN FIT_HYBM NOT LIKE 'F%' AND HYBKBM = 'LZ' THEN 1 ELSE 0 END) AS LZYNL,
+                     SUM(CASE WHEN FIT_HYBM LIKE 'F%' AND HYBKBM = 'LZ' THEN 1 ELSE 0 END)     AS LZFFL,
+                     SUM(CASE WHEN FIT_HYBM NOT LIKE 'F%' AND HYBKBM = 'GD' THEN 1 ELSE 0 END) AS GDYNL,
+                     SUM(CASE WHEN FIT_HYBM LIKE 'F%' AND HYBKBM = 'GD' THEN 1 ELSE 0 END)     AS GDFFL,
+                     SUM(CASE WHEN FIT_HYBM NOT LIKE 'F%' AND HYBKBM = 'GJ' THEN 1 ELSE 0 END) AS GJYNL,
+                     SUM(CASE WHEN FIT_HYBM LIKE 'F%' AND HYBKBM = 'GJ' THEN 1 ELSE 0 END)     AS GJFFL,
+                     SUM(CASE WHEN FIT_HYBM NOT LIKE 'F%' AND HYBKBM = 'ZJ' THEN 1 ELSE 0 END) AS ZJYNL,
+                     SUM(CASE WHEN FIT_HYBM LIKE 'F%' AND HYBKBM = 'ZJ' THEN 1 ELSE 0 END)     AS ZJFFL,
+                     SUM(CASE WHEN FIT_HYBM = 'HXY' THEN 1 ELSE 0 END)                         AS XYCJYL,
+                     SUM(CASE WHEN FIT_HYBM = 'FXY' THEN 1 ELSE 0 END)                         AS FFJYXYCL,
+                     SUM(CASE WHEN FIT_HYBM = 'HWY' THEN 1 ELSE 0 END)                         AS WYCJYL,
+                     SUM(CASE WHEN FIT_HYBM = 'FWY' THEN 1 ELSE 0 END)                         AS FFJYWYCL,
+                     SUM(CASE WHEN FIT_HYBM = 'HLY' THEN 1 ELSE 0 END)                         AS LYCJYL,
+                     SUM(CASE WHEN FIT_HYBM = 'FLY' THEN 1 ELSE 0 END)                         AS FFJYLYCL,
+                     SUM(CASE WHEN FIT_HYBM = 'HKY' THEN 1 ELSE 0 END)                         AS KYJKYZJYL,
+                     SUM(CASE WHEN FIT_HYBM = 'FKY' THEN 1 ELSE 0 END)                         AS FFJYKYJKYZL,
+                     SUM(CASE WHEN FIT_HYBM = 'HHY' THEN 1 ELSE 0 END)                         AS HYJHYZJYL,
+                     SUM(CASE WHEN FIT_HYBM = 'FHY' THEN 1 ELSE 0 END)                         AS FFJYHYL,
+                     SUM(CASE WHEN FIT_HYBM = 'HWX' THEN 1 ELSE 0 END)                         AS HXWXPJYL,
+                     SUM(CASE WHEN FIT_HYBM = 'FWX' THEN 1 ELSE 0 END)                         AS FFJYHXWXPL,
+                     SUM(CASE WHEN FIT_HYBM = 'HQX' THEN 1 ELSE 0 END)                         AS QXL,
+                     SUM(CASE WHEN FIT_HYBM = 'FQX' THEN 1 ELSE 0 END)                         AS FFJYQXL,
+                     SUM(CASE WHEN FIT_HYBM = 'HZL' THEN 1 ELSE 0 END)                         AS ZLHYL,
+                     SUM(CASE WHEN FIT_HYBM = 'FZL' THEN 1 ELSE 0 END)                         AS FFJYZLL,
+                     SUM(CASE WHEN FIT_HYBM = 'HZX' THEN 1 ELSE 0 END)                         AS FJDCGLL,
+                     SUM(CASE WHEN FIT_HYBM = 'HJP' THEN 1 ELSE 0 END)                         AS JSYPXL,
+                     SUM(CASE WHEN FIT_HYBM = 'FJP' THEN 1 ELSE 0 END)                         AS FFJYJSYPXL,
+                     SUM(CASE WHEN FIT_HYBM = 'HSL' THEN 1 ELSE 0 END)                         AS SLYSL,
+                     SUM(CASE WHEN FIT_HYBM = 'FSL' THEN 1 ELSE 0 END)                         AS FFJYSLYSL,
+                     SUM(CASE WHEN FIT_HYBM = 'HTC' THEN 1 ELSE 0 END)                         AS TCGL,
+
+                     SUM(CASE WHEN FIT_HYBM = 'CXYSL' THEN 1 ELSE 0 END)                       AS CXYSL,
+                     SUM(CASE WHEN FIT_HYBM = 'DLYHYFWL' THEN 1 ELSE 0 END)                    AS DLYHYFWL,
+                     SUM(CASE WHEN FIT_HYBM = 'GLCQWHL' THEN 1 ELSE 0 END)                     AS GLCQWHL,
+
+                     SUM(CASE WHEN FIT_HYBM = '01' THEN 1 ELSE 0 END)                          AS GZHIJL,
+                     SUM(CASE WHEN FIT_HYBM = '02' THEN 1 ELSE 0 END)                          AS GBJL,
+                     SUM(CASE WHEN FIT_HYBM = '05' THEN 1 ELSE 0 END)                          AS GXJL,
+                     SUM(CASE WHEN FIT_HYBM = '04' THEN 1 ELSE 0 END)                          AS GAJL,
+                     SUM(CASE WHEN FIT_HYBM = '03' THEN 1 ELSE 0 END)                          AS GZHANJL,
+                     SUM(CASE WHEN FIT_HYBM = '99' THEN 1 ELSE 0 END)                          AS GDQTL,
+
+                     SUM(CASE WHEN FIT_HYBM = 'CZL' THEN 1 ELSE 0 END)                         AS CZL,
+                     SUM(CASE WHEN FIT_HYBM = 'XLZDL' THEN 1 ELSE 0 END)                       AS XLZDL,
+                     SUM(CASE WHEN FIT_HYBM = 'CLL' THEN 1 ELSE 0 END)                         AS CLL,
+
+                     SUM(CASE WHEN FIT_HYBM = 'CSDLL' THEN 1 ELSE 0 END)                       AS CSDLL,
+                     SUM(CASE WHEN FIT_HYBM = 'GLL' THEN 1 ELSE 0 END)                         AS GLL,
+                     SUM(CASE WHEN FIT_HYBM = 'GDYHL' THEN 1 ELSE 0 END)                       AS GDYHL,
+                     NF,
+                     SSZDQY                                                                as ZDQY,
+                     ('JCL')                                                               AS XSNRBH,
+                     ('检查量')                                                               AS XSNR
+              FROM (SELECT SUBSTRING(JCKSSJ, 0, 4) as NF,
+                           id,
+                           CJSJ,
+                           FIT_HYBM,
+                           HYBKBM,
+                           SSZDQY
+                    FROM AP_DEV_JTW_DATA_ANALYSIS.ZFJC_JCJBXX
+                    WHERE SUBSTRING(JCKSSJ, 0, 4) >= #{startTime}
+                      AND SUBSTRING(JCKSSJ, 0, 4) &lt;= #{endTime}
+                   )
+              GROUP BY NF, SSZDQY
+
+              UNION
+
+              SELECT count(*)                                                    as ZL,
+                     SUM(CASE WHEN INDUSTRY_TYPE_CODE NOT LIKE 'F%' THEN 1 ELSE 0 END) AS YNZL,
+                     SUM(CASE WHEN INDUSTRY_TYPE_CODE LIKE 'F%' THEN 1 ELSE 0 END)     AS FFZL,
+                     SUM(CASE
+                             WHEN INDUSTRY_TYPE_CODE NOT LIKE 'F%' AND INDUSTRY_CODE = 'YZ' THEN 1
+                             ELSE 0 END)                                               AS YZYNL,
+                     SUM(CASE
+                             WHEN INDUSTRY_TYPE_CODE LIKE 'F%' AND INDUSTRY_CODE = 'YZ' THEN 1
+                             ELSE 0 END)                                               AS YZFFL,
+                     SUM(CASE
+                             WHEN INDUSTRY_TYPE_CODE NOT LIKE 'F%' AND INDUSTRY_CODE = 'LZ' THEN 1
+                             ELSE 0 END)                                               AS LZYNL,
+                     SUM(CASE
+                             WHEN INDUSTRY_TYPE_CODE LIKE 'F%' AND INDUSTRY_CODE = 'LZ' THEN 1
+                             ELSE 0 END)                                               AS LZFFL,
+                     SUM(CASE
+                             WHEN INDUSTRY_TYPE_CODE NOT LIKE 'F%' AND INDUSTRY_CODE = 'GD' THEN 1
+                             ELSE 0 END)                                               AS GDYNL,
+                     SUM(CASE
+                             WHEN INDUSTRY_TYPE_CODE LIKE 'F%' AND INDUSTRY_CODE = 'GD' THEN 1
+                             ELSE 0 END)                                               AS GDFFL,
+                     SUM(CASE
+                             WHEN INDUSTRY_TYPE_CODE NOT LIKE 'F%' AND INDUSTRY_CODE = 'GJ' THEN 1
+                             ELSE 0 END)                                               AS GJYNL,
+                     SUM(CASE
+                             WHEN INDUSTRY_TYPE_CODE LIKE 'F%' AND INDUSTRY_CODE = 'GJ' THEN 1
+                             ELSE 0 END)                                               AS GJFFL,
+                     SUM(CASE
+                             WHEN INDUSTRY_TYPE_CODE NOT LIKE 'F%' AND INDUSTRY_CODE = 'ZJ' THEN 1
+                             ELSE 0 END)                                               AS ZJYNL,
+                     SUM(CASE
+                             WHEN INDUSTRY_TYPE_CODE LIKE 'F%' AND INDUSTRY_CODE = 'ZJ' THEN 1
+                             ELSE 0 END)                                               AS ZJFFL,
+                     SUM(CASE WHEN industry_type_code = 'HXY' THEN 1 ELSE 0 END)       AS XYCJYL,
+                     SUM(CASE WHEN industry_type_code = 'FXY' THEN 1 ELSE 0 END)       AS FFJYXYCL,
+                     SUM(CASE WHEN industry_type_code = 'HWY' THEN 1 ELSE 0 END)       AS WYCJYL,
+                     SUM(CASE WHEN industry_type_code = 'FWY' THEN 1 ELSE 0 END)       AS FFJYWYCL,
+                     SUM(CASE WHEN industry_type_code = 'HLY' THEN 1 ELSE 0 END)       AS LYCJYL,
+                     SUM(CASE WHEN industry_type_code = 'FLY' THEN 1 ELSE 0 END)       AS FFJYLYCL,
+                     SUM(CASE WHEN industry_type_code = 'HKY' THEN 1 ELSE 0 END)       AS KYJKYZJYL,
+                     SUM(CASE WHEN industry_type_code = 'FKY' THEN 1 ELSE 0 END)       AS FFJYKYJKYZL,
+                     SUM(CASE WHEN industry_type_code = 'HHY' THEN 1 ELSE 0 END)       AS HYJHYZJYL,
+                     SUM(CASE WHEN industry_type_code = 'FHY' THEN 1 ELSE 0 END)       AS FFJYHYL,
+                     SUM(CASE WHEN industry_type_code = 'HWX' THEN 1 ELSE 0 END)       AS HXWXPJYL,
+                     SUM(CASE WHEN industry_type_code = 'FWX' THEN 1 ELSE 0 END)       AS FFJYHXWXPL,
+                     SUM(CASE WHEN industry_type_code = 'HQX' THEN 1 ELSE 0 END)       AS QXL,
+                     SUM(CASE WHEN industry_type_code = 'FQX' THEN 1 ELSE 0 END)       AS FFJYQXL,
+                     SUM(CASE WHEN industry_type_code = 'HZL' THEN 1 ELSE 0 END)       AS ZLHYL,
+                     SUM(CASE WHEN industry_type_code = 'FZL' THEN 1 ELSE 0 END)       AS FFJYZLL,
+                     SUM(CASE WHEN industry_type_code = 'HZX' THEN 1 ELSE 0 END)       AS FJDCGLL,
+                     SUM(CASE WHEN industry_type_code = 'HJP' THEN 1 ELSE 0 END)       AS JSYPXL,
+                     SUM(CASE WHEN industry_type_code = 'FJP' THEN 1 ELSE 0 END)       AS FFJYJSYPXL,
+                     SUM(CASE WHEN industry_type_code = 'HSL' THEN 1 ELSE 0 END)       AS SLYSL,
+                     SUM(CASE WHEN industry_type_code = 'FSL' THEN 1 ELSE 0 END)       AS FFJYSLYSL,
+                     SUM(CASE WHEN industry_type_code = 'HTC' THEN 1 ELSE 0 END)       AS TCGL,
+
+                     SUM(CASE WHEN industry_type_code = 'CXYSL' THEN 1 ELSE 0 END)     AS CXYSL,
+                     SUM(CASE WHEN industry_type_code = 'DLYHYFWL' THEN 1 ELSE 0 END)  AS DLYHYFWL,
+                     SUM(CASE WHEN industry_type_code = 'GLCQWHL' THEN 1 ELSE 0 END)   AS GLCQWHL,
+
+                     SUM(CASE WHEN industry_type_code = '01' THEN 1 ELSE 0 END)        AS GZHIJL,
+                     SUM(CASE WHEN industry_type_code = '02' THEN 1 ELSE 0 END)        AS GBJL,
+                     SUM(CASE WHEN industry_type_code = '05' THEN 1 ELSE 0 END)        AS GXJL,
+                     SUM(CASE WHEN industry_type_code = '04' THEN 1 ELSE 0 END)        AS GAJL,
+                     SUM(CASE WHEN industry_type_code = '03' THEN 1 ELSE 0 END)        AS GZHANJL,
+                     SUM(CASE WHEN industry_type_code = '99' THEN 1 ELSE 0 END)        AS GDQTL,
+
+                     SUM(CASE WHEN industry_type_code = 'CZL' THEN 1 ELSE 0 END)       AS CZL,
+                     SUM(CASE WHEN industry_type_code = 'XLZDL' THEN 1 ELSE 0 END)     AS XLZDL,
+                     SUM(CASE WHEN industry_type_code = 'CLL' THEN 1 ELSE 0 END)       AS CLL,
+
+                     SUM(CASE WHEN industry_type_code = 'CSDLL' THEN 1 ELSE 0 END)     AS CSDLL,
+                     SUM(CASE WHEN industry_type_code = 'GLL' THEN 1 ELSE 0 END)       AS GLL,
+                     SUM(CASE WHEN industry_type_code = 'GDYHL' THEN 1 ELSE 0 END)     AS GDYHL,
+                     NF,
+                     SSZDQY                                                            as ZDQY,
+                     ('CFL')                                                           AS XSNRBH,
+                     ('处罚量')                                                           AS XSNR
+              FROM (SELECT SUBSTRING(check_start_time, 0, 4) as NF,
+                           case_id,
+                           check_start_time,
+                           industry_type_code,
+                           industry_code,
+                           SSZDQY
+                    FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                    WHERE SUBSTRING(check_start_time, 0, 4) >= #{startTime}
+                      AND SUBSTRING(check_start_time, 0, 4) &lt;= #{endTime}
+                   )
+              GROUP BY NF, SSZDQY) RESULT_DATA
+             ON
+                     DATE_ZD.NF = RESULT_DATA.NF
+                     AND
+                     DATE_ZD.QY = RESULT_DATA.ZDQY
+                     AND
+                     DATE_ZD.XSNRBH = RESULT_DATA.XSNRBH
+    </insert>
+
+</mapper>

@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.caseShare.mapper.JtbQueryMapper">
+    <!-- 查询交通部推送配置 -->
+    <select id="selectJtbConfig" resultType="com.bdsoft.caseShare.vo.JtbCasePushConfigVo">
+        SELECT QZJ_SUCCESS as qzjSuccess,
+               QZJ_ERROR   as qzjError,
+               JTB_SUCCESS as jtbSuccess,
+               JTB_ERROR   as jtbError,
+               LIMIT_NUM   as limitNum
+        FROM JTB_CASE_PUSH_CONFIG a
+        where is_delete = '0'
+    </select>
+
+    <!-- 查询上一次更新JTB_CASE_PUSH_LIST表的最新的update_time -->
+    <select id="getLastUpdateDate" resultType="java.lang.String">
+        select front_update_time
+        from PUNISH_JTB_CASE_FEEDBACK
+        where front_update_time is not null
+        order by front_update_time desc limit 1
+    </select>
+
+    <!-- 查询需要更新的前置机案件 -->
+    <select id="getFrontList" resultType="com.bdsoft.caseShare.entity.jtb.PunishJtbCaseFeedback"
+            parameterType="java.lang.String">
+        select a.case_id as caseId, b.AJLXBM as caseTypeCode, a.update_time as frontUpdateTime
+        from JTB_CASE_PUSH_LIST a
+                 left join ZFXW_LAXX b on a.case_id = b.ajid
+        where a.update_time > #{date1} and b.sys_code='ZFXTBAXT'
+        <!-- and b.zdmc not like '%区交通局%'
+        and b.zdid not in ('732','733','734','735','736','737','738','739','740','741','742') -->
+    </select>
+
+    <!-- 根据案件id查询feedback数据 -->
+    <select id="getByCaseIds" resultType="com.bdsoft.caseShare.entity.jtb.PunishJtbCaseFeedback"
+            parameterType="java.util.List">
+        select case_id from
+        PUNISH_JTB_CASE_FEEDBACK
+        where
+        case_id in
+        <foreach collection="list" item="item" index="index" open="(" separator="," close=")">
+            #{item,jdbcType=VARCHAR}
+        </foreach>
+    </select>
+
+    <!-- 查询待推送的简易案件信息 -->
+    <select id="selectSimpleCaseInfoByIds" resultType="com.bdsoft.caseShare.vo.CaseJtbInfoSimpleVo">
+        SELECT
+        a.case_num,
+        a.bdbh,
+        a.Illegal_activities_code,
+        a.Illegal_activities,
+        a.party_type_code,
+        cast(a.check_start_time as datetime) as checkStartTime,
+        a.address,
+        a.JCDDJWZBWD,
+        a.JCDDJWZBJD,
+        a.wzsy,
+        a.punish_way,
+        a.punish_way_code,
+        jds.zfyj as cfYj,
+        cast(a.punis_money as decimal(10, 2)) as punisMoney,
+        cast(a.punish_decision_time as datetime) as punishDecisionTime,
+        a.enforce_people1_name,
+        a.enforce_people2_name,
+        a.enforce_people1_code,
+        a.enforce_people2_code,
+        a.industry_type_code,
+        a.industry_code,
+        a.industry_type,
+        a.enforce_organ_id,
+        a.enforce_organ_name,
+        b.DSRMC,
+        b.TYSHXYDM,
+        b.FDDBR,
+        b.DWDZ,
+        b.DSRLXDH,
+        b.zs,
+        b.DSRZJHM,
+        b.clph,
+        a.ajzt,
+        a.ajztbm,
+        a.CASE_TYPE_CODE,
+        a.CASE_TYPE,
+        e.ORG_ID,
+        e.ORG_NAME,
+        a.case_result_code,
+        a.case_result,
+        cast(a.case_close_time as datetime) as caseCloseTime,
+        a.case_reason,
+        cast(REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( a.register_time, '-', '' ), ':', '' ), ' ', '' ), '年', '' ), '月', '' ), '日', '' ) AS datetime) as registerTime,
+        case when a.case_type_code='SIMPLE_FLOW' then a.cfsyflfg when f.wffg is not null and f.wffg != '' then f.wffg
+        else a.cfsyflfg end as layj,
+        a.case_source,
+        b.czmc,
+        b.zjzh,
+        b.clyszjh,
+        b.cx,
+        case when f.SHYRYJ is not null then '1' else '0' end as ifLegalReview,
+        f.SHRYSPSJ as legalReviewDate,
+        f.SHYRYJ as legalReviewOpinions,
+        f.SHRY as legalReviewer,
+        '0' as ifHoldover,
+        g.payment_type_code as paymentType,
+        case when h.case_id is not null then '1' else '0' end as isHoldHearing,
+        cast(h.TZJXRQ as datetime) as witnessesTime,
+        h.tzjl as conclusionOfHearing,
+        case when a.is_discuss = '1' then '1' else '0' end as ifDiscuss,
+        cast(a.discuss_time as datetime) as discussionDate,
+        case when a.CASE_TYPE_CODE = 'MAJOR_FLOW' then '1' else '0' end as ifMajorCase,
+        case when j.IS_SELF_DEFENCE = '1' then '1' when j.IS_SELF_DEFENCE = '2' then '2' when j.IS_SELF_DEFENCE = '3'
+        then '3' else '1' end as isSelfDefence,
+        a.withhold_type_code as withholdTypeCode,
+        a.withhold_type as withholdType,
+        b.ys as plateColor,
+        a.ssqy
+        FROM punish_case_info a
+        LEFT JOIN punish_case_party b
+        on a.case_num = b.case_num
+        LEFT JOIN Gxsjsj.ZFWS_XZCFJDS@links jds on a.case_num = jds.CASE_ID
+        LEFT JOIN ORGAN_JTB_REPORT e on a.enforce_organ_id = e.ZDID
+        LEFT JOIN gxsjsj.ZFWS_AJCLSP@links f on a.case_num = f.case_id
+        LEFT JOIN gxsjsj.ZFWS_FSSRJKS@links g on a.case_num = g.case_id
+        LEFT JOIN ZFXW_TZXX h on a.case_num = h.case_id
+        LEFT JOIN ZFWS_QLGZS j on a.case_num = j.case_id
+        LEFT JOIN ZFWS_LASP k on a.case_num = k.case_id
+        WHERE a.case_num in
+        <foreach collection="list" item="item" index="index" open="(" separator="," close=")">
+            #{item,jdbcType=VARCHAR}
+        </foreach>
+    </select>
+
+    <!-- 查询待推送的一般案件DC0002信息 -->
+    <select id="selectCommonCaseInfoByIds2" resultType="com.bdsoft.caseShare.vo.CaseJtbInfoCommonDC0002Vo">
+        SELECT
+        a.case_num,
+        a.bdbh,
+        a.Illegal_activities_code,
+        a.Illegal_activities,
+        a.party_type_code,
+        cast(a.check_start_time as datetime) as checkStartTime,
+        a.address,
+        a.JCDDJWZBWD,
+        a.JCDDJWZBJD,
+        a.wzsy,
+        a.enforce_people1_name,
+        a.enforce_people2_name,
+        a.enforce_people1_code,
+        a.enforce_people2_code,
+        a.industry_type_code,
+        a.industry_code,
+        b.DSRMC,
+        b.TYSHXYDM,
+        b.FDDBR,
+        b.DWDZ,
+        b.DSRLXDH,
+        b.zs,
+        b.DSRZJHM,
+        b.clph,
+        e.ORG_ID,
+        e.ORG_NAME,
+        a.case_reason,
+        cast(REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( REGEXP_REPLACE ( a.register_time, '-', '' ), ':', '' ), ' ', '' ), '年', '' ), '月', '' ), '日', '' ) AS datetime) as registerTime,
+        f.wffg as layj,
+        a.case_source,
+        b.czmc,
+        b.zjzh,
+        b.clyszjh,
+        b.cx,
+        a.withhold_type_code as withholdTypeCode,
+        a.withhold_type as withholdType,
+        b.ys as plateColor,
+        a.ssqy
+        FROM punish_case_info a
+        LEFT JOIN punish_case_party b
+        on a.case_num = b.case_num
+        LEFT JOIN ORGAN_JTB_REPORT e on a.enforce_organ_id = e.ZDID
+        LEFT JOIN gxsjsj.ZFWS_AJCLSP@links f on a.case_num = f.case_id
+        <!--LEFT JOIN ZFWS_AJCLSP f on a.case_num = f.case_id -->
+        WHERE a.case_num in
+        <foreach collection="list" item="item" index="index" open="(" separator="," close=")">
+            #{item,jdbcType=VARCHAR}
+        </foreach>
+    </select>
+
+    <!-- 查询待推送的一般案件DC0003信息 -->
+    <select id="selectCommonCaseInfoByIds3" resultType="com.bdsoft.caseShare.vo.CaseJtbInfoCommonDC0003Vo">
+        SELECT
+        a.case_num,
+        a.bdbh,
+        a.punish_way_code,
+        jds.zfyj as cfYj,
+        cast(a.punis_money as decimal(10, 2)) as punisMoney,
+        cast(a.punish_decision_time as datetime) as punishDecisionTime,
+        a.enforce_people1_name,
+        a.enforce_people2_name,
+        a.enforce_people1_code,
+        a.enforce_people2_code,
+        a.industry_type_code,
+        a.industry_code,
+        e.ORG_ID,
+        e.ORG_NAME,
+        a.case_result_code,
+        a.case_result,
+        case when f.SHYRYJ is not null then '1' else '0' end as ifLegalReview,
+        f.SHRYSPSJ as legalReviewDate,
+        f.SHYRYJ as legalReviewOpinions,
+        f.SHRY as legalReviewer,
+        case when h.case_id is not null then '1' else '0' end as isHoldHearing,
+        cast(h.TZJXRQ as datetime) as witnessesTime,
+        h.tzjl as conclusionOfHearing,
+        case when a.is_discuss = '1' then '1' else '0' end as ifDiscuss,
+        cast(a.discuss_time as datetime) as discussionDate,
+        case when a.CASE_TYPE_CODE = 'MAJOR_FLOW' then '1' else '0' end as ifMajorCase,
+        case when j.IS_SELF_DEFENCE = '1' then '1' when j.IS_SELF_DEFENCE = '2' then '2' when j.IS_SELF_DEFENCE = '3'
+        then '3' else '1' end as isSelfDefence,
+        k.no_punish_code as noPunishment,
+        a.ssqy,
+        f.cqhczyj,
+        f.cbryj as cbryj
+        FROM punish_case_info a
+        LEFT JOIN Gxsjsj.ZFWS_XZCFJDS@links jds on a.case_num = jds.CASE_ID
+        LEFT JOIN ORGAN_JTB_REPORT e on a.enforce_organ_id = e.ZDID
+        LEFT JOIN gxsjsj.ZFWS_AJCLSP@links f on a.case_num = f.case_id
+        LEFT JOIN ZFXW_TZXX h on a.case_num = h.case_id
+        LEFT JOIN ZFWS_QLGZS j on a.case_num = j.case_id
+        LEFT JOIN ZFWS_LASP k on a.case_num = k.case_id
+        WHERE a.case_num in
+        <foreach collection="list" item="item" index="index" open="(" separator="," close=")">
+            #{item,jdbcType=VARCHAR}
+        </foreach>
+    </select>
+
+    <!-- 查询待推送的一般案件DC0004信息 -->
+    <select id="selectCommonCaseInfoByIds4" resultType="com.bdsoft.caseShare.vo.CaseJtbInfoCommonDC0004Vo">
+        SELECT
+        a.case_num,
+        a.bdbh,
+        a.punish_way,
+        a.punish_way_code,
+        a.enforce_people1_name,
+        a.enforce_people2_name,
+        a.enforce_people1_code,
+        a.enforce_people2_code,
+        a.industry_type_code,
+        a.industry_code,
+        e.ORG_ID,
+        e.ORG_NAME,
+        a.case_result_code,
+        a.case_result,
+        cast(a.case_close_time as datetime) as caseCloseTime,
+        '0' as ifHoldover,
+        g.payment_type_code as paymentType,
+        cast(g.jkrq as datetime) as paymentDate,
+        a.withhold_type_code as withholdTypeCode,
+        a.withhold_type as withholdType,
+        a.ssqy
+        FROM punish_case_info a
+        LEFT JOIN ORGAN_JTB_REPORT e on a.enforce_organ_id = e.ZDID
+        LEFT JOIN GXSJSJ.ZFWS_FSSRJKS@links g on a.case_num = g.case_id
+        WHERE a.case_num in
+        <foreach collection="list" item="item" index="index" open="(" separator="," close=")">
+            #{item,jdbcType=VARCHAR}
+        </foreach>
+    </select>
+
+    <!-- 查询手动拦截推送给交通部的案件 -->
+    <select id="selectNotToJtb" resultType="com.bdsoft.caseShare.vo.PunishNotToJtbCase">
+        select case_id, allow_push, reason, not_push_date, re_reason, re_Push_Date
+        from PUNISH_NOT_TO_JTB_CASE
+        where allow_push = 0
+    </select>
+
+    <!--宽表的执法证号更新处罚的案件-->
+    <select id="INIT_ZFZH">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.INIT_ZFZH()}
+    </select>
+
+    <!-- 不同案件ID的记录条数 -->
+    <select id="selectCount" resultType="com.bdsoft.caseShare.vo.JtbCountVo">
+        select case_id, sm
+        from (select interface_type_code, case_id, count(1) as sm
+              FROM gxzfzd.tbl_gx_jtb_records
+              where del_flag = #{delFlag}
+                and res_flag = #{resFlag}
+                and up_flag = #{upFlag}
+                and interface_type_code = #{interfaceTypeCode}
+              group by interface_type_code, case_id)
+        where sm > 1;
+    </select>
+
+    <update id="doSuccessFeedback1">
+        update PUNISH_JTB_CASE_FEEDBACK a
+        set a.DC0001_JTB_STATUS = 1,
+            a.DC0001_JTB_DESC   = null
+        where a.DC0001_QZJ_STATUS = 1
+          and a.CASE_ID in (select CASE_ID
+                            from GXZFZD.TBL_GX_JTB_RECORDS@links
+                            where DEL_FLAG = '0'
+                              AND INTERFACE_TYPE_CODE = 'DC0001'
+                              and UP_FLAG = '1'
+                              and RES_FLAG = '1')
+    </update>
+    <update id="doErrorFeedback1">
+        update PUNISH_JTB_CASE_FEEDBACK a
+        set a.DC0001_JTB_STATUS = 2,
+            a.DC0001_JTB_DESC   = b.RES_MSG from (select CASE_ID,RES_MSG
+                          from GXZFZD.TBL_GX_JTB_RECORDS@links
+                          where DEL_FLAG = '0'
+                            AND INTERFACE_TYPE_CODE = 'DC0001'
+                            and UP_FLAG = '1'
+                            and RES_FLAG = '0') b
+        where a.CASE_ID=b.CASE_ID
+    </update>
+    <update id="doSuccessFeedback2">
+        update PUNISH_JTB_CASE_FEEDBACK a
+        set a.DC0002_JTB_STATUS = 1,
+            a.DC0002_JTB_DESC   = null
+        where a.DC0002_QZJ_STATUS = 1
+          and a.CASE_ID in (select CASE_ID
+                            from GXZFZD.TBL_GX_JTB_RECORDS@links
+                            where DEL_FLAG = '0'
+                              AND INTERFACE_TYPE_CODE = 'DC0002'
+                              and UP_FLAG = '1'
+                              and RES_FLAG = '1')
+    </update>
+    <update id="doErrorFeedback2">
+        update PUNISH_JTB_CASE_FEEDBACK a
+        set a.DC0002_JTB_STATUS = 2,
+            a.DC0002_JTB_DESC   = b.RES_MSG from (select CASE_ID,RES_MSG
+                          from GXZFZD.TBL_GX_JTB_RECORDS@links
+                          where DEL_FLAG = '0'
+                            AND INTERFACE_TYPE_CODE = 'DC0002'
+                            and UP_FLAG = '1'
+                            and RES_FLAG = '0') b
+        where a.CASE_ID=b.CASE_ID and a.DC0002_QZJ_STATUS = 1
+    </update>
+    <update id="doSuccessFeedback3">
+        update PUNISH_JTB_CASE_FEEDBACK a
+        set a.DC0003_JTB_STATUS = 1,
+            a.DC0003_JTB_DESC   = null
+        where a.DC0003_QZJ_STATUS = 1
+          and a.CASE_ID in (select CASE_ID
+                            from GXZFZD.TBL_GX_JTB_RECORDS@links
+                            where DEL_FLAG = '0'
+                              AND INTERFACE_TYPE_CODE = 'DC0003'
+                              and UP_FLAG = '1'
+                              and RES_FLAG = '1')
+    </update>
+    <update id="doErrorFeedback3">
+        update PUNISH_JTB_CASE_FEEDBACK a
+        set a.DC0003_JTB_STATUS = 2,
+            a.DC0003_JTB_DESC   = b.RES_MSG from (select CASE_ID,RES_MSG
+                          from GXZFZD.TBL_GX_JTB_RECORDS@links
+                          where DEL_FLAG = '0'
+                            AND INTERFACE_TYPE_CODE = 'DC0003'
+                            and UP_FLAG = '1'
+                            and RES_FLAG = '0') b
+        where a.CASE_ID=b.CASE_ID and a.DC0003_QZJ_STATUS = 1
+    </update>
+    <update id="doSuccessFeedback4">
+        update PUNISH_JTB_CASE_FEEDBACK a
+        set a.DC0004_JTB_STATUS = 1,
+            a.DC0004_JTB_DESC   = null
+        where a.DC0004_QZJ_STATUS = 1
+          and a.CASE_ID in (select CASE_ID
+                            from GXZFZD.TBL_GX_JTB_RECORDS@links
+                            where DEL_FLAG = '0'
+                              AND INTERFACE_TYPE_CODE = 'DC0004'
+                              and UP_FLAG = '1'
+                              and RES_FLAG = '1')
+    </update>
+    <update id="doErrorFeedback4">
+        update PUNISH_JTB_CASE_FEEDBACK a
+        set a.DC0004_JTB_STATUS = 2,
+            a.DC0004_JTB_DESC   = b.RES_MSG from (select CASE_ID,RES_MSG
+                          from GXZFZD.TBL_GX_JTB_RECORDS@links
+                          where DEL_FLAG = '0'
+                            AND INTERFACE_TYPE_CODE = 'DC0004'
+                            and UP_FLAG = '1'
+                            and RES_FLAG = '0') b
+        where a.CASE_ID=b.CASE_ID and a.DC0004_QZJ_STATUS = 1
+    </update>
+</mapper>

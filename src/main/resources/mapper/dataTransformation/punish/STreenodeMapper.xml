@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.author.dao.STreenodeExMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.bdsoft.dataTransformation.punish.entity.STreeNode">
+        <id column="NODEID" property="nodeId"/>
+        <result column="NODENAME" property="nodeName"/>
+        <result column="NODECODE" property="nodeCode"/>
+        <result column="NODESHORT" property="nodeShort"/>
+        <result column="PARENTID" property="parentId"/>
+        <result column="LOGINNAME" property="loginName"/>
+        <result column="PASSWORD" property="password"/>
+        <result column="DESCRIPTION" property="description"/>
+        <result column="PORDER" property="porder"/>
+        <result column="ISUSED" property="isUsed"/>
+        <result column="LEVELVALUE" property="levelValue"/>
+        <result column="UNIT" property="unit"/>
+        <result column="NODETYPE" property="nodeType"/>
+        <result column="NODEIP" property="nodeIp"/>
+        <result column="PRIVATECLOUND" property="privateClound"/>
+        <result column="MAXGROUPNUM" property="maxgroupnum"/>
+        <result column="EFFECTIVETIME" property="effectiveTime"/>
+        <result column="FAILURETIME" property="failureTime"/>
+        <result column="CREATEUSER" property="createUser"/>
+        <result column="CREATETIME" property="createTime"/>
+        <result column="UPDATEUSER" property="updateUser"/>
+        <result column="UPDATETIME" property="updateTime"/>
+        <result column="DELETEUSER" property="deleteUser"/>
+        <result column="DELETETIME" property="deleteTime"/>
+        <result column="DELETEFLAG" property="deleteFlag"/>
+        <result column="ISINDEPENDEND" property="isIndependend"/>
+        <result column="ADMINDIVISIONCODE" property="admindivisioncode"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        NODEID, NODENAME, NODECODE, NODESHORT, PARENTID, LOGINNAME, PASSWORD, DESCRIPTION, PORDER, ISUSED, LEVELVALUE, UNIT, NODETYPE, NODEIP,MAXGROUPNUM, PRIVATECLOUND, EFFECTIVETIME, FAILURETIME, CREATEUSER, CREATETIME, UPDATEUSER, UPDATETIME, DELETEUSER, DELETETIME, DELETEFLAG, ISINDEPENDEND
+    </sql>
+</mapper>

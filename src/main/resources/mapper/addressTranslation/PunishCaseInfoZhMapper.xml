@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.addressTranslation.mapper.PunishCaseInfoZhMapper">
+
+    <select id="getPunishCaseInfoData" resultType="com.bdsoft.addressTranslation.entity.PunishCaseInfoZh">
+select
+        case_id as caseId,
+        address
+from
+        GXZFZD.PUNISH_CASE_INFO
+where
+        case_source='投诉案件'
+    and (IS_TRANSFORMATION !='1' or IS_TRANSFORMATION is null)
+    and address is not null
+   </select>
+</mapper>

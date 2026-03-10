@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.bigScreenExtract.common.mapper.DpCommonMapper2">
+
+    <!-- 删除PUNISH_CASE_INFO表重复数据 -->
+    <delete id="deletePunishCaseInfo">
+        DELETE
+        FROM PUNISH_CASE_INFO a
+        WHERE a.case_num IN (SELECT case_num FROM PUNISH_CASE_INFO GROUP BY case_num HAVING count(*) > 1)
+          AND rowid NOT IN (SELECT min(rowid) FROM PUNISH_CASE_INFO GROUP BY case_num HAVING count(*) > 1)
+    </delete>
+
+    <!-- 删除PUNISH_CASE_PARTY表重复数据 -->
+    <delete id="deletePunishCaseParty">
+        DELETE
+        FROM PUNISH_CASE_PARTY a
+        WHERE a.case_num IN (SELECT case_num FROM PUNISH_CASE_PARTY GROUP BY case_num HAVING count(*) > 1)
+          AND rowid NOT IN (SELECT min(rowid) FROM PUNISH_CASE_PARTY GROUP BY case_num HAVING count(*) > 1);
+    </delete>
+
+    <!--    &lt;!&ndash; 删除ZFJC_JCJBXX表重复数据 &ndash;&gt;-->
+    <!--    <delete id="deleteZfjcJcjbxx">-->
+    <!--        DELETE-->
+    <!--        FROM-->
+    <!--            AP_DEV_JTW_DATA_ANALYSIS.ZFJC_JCJBXX a-->
+    <!--        WHERE-->
+    <!--                a.case_id IN ( SELECT case_id FROM AP_DEV_JTW_DATA_ANALYSIS.ZFJC_JCJBXX GROUP BY case_id HAVING count(*)> 1 )-->
+    <!--          AND rowid NOT IN ( SELECT min( rowid ) FROM AP_DEV_JTW_DATA_ANALYSIS.ZFJC_JCJBXX GROUP BY case_id HAVING count(*)> 1 );-->
+    <!--    </delete>-->
+</mapper>

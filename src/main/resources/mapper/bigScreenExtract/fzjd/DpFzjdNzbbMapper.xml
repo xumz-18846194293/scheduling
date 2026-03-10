@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.bigScreenExtract.fzjd.mapper.DpFzjdNzbbMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.bigScreenExtract.fzjd.entity.DpFzjdNzbb">
+            <id property="id" column="ID" jdbcType="BIGINT"/>
+            <result property="alzfgwszb" column="ALZFGWSZB" jdbcType="DECIMAL"/>
+            <result property="alzfgwbzy" column="ALZFGWBZY" jdbcType="DECIMAL"/>
+            <result property="alzfgwbze" column="ALZFGWBZE" jdbcType="DECIMAL"/>
+            <result property="alzfgwbzs" column="ALZFGWBZS" jdbcType="DECIMAL"/>
+            <result property="agrycyzfl" column="AGRYCYZFL" jdbcType="DECIMAL"/>
+            <result property="agrybzy" column="AGRYBZY" jdbcType="DECIMAL"/>
+            <result property="agrybze" column="AGRYBZE" jdbcType="DECIMAL"/>
+            <result property="agrjzfl" column="AGRJZFL" jdbcType="DECIMAL"/>
+            <result property="agrjbzy" column="AGRJBZY" jdbcType="DECIMAL"/>
+            <result property="agrjbze" column="AGRJBZE" jdbcType="DECIMAL"/>
+            <result property="pxzzlsl" column="PXZZLSL" jdbcType="DECIMAL"/>
+            <result property="zfzgkstgl" column="ZFZGKSTGL" jdbcType="DECIMAL"/>
+            <result property="zfzgksbzy" column="ZFZGKSBZY" jdbcType="DECIMAL"/>
+            <result property="zfzgksbze" column="ZFZGKSBZE" jdbcType="DECIMAL"/>
+            <result property="zfzgksbzs" column="ZFZGKSBZS" jdbcType="DECIMAL"/>
+            <result property="zfkscj" column="ZFKSCJ" jdbcType="DECIMAL"/>
+            <result property="zfkszfzdbzy" column="ZFKSZFZDBZY" jdbcType="DECIMAL"/>
+            <result property="zfkszfzdbze" column="ZFKSZFZDBZE" jdbcType="DECIMAL"/>
+            <result property="zfksjtysbbzy" column="ZFKSJTYSBBZY" jdbcType="DECIMAL"/>
+            <result property="zfksjtysbbze" column="ZFKSJTYSBBZE" jdbcType="DECIMAL"/>
+            <result property="zfksszfbzy" column="ZFKSSZFBZY" jdbcType="DECIMAL"/>
+            <result property="zfksszfbze" column="ZFKSSZFBZE" jdbcType="DECIMAL"/>
+            <result property="zfkssjtwbzy" column="ZFKSSJTWBZY" jdbcType="DECIMAL"/>
+            <result property="zfkssjtwbze" column="ZFKSSJTWBZE" jdbcType="DECIMAL"/>
+            <result property="zfxwnrjcl" column="ZFXWNRJCL" jdbcType="DECIMAL"/>
+            <result property="wfxwbzy" column="WFXWBZY" jdbcType="DECIMAL"/>
+            <result property="wfxwbze" column="WFXWBZE" jdbcType="DECIMAL"/>
+            <result property="wfxwbzs" column="WFXWBZS" jdbcType="DECIMAL"/>
+            <result property="sxajxsysajl" column="SXAJXSYSAJL" jdbcType="DECIMAL"/>
+            <result property="sxysbzy" column="SXYSBZY" jdbcType="DECIMAL"/>
+            <result property="ajpccj" column="AJPCCJ" jdbcType="DECIMAL"/>
+            <result property="ajpczfzdbzy" column="AJPCZFZDBZY" jdbcType="DECIMAL"/>
+            <result property="ajpczfzdbze" column="AJPCZFZDBZE" jdbcType="DECIMAL"/>
+            <result property="ajpcjtysbbzy" column="AJPCJTYSBBZY" jdbcType="DECIMAL"/>
+            <result property="ajpcjtysbbze" column="AJPCJTYSBBZE" jdbcType="DECIMAL"/>
+            <result property="ajpcszfbzy" column="AJPCSZFBZY" jdbcType="DECIMAL"/>
+            <result property="ajpcszfbze" column="AJPCSZFBZE" jdbcType="DECIMAL"/>
+            <result property="ajpcsjtwbzy" column="AJPCSJTWBZY" jdbcType="DECIMAL"/>
+            <result property="ajpcsjtwbze" column="AJPCSJTWBZE" jdbcType="DECIMAL"/>
+            <result property="tzqk" column="TZQK" jdbcType="INTEGER"/>
+            <result property="fyqk" column="FYQK" jdbcType="INTEGER"/>
+            <result property="ssqk" column="SSQK" jdbcType="INTEGER"/>
+            <result property="cjsj" column="CJSJ" jdbcType="TIMESTAMP"/>
+            <result property="gxsj" column="GXSJ" jdbcType="TIMESTAMP"/>
+            <result property="nf" column="NF" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID,ALZFGWSZB,ALZFGWBZY,
+        ALZFGWBZE,ALZFGWBZS,AGRYCYZFL,
+        AGRYBZY,AGRYBZE,AGRJZFL,
+        AGRJBZY,AGRJBZE,PXZZLSL,
+        ZFZGKSTGL,ZFZGKSBZY,ZFZGKSBZE,
+        ZFZGKSBZS,ZFKSCJ,ZFKSZFZDBZY,
+        ZFKSZFZDBZE,ZFKSJTYSBBZY,ZFKSJTYSBBZE,
+        ZFKSSZFBZY,ZFKSSZFBZE,ZFKSSJTWBZY,
+        ZFKSSJTWBZE,ZFXWNRJCL,WFXWBZY,
+        WFXWBZE,WFXWBZS,SXAJXSYSAJL,
+        SXYSBZY,AJPCCJ,AJPCZFZDBZY,
+        AJPCZFZDBZE,AJPCJTYSBBZY,AJPCJTYSBBZE,
+        AJPCSZFBZY,AJPCSZFBZE,AJPCSJTWBZY,
+        AJPCSJTWBZE,TZQK,FYQK,
+        SSQK,CJSJ,GXSJ,
+        NF
+    </sql>
+    <select id="getDpFzjdNzbbData" resultType="com.bdsoft.bigScreenExtract.fzjd.entity.DpFzjdNzbb">
+        SELECT A.A类执法岗位设置比 AS alzfgwszb,B.A岗人员参与执法率 AS agrycyzfl,C.A岗人员人均执法量 AS agrjzfl
+             ,D.执法资格考试通过率 AS zfzgkstgl,F.违法行为纳入检查率 AS zfxwnrjcl,G.执法考试成绩 AS zfkscj,H.听证数量
+                           AS tzqk, 0 AS fyqk, 0 AS ssqk,#{year} as nf FROM
+
+            (SELECT CASE WHEN COUNT(*) = 0 THEN 0 ELSE ROUND((SUM(CASE WHEN JBXX.ZFZH IS NOT NULL THEN 1 END)*100+0.00)/COUNT(*),2) END AS A类执法岗位设置比,
+                    #{year} AS YEARS FROM ZFRYXGXXSJ.ZFRY_JBXX@LINKS JBXX WHERE JBXX.QYZT = '1' AND JBXX.RYLX = 0) A
+
+                LEFT JOIN
+
+            (select ROUND((
+        select sum(CYZFRYS) *100+ 0.00 from (
+                <include refid="com.bdsoft.bigScreenExtract.sy.mapper.DpSyNyzdzbbMapper.cyzfrys">
+                    <property name="ny" value="#{year}"/>
+                </include>
+        ))/(<include refid="count_Agrys"></include>),2) AS A岗人员参与执法率, #{year} AS YEARS
+            ) B ON A.YEARS = B.YEARS
+
+                LEFT JOIN
+
+            (SELECT ROUND(A.TOTLE/B.A岗人员数, 1) AS A岗人员人均执法量,#{year} AS YEARS FROM ( SELECT SUM(NUM) AS TOTLE FROM (SELECT COUNT(*) AS NUM,JBXX.SSJGID FROM
+            AP_DEV_JTW_DATA_ANALYSIS.ZFJC_JCBLRY PUN INNER JOIN AP_DEV_JTW_DATA_ANALYSIS.ZFJC_JCJBXX JCJB ON JCJB.CASE_ID = PUN.CASE_ID
+            INNER JOIN ZFRYXGXXSJ.ZFRY_JBXX@LINKS JBXX ON PUN.PERSON_EVIDENCE = JBXX.ZFZH WHERE (PUN.SYS_CODE = 'YDZHZFGLZXT' OR PUN.SYS_CODE = 'XCJCXT'
+            OR PUN.SYS_CODE = 'GDJTZFGLXT') AND PUN.CJSJ LIKE concat(#{year},'%')
+            AND JBXX.RYLX = 0 AND JBXX.ZFZH IS NOT NULL AND JBXX.QYZT = 1 GROUP BY JBXX.SSJGID) A LEFT JOIN
+            AP_DEV_JTW_DATA_ANALYSIS."s_treenode" B ON A.SSJGID = B.NODEID) A,(SELECT COUNT(*) AS A岗人员数 FROM ZFRYXGXXSJ.ZFRY_JBXX@LINKS JBXX WHERE JBXX.RYLX = 0 AND
+            JBXX.ZFZH IS NOT NULL AND JBXX.QYZT = 1) B) C ON A.YEARS = C.YEARS
+
+            LEFT JOIN
+
+            (SELECT CASE COUNT(*) WHEN 0 THEN NULL ELSE ROUND(SUM(CASE WHEN ZGKS.SFTG = 1 THEN 1 END)/COUNT(*),1) END  AS 执法资格考试通过率,#{year} AS YEARS
+             FROM ZFRYXGXXSJ.ZFRY_JBXX@LINKS JBXX INNER JOIN ZFRYXGXXSJ.ZFRY_ZFGZKS@LINKS ZGKS ON JBXX.SFZ = ZGKS.SFZH WHERE JBXX.QYZT = '1') D ON A.YEARS = D.YEARS
+
+                LEFT JOIN
+
+            (SELECT CASE A.相关职权数 WHEN 0 THEN 0 ELSE ROUND((A.相关职权数+0.0000)/B.行政处罚职权数*100,2)  END AS 违法行为纳入检查率,#{year} AS YEARS FROM
+           (SELECT COUNT(DISTINCT WFXW.WFXW_CODE) AS 相关职权数 FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO PUN LEFT JOIN AP_DEV_JTW_DATA_ANALYSIS.WFXW
+               WFXW ON PUN."wzxw" = WFXW.LBBM WHERE PUN."case_source_code" = 'JCAJ' AND PUN."check_start_time" LIKE CONCAT(#{year},'%')) AS A,
+           (SELECT COUNT(DISTINCT WFXW.WFXW_CODE) AS 行政处罚职权数 FROM AP_DEV_JTW_DATA_ANALYSIS.WFXW) AS B) F ON A.YEARS = F.YEARS
+
+                LEFT JOIN
+
+            (SELECT ROUND((SUM(KSXX.KSFS)+0.00)/COUNT(*),2) 执法考试成绩,#{year} AS YEARS FROM ZFRYXGXXSJ.ZFRY_JBXX@LINKS JBXX LEFT JOIN
+             ZFRYXGXXSJ.ZFRY_KSXX@LINKS KSXX ON JBXX.YHID = KSXX.YHID WHERE JBXX.SSJGID IN (SELECT DISTINCT "s_treenode".NODEID
+              FROM AP_DEV_JTW_DATA_ANALYSIS."s_treenode" WHERE "s_treenode".NODENAME LIKE '%支队' or "s_treenode".NODENAME LIKE '%执法队' ) AND KSXX.JSZT = 0
+              AND KSXX.KSJSSJ &lt; CONCAT(CONVERT(int,#{year})+1,'-01-01') AND KSXX.KSJSSJ &gt;= CONCAT(#{year},'-01-01')) G ON A.YEARS = G.YEARS
+
+                LEFT JOIN
+
+            (SELECT COUNT(*) AS 听证数量, #{year} AS YEARS FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO PUN WHERE PUN."hear_code" = '03'
+              AND PUN."cjsj" &lt; CONCAT(CONVERT(int,#{year})+1,'-01-01') AND PUN."cjsj" &gt;= CONCAT(#{year},'-01-01')) H ON A.YEARS = H.YEARS;
+    </select>
+
+
+    <select id="qzjBmxxbHandler" statementType="CALLABLE">
+        {CALL AP_DEV_JTW_DATA_ANALYSIS.QZJ_BMXXB_ZDID_HANDLER()}
+    </select>
+
+    <sql id="count_Agrys">
+        SELECT COUNT(*) AS A岗人员数 FROM ZFRYXGXXSJ.ZFRY_JBXX@LINKS JBXX WHERE JBXX.RYLX = 0 AND
+            JBXX.ZFZH IS NOT NULL AND JBXX.QYZT = 1
+    </sql>
+</mapper>

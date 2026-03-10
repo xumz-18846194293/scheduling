@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.bigScreenExtract.sy.mapper.DpSyNzbbMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.bigScreenExtract.sy.entity.DpSyNzbb">
+        <id property="id" column="ID" jdbcType="BIGINT"/>
+        <result property="tsjbl" column="TSJBL" jdbcType="INTEGER"/>
+        <result property="tsjbsll" column="TSJBSLL" jdbcType="INTEGER"/>
+        <result property="sjlxbm" column="SJLXBM" jdbcType="VARCHAR"/>
+        <result property="mc" column="MC" jdbcType="VARCHAR"/>
+        <result property="cjsj" column="CJSJ" jdbcType="TIMESTAMP"/>
+        <result property="gxsj" column="GXSJ" jdbcType="TIMESTAMP"/>
+        <result property="nf" column="NF" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID
+        ,TSJBL,TSJBSLL,
+        SJLXBM,MC,CJSJ,GXSJ,
+        NF
+    </sql>
+
+    <delete id="deleteSyNzd" parameterType="java.util.HashMap">
+        DELETE
+        FROM AP_DEV_JTW_DATA_ANALYSIS.DP_SY_NZBB
+        WHERE NF &gt;= #{startTime}
+          AND NF &lt;= #{endTime}
+    </delete>
+
+    <insert id="getSetSyNzd" parameterType="java.util.HashMap">
+        INSERT INTO DP_SY_NZBB
+            (TSJBL, TSJBSLL, TSJBXYL, SJLXBM, MC, NF, CJSJ, GXSJ)
+        SELECT DATA_PART.TSJBL,
+               DATA_PART.TSJBSLL,
+               DATA_PART.TSJBXYL,
+               DATA_PART.SJLXBM,
+               DATA_PART.MC,
+               DATE_ZD.NF,
+               NOW() AS CJSJ,
+               NOW() AS GXSJ
+        FROM (
+                 SELECT cast(YEAR as VARCHAR) as NF
+                 FROM AP_DEV_JTW_DATA_ANALYSIS.PT_BASE_CALENDAR
+                 WHERE cast(YEAR as VARCHAR) &gt;= #{startTime}
+                   AND cast(YEAR as VARCHAR) &lt;= #{endTime}
+                 GROUP BY cast(YEAR as VARCHAR)
+             ) DATE_ZD
+                 LEFT JOIN (SELECT
+                                LEFT (DJRQ, 4) AS NF,
+                                COUNT (*) AS TSJBL,
+                                SUM (CASE WHEN ZTBM IS NOT NULL AND ZTBM != 'TH' THEN 1 ELSE 0 END) AS TSJBSLL,
+                                SUM (CASE WHEN ZTBM IS NOT NULL AND ZTBM != 'TH' THEN 1 ELSE 0 END) AS TSJBXYL,
+                                'ALL' AS SJLXBM,
+                                '当年全部' as MC
+                            FROM
+                                ZFXW_TSDJ_ALL
+                            where LEFT (DJRQ
+                                , 4) &lt;= #{endTime}
+                              and LEFT (DJRQ
+                                , 4) &gt;= #{startTime}
+                            group by
+                                LEFT (DJRQ, 4)
+                            UNION
+                            SELECT
+                                LEFT (DJRQ, 4) AS NF,
+                                COUNT (*) AS TSJBL,
+                                SUM (CASE WHEN ZTBM IS NOT NULL AND ZTBM != 'TH' THEN 1 ELSE 0 END) AS TSJBSLL,
+                                SUM (CASE WHEN ZTBM IS NOT NULL AND ZTBM != 'TH' THEN 1 ELSE 0 END) AS TSJBXYL,
+                                'GZD' AS SJLXBM,
+                                ZDMC as MC
+                            FROM
+                                ZFXW_TSDJ_ALL
+                            where LEFT (DJRQ
+                                , 4) &lt;= #{endTime}
+                              and LEFT (DJRQ
+                                , 4) &gt;= #{startTime}
+                            group by
+                                LEFT (DJRQ, 4), ZDMC
+                            UNION
+                            SELECT
+                                LEFT (DJRQ, 4) AS NF,
+                                COUNT (*) AS TSJBL,
+                                SUM (CASE WHEN ZTBM IS NOT NULL AND ZTBM != 'TH' THEN 1 ELSE 0 END) AS TSJBSLL,
+                                SUM (CASE WHEN ZTBM IS NOT NULL AND ZTBM != 'TH' THEN 1 ELSE 0 END) AS TSJBXYL,
+                                'GHY' AS SJLXBM,
+                                HYLB as MC
+                            FROM
+                                ZFXW_TSDJ_ALL
+                            where LEFT (DJRQ
+                                , 4) &lt;= #{endTime}
+                              and LEFT (DJRQ
+                                , 4) &gt;= #{startTime}
+                            group by
+                                LEFT (DJRQ, 4), HYLB
+                            UNION
+                            SELECT
+                                LEFT (DJRQ, 4) AS NF,
+                                COUNT (*) AS TSJBL,
+                                SUM (CASE WHEN ZTBM IS NOT NULL AND ZTBM != 'TH' THEN 1 ELSE 0 END) AS TSJBSLL,
+                                SUM (CASE WHEN ZTBM IS NOT NULL AND ZTBM != 'TH' THEN 1 ELSE 0 END) AS TSJBXYL,
+                                'ZDQY' AS SJLXBM,
+                                SSZDQY as MC
+                            FROM
+                                ZFXW_TSDJ_ALL
+                            where LEFT (DJRQ
+                                , 4) &lt;= #{endTime}
+                              and LEFT (DJRQ
+                                , 4) &gt;= #{startTime}
+                              and SSZDQY is not null
+                              and SSZDQY != ''
+                            group by
+                                LEFT (DJRQ, 4), SSZDQY) DATA_PART ON DATE_ZD.NF = DATA_PART.NF
+    </insert>
+
+</mapper>

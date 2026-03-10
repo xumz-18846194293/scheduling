@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.dataToGxsjsj.mapper.ArchivePersonBaseMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.dataToGxsjsj.entity.ArchivePersonBase">
+        <result column="ID" property="id"/>
+        <result column="NAME" property="name"/>
+        <result column="GENDER" property="gender"/>
+        <result column="ETHNIC" property="ethnic"/>
+        <result column="AGE" property="age"/>
+        <result column="EDUCATION" property="education"/>
+        <result column="ENTERPRISE_CODE" property="enterpriseCode"/>
+        <result column="ENTERPRISE_NAME" property="enterpriseName"/>
+        <result column="PERSON_STATUS" property="personStatus"/>
+        <result column="INDUSTRY" property="industry"/>
+    </resultMap>
+
+    <!-- 巡游人员基础信息 -->
+    <insert id="pushXyPeopleBaseInfo">
+        INSERT INTO ARCHIVE_PERSON_BASE (AGE, EDUCATION, ENTERPRISE_CODE,
+                                         ENTERPRISE_NAME, ETHNIC, GENDER,
+                                         ID, NAME, PERSON_STATUS,
+                                         INDUSTRY)
+        SELECT NULL          AS AGE,
+               r.XUELI           AS EDUCATION,
+               Y.CREDIT_CODE AS ENTERPRISE_CODE,
+               Y.NAME        AS ENTERPRISE_NAME,
+               NATION        AS ETHNIC,
+               SEX           AS GENDER,
+               ID_CARD       AS ID,
+               R.NAME        AS NAME,
+               R.STATUS      AS PERSON_STATUS,
+               '巡游'        AS INDUSTRY
+        FROM GXJTW.AFAB02_TAXI_EMPLOYEE r
+                 LEFT JOIN GXJTW.AFAB06_TAXI_OWNER y
+                           ON r.basic_yehu_id = y.id
+    </insert>
+
+    <!-- 网约人员基础信息 -->
+    <insert id="pushWyPeopleBaseInfo">
+        INSERT INTO ARCHIVE_PERSON_BASE (AGE, EDUCATION, ENTERPRISE_CODE,
+                                         ENTERPRISE_NAME, ETHNIC, GENDER,
+                                         ID, NAME, PERSON_STATUS,
+                                         INDUSTRY)
+        SELECT NULL          AS AGE,
+               A.XUELI       AS EDUCATION,
+               B.CREDIT_CODE AS ENTERPRISE_CODE,
+               B.NAME        AS ENTERPRISE_NAME,
+               A.NATION      AS ETHNIC,
+               A.SEX         AS GENDER,
+               A.ID_CARD     AS ID,
+               A.NAME        AS NAME,
+               A.STATUS      AS PERSON_STATUS,
+               '网约'        AS INDUSTRY
+        FROM GXJTW.ONLINE_CAR_HAILING_PEOPLE A
+                 LEFT JOIN GXJTW.ONLINE_CAR_HAILING_ENTERPRISE B
+                           ON A.Basic_wycplat_id = B.id
+    </insert>
+
+    <!-- 驾培人员基础信息 -->
+    <insert id="pushJpPeopleBaseInfo">
+        INSERT INTO ARCHIVE_PERSON_BASE (AGE, EDUCATION, ENTERPRISE_CODE,
+                                         ENTERPRISE_NAME, ETHNIC, GENDER,
+                                         ID, NAME, PERSON_STATUS,
+                                         INDUSTRY)
+        SELECT NULL          AS AGE,
+               A.XUELI       AS EDUCATION,
+               B.CREDIT_CODE AS ENTERPRISE_CODE,
+               B.NAME        AS ENTERPRISE_NAME,
+               NULL          AS ETHNIC,
+               A.SEX         AS GENDER,
+               A.ID_CARD     AS ID,
+               A.NAME        AS NAME,
+               A.STATUS      AS PERSON_STATUS,
+               '驾培'        AS INDUSTRY
+        FROM GXJTW.BFAA03_DRVN_TRAINN_COACH A
+                 LEFT JOIN GXJTW.BFAA06_DRVN_TRAINN_YEHU B
+                           ON A.YEHU_ID = B.id
+    </insert>
+
+    <!-- 客运人员基础信息 -->
+    <insert id="pushKyPeopleBaseInfo">
+        INSERT INTO ARCHIVE_PERSON_BASE (AGE, EDUCATION, ENTERPRISE_CODE,
+                                         ENTERPRISE_NAME, ETHNIC, GENDER,
+                                         ID, NAME, PERSON_STATUS,
+                                         INDUSTRY)
+        SELECT NULL          AS AGE,
+               a.EDUCATION          AS EDUCATION,
+               B.CREDIT_CODE AS ENTERPRISE_CODE,
+               B.NAME        AS ENTERPRISE_NAME,
+               a.NATION          AS ETHNIC,
+               A.GENDER      AS GENDER,
+               A.ID_CODE     AS ID,
+               A.NAME        AS NAME,
+               A.STATUS      AS PERSON_STATUS,
+               '客运'        AS INDUSTRY
+        FROM GXJTW.KAAD01_BASE_EMPLOYEE A
+                 LEFT JOIN GXJTW.KAAD21_PASSENGER_YEHU B
+                           ON A.YEHU_ID = B.id
+    </insert>
+
+    <!-- 货运人员基础信息 -->
+    <insert id="pushHyPeopleBaseInfo">
+        INSERT INTO ARCHIVE_PERSON_BASE (AGE, EDUCATION, ENTERPRISE_CODE,
+                                         ENTERPRISE_NAME, ETHNIC, GENDER,
+                                         ID, NAME, PERSON_STATUS,
+                                         INDUSTRY)
+        SELECT NULL          AS AGE,
+               A.EDUCATION   AS EDUCATION,
+               B.CREDIT_CODE AS ENTERPRISE_CODE,
+               B.NAME        AS ENTERPRISE_NAME,
+               A.NATION      AS ETHNIC,
+               A.GENDER      AS GENDER,
+               A.ID_CODE     AS ID,
+               A.NAME        AS NAME,
+               A.STATUS      AS PERSON_STATUS,
+               '货运'        AS INDUSTRY
+        FROM GXJTW.KAAD01_BASE_EMPLOYEE A
+                 LEFT JOIN GXJTW.KAAD11_FREIGHT_YEHU B
+                           ON A.YEHU_ID = B.id
+    </insert>
+
+    <!-- 更新货运人员信息 -->
+    <update id="updateHyPeopleInfo">
+        UPDATE ARCHIVE_PERSON_BASE a
+        SET a.name = d.name_emp
+            FROM
+        (SELECT A.NAME AS NAME_EMP, B.NAME
+         FROM GXJTW.KAAD01_BASE_EMPLOYEE A
+                  LEFT JOIN GXJTW.KAAD11_FREIGHT_YEHU B
+                            ON A.YEHU_ID = B.ID)
+        d
+        WHERE a.name = d.name
+    </update>
+</mapper>

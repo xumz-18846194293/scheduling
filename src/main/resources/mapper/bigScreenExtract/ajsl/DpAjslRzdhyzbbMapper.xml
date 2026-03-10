@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.bigScreenExtract.ajsl.mapper.DpAjslRzdhyzbbMapper">
+
+    <delete id="deleteAjslRzdhyzbb" parameterType="java.util.HashMap">
+        DELETE
+        FROM AP_DEV_JTW_DATA_ANALYSIS.DP_AJSL_RZDHYZBB
+        WHERE NYR &gt;= #{startTime}
+          AND NYR &lt;= #{endTime}
+    </delete>
+
+    <insert id="getsetAjslRzdhyzbb" parameterType="java.util.HashMap">
+
+        INSERT
+        INTO DP_AJSL_RZDHYZBB
+        (NYR,
+         ZDID,
+         ZD,
+         XSNRBH,
+         XSNR,
+         CJSJ,
+         GXSJ,
+         ZL,
+         YZHYL,
+         XYCJYL,
+         WYCJYL,
+         LYCJYL,
+         HYJHYZJYL,
+         HXWXPJYL,
+         KYJKYZJYL,
+         QXL,
+         JSYPXL,
+         SLYSL,
+         ZLHYL,
+         TCGLL,
+         FJDCGLL,
+         FFJYJSYPXL,
+         FFJYHXWXPL,
+         FFJYKYJKYZL,
+         FFJYXYCL,
+         FFJYLYCL,
+         FFJYQXL,
+         FFJYSLYSL,
+         FFJYZLL,
+         FFJYWYCL,
+         FFJYHYL,
+         LZHYL,
+         CXYSL,
+         DLYHYFWL,
+         GLCQWHL,
+         GDHYL,
+         GZHIJL,
+         GBJL,
+         GXJL,
+         GAJL,
+         GZHANJL,
+         GDQTL,
+         GJHYL,
+         CZL,
+         XLZDL,
+         CLL,
+         ZJHYL,
+         CSDLL,
+         GLL,
+         GDYHL)
+        select TO_CHAR(DATE_ZD.NYR, 'YYYY-MM-DD'),
+               DATE_ZD.ZDID,
+               DATE_ZD.ZDMC,
+               DATE_ZD.XSNRBH,
+               DATE_ZD.XSNR,
+               NOW() AS CJSJ,
+               NOW() AS GXSJ,
+               ZL,
+               YZ,
+               YZ_XYC_NUM,
+               YZ_WYC_NUM,
+               YZ_LYC_NUM,
+               YZ_HY_NUM,
+               YZ_WX_NUM,
+               YZ_KY_NUM,
+               YZ_QX_NUM,
+               YZ_JP_NUM,
+               YZ_HSL_NUM,
+               YZ_ZL_NUM,
+               YZ_TCGLL_NUM,
+               YZ_ZX_NUM,
+               YZ_FJP_NUM,
+               YZ_FWX_NUM,
+               YZ_FKYC_NUM,
+               YZ_FXYC_NUM,
+               YZ_FLYC_NUM,
+               YZ_FQX_NUM,
+               YZ_FSL_NUM,
+               YZ_FZL_NUM,
+               YZ_FWYC_NUM,
+               YZ_FHY_NUM,
+               LZ,
+               LZ_CXYS_NUM,
+               LZ_DLYHYFW_NUM,
+               LZ_GLCQWH_NUM,
+               GD,
+               GD_GZHIJL_NUM,
+               GD_GBJL_NUM,
+               GD_GXJL_NUM,
+               GD_GAJL_NUM,
+               GD_GZHANJL_NUM,
+               GD_GDQTL_NUM,
+               GJ,
+               GJ_CZL_NUM,
+               GJ_XLZDL_NUM,
+               GJ_CLL_NUM,
+               ZJ,
+               ZJ_CSDLL_NUM,
+               ZJ_GLL_NUM,
+               ZJ_GDYHL_NUM
+        FROM (
+                 select NYR      as NYR,
+                        NODEID   AS ZDID,
+                        NODENAME AS ZDMC,
+                        XSNRBH   AS XSNRBH,
+                        XSNR     AS XSNR
+                 from (
+                          SELECT TO_CHAR(DATE_DAY, 'YYYYMMDD') as NYR
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.PT_BASE_CALENDAR
+                          WHERE TO_CHAR(DATE_DAY, 'YYYYMMDD') &gt;= #{startTime}
+                            AND TO_CHAR(DATE_DAY, 'YYYYMMDD') &lt;= #{endTime}
+                      ),
+                      (
+                          select NODEID,
+                                 NODENAME
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.s_treenode
+                          WHERE DESCRIPTION IS NOT NULL
+                          GROUP BY NODEID,
+                                   NODENAME
+                          union
+
+                          select '1' as NODEID, '没有支队' as NODENAME
+                          union
+
+                          select '119' as NODEID, '执法总队' as NODENAME
+                          union
+
+                          select '124' as NODEID, '案件审理处' as NODENAME
+                      ),
+                      (SELECT XSNRBH AS XSNRBH, XSNR AS XSNR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.DP_XSNR_XSNRBH
+                       WHERE TYPE = 'DP_AJSL_RZDHYZBB')
+                 ORDER BY NYR, XSNRBH,
+                          NODEID
+             ) DATE_ZD
+                 LEFT JOIN
+             (
+                 SELECT count(*)                                                                as ZL,
+                        NVL(SUM(case when industry_code = 'LZ' THEN 1 ELSE 0 END), 0)           AS LZ,
+                        NVL(SUM(case when industry_code = 'YZ' THEN 1 ELSE 0 END), 0)           AS YZ,
+                        NVL(SUM(case when industry_code = 'GD' THEN 1 ELSE 0 END), 0)           AS GD,
+                        NVL(SUM(case when industry_code = 'GJ' THEN 1 ELSE 0 END), 0)           AS GJ,
+                        NVL(SUM(case when industry_code = 'ZJ' THEN 1 ELSE 0 END), 0)           AS ZJ,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'HXY' THEN 1 ELSE 0 END), 0)     AS YZ_XYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FXY' THEN 1 ELSE 0 END), 0)     AS YZ_FXYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HWY' THEN 1 ELSE 0 END), 0)     AS YZ_WYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FWY' THEN 1 ELSE 0 END), 0)     AS YZ_FWYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HLY' THEN 1 ELSE 0 END), 0)     AS YZ_LYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FLY' THEN 1 ELSE 0 END), 0)     AS YZ_FLYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HKY' THEN 1 ELSE 0 END), 0)     AS YZ_KY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FKY' THEN 1 ELSE 0 END), 0)     AS YZ_FKYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HHY' THEN 1 ELSE 0 END), 0)     AS YZ_HY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FHY' THEN 1 ELSE 0 END), 0)     AS YZ_FHY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HWX' THEN 1 ELSE 0 END), 0)     AS YZ_WX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FWX' THEN 1 ELSE 0 END), 0)     AS YZ_FWX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HQX' THEN 1 ELSE 0 END), 0)     AS YZ_QX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FQX' THEN 1 ELSE 0 END), 0)     AS YZ_FQX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HZL' THEN 1 ELSE 0 END), 0)     AS YZ_ZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FZL' THEN 1 ELSE 0 END), 0)     AS YZ_FZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HZX' THEN 1 ELSE 0 END), 0)     AS YZ_ZX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HJP' THEN 1 ELSE 0 END), 0)     AS YZ_JP_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FJP' THEN 1 ELSE 0 END), 0)     AS YZ_FJP_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HSL' THEN 1 ELSE 0 END), 0)     AS YZ_HSL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FSL' THEN 1 ELSE 0 END), 0)     AS YZ_FSL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HTC' THEN 1 ELSE 0 END), 0)     AS YZ_TCGLL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CXYS' THEN 1 ELSE 0 END), 0)    AS LZ_CXYS_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'DLYHYFW' THEN 1 ELSE 0 END), 0) AS LZ_DLYHYFW_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GLCQWH' THEN 1 ELSE 0 END), 0)  AS LZ_GLCQWH_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = '01' THEN 1 ELSE 0 END), 0)      AS GD_GZHIJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '02' THEN 1 ELSE 0 END), 0)      AS GD_GBJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '05' THEN 1 ELSE 0 END), 0)      AS GD_GXJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '04' THEN 1 ELSE 0 END), 0)      AS GD_GAJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '03' THEN 1 ELSE 0 END), 0)      AS GD_GZHANJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '99' THEN 1 ELSE 0 END), 0)      AS GD_GDQTL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CZ' THEN 1 ELSE 0 END), 0)      AS GJ_CZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'XLZD' THEN 1 ELSE 0 END), 0)    AS GJ_XLZDL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'CL' THEN 1 ELSE 0 END), 0)      AS GJ_CLL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CSDL' THEN 1 ELSE 0 END), 0)    AS ZJ_CSDLL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GL' THEN 1 ELSE 0 END), 0)      AS ZJ_GLL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GDYH' THEN 1 ELSE 0 END), 0)    AS ZJ_GDYHL_NUM,
+                        NYR,
+                        enforce_organ_id                                                        as ZDID,
+                        enforce_organ_name                                                      as ZD,
+                        ('JYAJ')                                                                AS XSNRBH,
+                        ('简易案件')                                                                AS XSNR
+                 FROM (SELECT *,
+                              substring(register_time, 0, 8) as NYR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                       WHERE substring(register_time, 0, 8) &gt;= #{startTime}
+                         AND substring(register_time, 0, 8) &lt;= #{endTime}
+                         AND case_type_code = 'SIMPLE_FLOW'
+                      )
+                 GROUP BY NYR, enforce_organ_id, enforce_organ_name
+                 UNION
+
+                 SELECT count(*)                                                                as ZL,
+                        NVL(SUM(case when industry_code = 'LZ' THEN 1 ELSE 0 END), 0)           AS LZ,
+                        NVL(SUM(case when industry_code = 'YZ' THEN 1 ELSE 0 END), 0)           AS YZ,
+                        NVL(SUM(case when industry_code = 'GD' THEN 1 ELSE 0 END), 0)           AS GD,
+                        NVL(SUM(case when industry_code = 'GJ' THEN 1 ELSE 0 END), 0)           AS GJ,
+                        NVL(SUM(case when industry_code = 'ZJ' THEN 1 ELSE 0 END), 0)           AS ZJ,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HXY' THEN 1 ELSE 0 END), 0)     AS YZ_XYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FXY' THEN 1 ELSE 0 END), 0)     AS YZ_FXYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HWY' THEN 1 ELSE 0 END), 0)     AS YZ_WYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FWY' THEN 1 ELSE 0 END), 0)     AS YZ_FWYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HLY' THEN 1 ELSE 0 END), 0)     AS YZ_LYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FLY' THEN 1 ELSE 0 END), 0)     AS YZ_FLYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HKY' THEN 1 ELSE 0 END), 0)     AS YZ_KY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FKY' THEN 1 ELSE 0 END), 0)     AS YZ_FKYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HHY' THEN 1 ELSE 0 END), 0)     AS YZ_HY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FHY' THEN 1 ELSE 0 END), 0)     AS YZ_FHY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HWX' THEN 1 ELSE 0 END), 0)     AS YZ_WX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FWX' THEN 1 ELSE 0 END), 0)     AS YZ_FWX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HQX' THEN 1 ELSE 0 END), 0)     AS YZ_QX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FQX' THEN 1 ELSE 0 END), 0)     AS YZ_FQX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HZL' THEN 1 ELSE 0 END), 0)     AS YZ_ZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FZL' THEN 1 ELSE 0 END), 0)     AS YZ_FZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HZX' THEN 1 ELSE 0 END), 0)     AS YZ_ZX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HJP' THEN 1 ELSE 0 END), 0)     AS YZ_JP_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FJP' THEN 1 ELSE 0 END), 0)     AS YZ_FJP_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HSL' THEN 1 ELSE 0 END), 0)     AS YZ_HSL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FSL' THEN 1 ELSE 0 END), 0)     AS YZ_FSL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HTC' THEN 1 ELSE 0 END), 0)     AS YZ_TCGLL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CXYS' THEN 1 ELSE 0 END), 0)    AS LZ_CXYS_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'DLYHYFW' THEN 1 ELSE 0 END), 0) AS LZ_DLYHYFW_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GLCQWH' THEN 1 ELSE 0 END), 0)  AS LZ_GLCQWH_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = '01' THEN 1 ELSE 0 END), 0)      AS GD_GZHIJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '02' THEN 1 ELSE 0 END), 0)      AS GD_GBJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '05' THEN 1 ELSE 0 END), 0)      AS GD_GXJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '04' THEN 1 ELSE 0 END), 0)      AS GD_GAJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '03' THEN 1 ELSE 0 END), 0)      AS GD_GZHANJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '99' THEN 1 ELSE 0 END), 0)      AS GD_GDQTL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CZ' THEN 1 ELSE 0 END), 0)      AS GJ_CZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'XLZD' THEN 1 ELSE 0 END), 0)    AS GJ_XLZDL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'CL' THEN 1 ELSE 0 END), 0)      AS GJ_CLL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CSDL' THEN 1 ELSE 0 END), 0)    AS ZJ_CSDLL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GL' THEN 1 ELSE 0 END), 0)      AS ZJ_GLL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GDYH' THEN 1 ELSE 0 END), 0)    AS ZJ_GDYHL_NUM,
+                        NYR,
+                        enforce_organ_id                                                        as ZDID,
+                        enforce_organ_name                                                      as ZD,
+                        ('PTAJ')                                                                AS XSNRBH,
+                        ('普通案件')                                                                AS XSNR
+                 FROM (SELECT *,
+                              substring(register_time, 0, 8) as NYR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                       WHERE substring(register_time, 0, 8) &gt;= #{startTime}
+                         AND substring(register_time, 0, 8) &lt;= #{endTime}
+                         AND case_type_code = 'GENERAL_FLOW'
+                      )
+                 GROUP BY NYR, enforce_organ_id, enforce_organ_name
+                 UNION
+
+                 SELECT count(*)                                                                as ZL,
+                        NVL(SUM(case when industry_code = 'LZ' THEN 1 ELSE 0 END), 0)           AS LZ,
+                        NVL(SUM(case when industry_code = 'YZ' THEN 1 ELSE 0 END), 0)           AS YZ,
+                        NVL(SUM(case when industry_code = 'GD' THEN 1 ELSE 0 END), 0)           AS GD,
+                        NVL(SUM(case when industry_code = 'GJ' THEN 1 ELSE 0 END), 0)           AS GJ,
+                        NVL(SUM(case when industry_code = 'ZJ' THEN 1 ELSE 0 END), 0)           AS ZJ,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'HXY' THEN 1 ELSE 0 END), 0)     AS YZ_XYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FXY' THEN 1 ELSE 0 END), 0)     AS YZ_FXYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HWY' THEN 1 ELSE 0 END), 0)     AS YZ_WYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FWY' THEN 1 ELSE 0 END), 0)     AS YZ_FWYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HLY' THEN 1 ELSE 0 END), 0)     AS YZ_LYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FLY' THEN 1 ELSE 0 END), 0)     AS YZ_FLYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HKY' THEN 1 ELSE 0 END), 0)     AS YZ_KY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FKY' THEN 1 ELSE 0 END), 0)     AS YZ_FKYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HHY' THEN 1 ELSE 0 END), 0)     AS YZ_HY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FHY' THEN 1 ELSE 0 END), 0)     AS YZ_FHY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HWX' THEN 1 ELSE 0 END), 0)     AS YZ_WX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FWX' THEN 1 ELSE 0 END), 0)     AS YZ_FWX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HQX' THEN 1 ELSE 0 END), 0)     AS YZ_QX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FQX' THEN 1 ELSE 0 END), 0)     AS YZ_FQX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HZL' THEN 1 ELSE 0 END), 0)     AS YZ_ZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FZL' THEN 1 ELSE 0 END), 0)     AS YZ_FZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HZX' THEN 1 ELSE 0 END), 0)     AS YZ_ZX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HJP' THEN 1 ELSE 0 END), 0)     AS YZ_JP_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FJP' THEN 1 ELSE 0 END), 0)     AS YZ_FJP_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HSL' THEN 1 ELSE 0 END), 0)     AS YZ_HSL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FSL' THEN 1 ELSE 0 END), 0)     AS YZ_FSL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HTC' THEN 1 ELSE 0 END), 0)     AS YZ_TCGLL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CXYS' THEN 1 ELSE 0 END), 0)    AS LZ_CXYS_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'DLYHYFW' THEN 1 ELSE 0 END), 0) AS LZ_DLYHYFW_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GLCQWH' THEN 1 ELSE 0 END), 0)  AS LZ_GLCQWH_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = '01' THEN 1 ELSE 0 END), 0)      AS GD_GZHIJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '02' THEN 1 ELSE 0 END), 0)      AS GD_GBJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '05' THEN 1 ELSE 0 END), 0)      AS GD_GXJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '04' THEN 1 ELSE 0 END), 0)      AS GD_GAJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '03' THEN 1 ELSE 0 END), 0)      AS GD_GZHANJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '99' THEN 1 ELSE 0 END), 0)      AS GD_GDQTL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CZ' THEN 1 ELSE 0 END), 0)      AS GJ_CZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'XLZD' THEN 1 ELSE 0 END), 0)    AS GJ_XLZDL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'CL' THEN 1 ELSE 0 END), 0)      AS GJ_CLL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CSDL' THEN 1 ELSE 0 END), 0)    AS ZJ_CSDLL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GL' THEN 1 ELSE 0 END), 0)      AS ZJ_GLL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GDYH' THEN 1 ELSE 0 END), 0)    AS ZJ_GDYHL_NUM,
+                        NYR,
+                        enforce_organ_id                                                        as ZDID,
+                        enforce_organ_name                                                      as ZD,
+                        ('BYLA')                                                                AS XSNRBH,
+                        ('不予立案')                                                                AS XSNR
+                 FROM (SELECT *,
+                              substring(register_time, 0, 8) as NYR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                       WHERE substring(register_time, 0, 8) &gt;= #{startTime}
+                         AND substring(register_time, 0, 8) &lt;= #{endTime}
+                         AND case_result_code LIKE '%BYLA%'
+                      )
+                 GROUP BY NYR, enforce_organ_id, enforce_organ_name
+                 UNION
+
+                 SELECT count(case_id)                                                          as ZL,
+                        NVL(SUM(case when industry_code = 'LZ' THEN 1 ELSE 0 END), 0)           AS LZ,
+                        NVL(SUM(case when industry_code = 'YZ' THEN 1 ELSE 0 END), 0)           AS YZ,
+                        NVL(SUM(case when industry_code = 'GD' THEN 1 ELSE 0 END), 0)           AS GD,
+                        NVL(SUM(case when industry_code = 'GJ' THEN 1 ELSE 0 END), 0)           AS GJ,
+                        NVL(SUM(case when industry_code = 'ZJ' THEN 1 ELSE 0 END), 0)           AS ZJ,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'HXY' THEN 1 ELSE 0 END), 0)     AS YZ_XYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FXY' THEN 1 ELSE 0 END), 0)     AS YZ_FXYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HWY' THEN 1 ELSE 0 END), 0)     AS YZ_WYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FWY' THEN 1 ELSE 0 END), 0)     AS YZ_FWYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HLY' THEN 1 ELSE 0 END), 0)     AS YZ_LYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FLY' THEN 1 ELSE 0 END), 0)     AS YZ_FLYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HKY' THEN 1 ELSE 0 END), 0)     AS YZ_KY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FKY' THEN 1 ELSE 0 END), 0)     AS YZ_FKYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HHY' THEN 1 ELSE 0 END), 0)     AS YZ_HY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FHY' THEN 1 ELSE 0 END), 0)     AS YZ_FHY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HWX' THEN 1 ELSE 0 END), 0)     AS YZ_WX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FWX' THEN 1 ELSE 0 END), 0)     AS YZ_FWX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HQX' THEN 1 ELSE 0 END), 0)     AS YZ_QX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FQX' THEN 1 ELSE 0 END), 0)     AS YZ_FQX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HZL' THEN 1 ELSE 0 END), 0)     AS YZ_ZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FZL' THEN 1 ELSE 0 END), 0)     AS YZ_FZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HZX' THEN 1 ELSE 0 END), 0)     AS YZ_ZX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HJP' THEN 1 ELSE 0 END), 0)     AS YZ_JP_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FJP' THEN 1 ELSE 0 END), 0)     AS YZ_FJP_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HSL' THEN 1 ELSE 0 END), 0)     AS YZ_HSL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FSL' THEN 1 ELSE 0 END), 0)     AS YZ_FSL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HTC' THEN 1 ELSE 0 END), 0)     AS YZ_TCGLL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CXYS' THEN 1 ELSE 0 END), 0)    AS LZ_CXYS_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'DLYHYFW' THEN 1 ELSE 0 END), 0) AS LZ_DLYHYFW_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GLCQWH' THEN 1 ELSE 0 END), 0)  AS LZ_GLCQWH_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = '01' THEN 1 ELSE 0 END), 0)      AS GD_GZHIJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '02' THEN 1 ELSE 0 END), 0)      AS GD_GBJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '05' THEN 1 ELSE 0 END), 0)      AS GD_GXJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '04' THEN 1 ELSE 0 END), 0)      AS GD_GAJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '03' THEN 1 ELSE 0 END), 0)      AS GD_GZHANJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '99' THEN 1 ELSE 0 END), 0)      AS GD_GDQTL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CZ' THEN 1 ELSE 0 END), 0)      AS GJ_CZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'XLZD' THEN 1 ELSE 0 END), 0)    AS GJ_XLZDL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'CL' THEN 1 ELSE 0 END), 0)      AS GJ_CLL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CSDL' THEN 1 ELSE 0 END), 0)    AS ZJ_CSDLL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GL' THEN 1 ELSE 0 END), 0)      AS ZJ_GLL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GDYH' THEN 1 ELSE 0 END), 0)    AS ZJ_GDYHL_NUM,
+                        NYR,
+                        enforce_organ_id                                                        as ZDID,
+                        enforce_organ_name                                                      as ZD,
+                        ('CXAJ')                                                                AS XSNRBH,
+                        ('撤销案件')                                                                AS XSNR
+                 FROM (SELECT *,
+                              substring(register_time, 0, 8) as NYR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                       WHERE substring(register_time, 0, 8) &gt;= #{startTime}
+                         AND substring(register_time, 0, 8) &lt;= #{endTime}
+                         AND case_result_code LIKE '%XA%'
+                      )
+                 GROUP BY NYR, enforce_organ_id, enforce_organ_name
+                 UNION
+
+                 SELECT count(case_id)                                                          as ZL,
+                        NVL(SUM(case when industry_code = 'LZ' THEN 1 ELSE 0 END), 0)           AS LZ,
+                        NVL(SUM(case when industry_code = 'YZ' THEN 1 ELSE 0 END), 0)           AS YZ,
+                        NVL(SUM(case when industry_code = 'GD' THEN 1 ELSE 0 END), 0)           AS GD,
+                        NVL(SUM(case when industry_code = 'GJ' THEN 1 ELSE 0 END), 0)           AS GJ,
+                        NVL(SUM(case when industry_code = 'ZJ' THEN 1 ELSE 0 END), 0)           AS ZJ,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'HXY' THEN 1 ELSE 0 END), 0)     AS YZ_XYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FXY' THEN 1 ELSE 0 END), 0)     AS YZ_FXYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HWY' THEN 1 ELSE 0 END), 0)     AS YZ_WYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FWY' THEN 1 ELSE 0 END), 0)     AS YZ_FWYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HLY' THEN 1 ELSE 0 END), 0)     AS YZ_LYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FLY' THEN 1 ELSE 0 END), 0)     AS YZ_FLYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HKY' THEN 1 ELSE 0 END), 0)     AS YZ_KY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FKY' THEN 1 ELSE 0 END), 0)     AS YZ_FKYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HHY' THEN 1 ELSE 0 END), 0)     AS YZ_HY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FHY' THEN 1 ELSE 0 END), 0)     AS YZ_FHY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HWX' THEN 1 ELSE 0 END), 0)     AS YZ_WX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FWX' THEN 1 ELSE 0 END), 0)     AS YZ_FWX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HQX' THEN 1 ELSE 0 END), 0)     AS YZ_QX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FQX' THEN 1 ELSE 0 END), 0)     AS YZ_FQX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HZL' THEN 1 ELSE 0 END), 0)     AS YZ_ZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FZL' THEN 1 ELSE 0 END), 0)     AS YZ_FZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HZX' THEN 1 ELSE 0 END), 0)     AS YZ_ZX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HJP' THEN 1 ELSE 0 END), 0)     AS YZ_JP_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FJP' THEN 1 ELSE 0 END), 0)     AS YZ_FJP_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HSL' THEN 1 ELSE 0 END), 0)     AS YZ_HSL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FSL' THEN 1 ELSE 0 END), 0)     AS YZ_FSL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HTC' THEN 1 ELSE 0 END), 0)     AS YZ_TCGLL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CXYS' THEN 1 ELSE 0 END), 0)    AS LZ_CXYS_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'DLYHYFW' THEN 1 ELSE 0 END), 0) AS LZ_DLYHYFW_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GLCQWH' THEN 1 ELSE 0 END), 0)  AS LZ_GLCQWH_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = '01' THEN 1 ELSE 0 END), 0)      AS GD_GZHIJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '02' THEN 1 ELSE 0 END), 0)      AS GD_GBJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '05' THEN 1 ELSE 0 END), 0)      AS GD_GXJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '04' THEN 1 ELSE 0 END), 0)      AS GD_GAJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '03' THEN 1 ELSE 0 END), 0)      AS GD_GZHANJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '99' THEN 1 ELSE 0 END), 0)      AS GD_GDQTL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CZ' THEN 1 ELSE 0 END), 0)      AS GJ_CZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'XLZD' THEN 1 ELSE 0 END), 0)    AS GJ_XLZDL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'CL' THEN 1 ELSE 0 END), 0)      AS GJ_CLL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CSDL' THEN 1 ELSE 0 END), 0)    AS ZJ_CSDLL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GL' THEN 1 ELSE 0 END), 0)      AS ZJ_GLL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GDYH' THEN 1 ELSE 0 END), 0)    AS ZJ_GDYHL_NUM,
+                        NYR,
+                        enforce_organ_id                                                        as ZDID,
+                        enforce_organ_name                                                      as ZD,
+                        ('ZZDCAJ')                                                              AS XSNRBH,
+                        ('终止调查案件')                                                              AS XSNR
+                 FROM (SELECT *,
+                              substring(register_time, 0, 8) as NYR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                       WHERE substring(register_time, 0, 8) &gt;= #{startTime}
+                         AND substring(register_time, 0, 8) &lt;= #{endTime}
+                         AND case_result_code LIKE '%YS%'
+                      )
+                 GROUP BY NYR, enforce_organ_id, enforce_organ_name
+                 UNION
+
+                 SELECT count(case_id)                                                          as ZL,
+                        NVL(SUM(case when industry_code = 'LZ' THEN 1 ELSE 0 END), 0)           AS LZ,
+                        NVL(SUM(case when industry_code = 'YZ' THEN 1 ELSE 0 END), 0)           AS YZ,
+                        NVL(SUM(case when industry_code = 'GD' THEN 1 ELSE 0 END), 0)           AS GD,
+                        NVL(SUM(case when industry_code = 'GJ' THEN 1 ELSE 0 END), 0)           AS GJ,
+                        NVL(SUM(case when industry_code = 'ZJ' THEN 1 ELSE 0 END), 0)           AS ZJ,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'HXY' THEN 1 ELSE 0 END), 0)     AS YZ_XYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FXY' THEN 1 ELSE 0 END), 0)     AS YZ_FXYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HWY' THEN 1 ELSE 0 END), 0)     AS YZ_WYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FWY' THEN 1 ELSE 0 END), 0)     AS YZ_FWYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HLY' THEN 1 ELSE 0 END), 0)     AS YZ_LYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FLY' THEN 1 ELSE 0 END), 0)     AS YZ_FLYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HKY' THEN 1 ELSE 0 END), 0)     AS YZ_KY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FKY' THEN 1 ELSE 0 END), 0)     AS YZ_FKYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HHY' THEN 1 ELSE 0 END), 0)     AS YZ_HY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FHY' THEN 1 ELSE 0 END), 0)     AS YZ_FHY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HWX' THEN 1 ELSE 0 END), 0)     AS YZ_WX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FWX' THEN 1 ELSE 0 END), 0)     AS YZ_FWX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HQX' THEN 1 ELSE 0 END), 0)     AS YZ_QX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FQX' THEN 1 ELSE 0 END), 0)     AS YZ_FQX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HZL' THEN 1 ELSE 0 END), 0)     AS YZ_ZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FZL' THEN 1 ELSE 0 END), 0)     AS YZ_FZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HZX' THEN 1 ELSE 0 END), 0)     AS YZ_ZX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HJP' THEN 1 ELSE 0 END), 0)     AS YZ_JP_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FJP' THEN 1 ELSE 0 END), 0)     AS YZ_FJP_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HSL' THEN 1 ELSE 0 END), 0)     AS YZ_HSL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FSL' THEN 1 ELSE 0 END), 0)     AS YZ_FSL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HTC' THEN 1 ELSE 0 END), 0)     AS YZ_TCGLL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CXYS' THEN 1 ELSE 0 END), 0)    AS LZ_CXYS_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'DLYHYFW' THEN 1 ELSE 0 END), 0) AS LZ_DLYHYFW_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GLCQWH' THEN 1 ELSE 0 END), 0)  AS LZ_GLCQWH_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = '01' THEN 1 ELSE 0 END), 0)      AS GD_GZHIJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '02' THEN 1 ELSE 0 END), 0)      AS GD_GBJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '05' THEN 1 ELSE 0 END), 0)      AS GD_GXJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '04' THEN 1 ELSE 0 END), 0)      AS GD_GAJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '03' THEN 1 ELSE 0 END), 0)      AS GD_GZHANJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '99' THEN 1 ELSE 0 END), 0)      AS GD_GDQTL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CZ' THEN 1 ELSE 0 END), 0)      AS GJ_CZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'XLZD' THEN 1 ELSE 0 END), 0)    AS GJ_XLZDL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'CL' THEN 1 ELSE 0 END), 0)      AS GJ_CLL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CSDL' THEN 1 ELSE 0 END), 0)    AS ZJ_CSDLL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GL' THEN 1 ELSE 0 END), 0)      AS ZJ_GLL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GDYH' THEN 1 ELSE 0 END), 0)    AS ZJ_GDYHL_NUM,
+                        NYR,
+                        enforce_organ_id                                                        as ZDID,
+                        enforce_organ_name                                                      as ZD,
+                        ('JZLZGHGZHGAJ')                                                        AS XSNRBH,
+                        ('经责令改正后改正合格案件')                                                        AS XSNR
+                 FROM (SELECT *,
+                              substring(register_time, 0, 8) as NYR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                       WHERE substring(register_time, 0, 8) &gt;= #{startTime}
+                         AND substring(register_time, 0, 8) &lt;= #{endTime}
+                         AND SFJZLZGHG = '1'
+                      )
+                 GROUP BY NYR, enforce_organ_id, enforce_organ_name
+                 UNION
+
+                 SELECT count(case_id)                                                          as ZL,
+                        NVL(SUM(case when industry_code = 'LZ' THEN 1 ELSE 0 END), 0)           AS LZ,
+                        NVL(SUM(case when industry_code = 'YZ' THEN 1 ELSE 0 END), 0)           AS YZ,
+                        NVL(SUM(case when industry_code = 'GD' THEN 1 ELSE 0 END), 0)           AS GD,
+                        NVL(SUM(case when industry_code = 'GJ' THEN 1 ELSE 0 END), 0)           AS GJ,
+                        NVL(SUM(case when industry_code = 'ZJ' THEN 1 ELSE 0 END), 0)           AS ZJ,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'HXY' THEN 1 ELSE 0 END), 0)     AS YZ_XYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FXY' THEN 1 ELSE 0 END), 0)     AS YZ_FXYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HWY' THEN 1 ELSE 0 END), 0)     AS YZ_WYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FWY' THEN 1 ELSE 0 END), 0)     AS YZ_FWYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HLY' THEN 1 ELSE 0 END), 0)     AS YZ_LYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FLY' THEN 1 ELSE 0 END), 0)     AS YZ_FLYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HKY' THEN 1 ELSE 0 END), 0)     AS YZ_KY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FKY' THEN 1 ELSE 0 END), 0)     AS YZ_FKYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HHY' THEN 1 ELSE 0 END), 0)     AS YZ_HY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FHY' THEN 1 ELSE 0 END), 0)     AS YZ_FHY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HWX' THEN 1 ELSE 0 END), 0)     AS YZ_WX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FWX' THEN 1 ELSE 0 END), 0)     AS YZ_FWX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HQX' THEN 1 ELSE 0 END), 0)     AS YZ_QX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FQX' THEN 1 ELSE 0 END), 0)     AS YZ_FQX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HZL' THEN 1 ELSE 0 END), 0)     AS YZ_ZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FZL' THEN 1 ELSE 0 END), 0)     AS YZ_FZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HZX' THEN 1 ELSE 0 END), 0)     AS YZ_ZX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HJP' THEN 1 ELSE 0 END), 0)     AS YZ_JP_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FJP' THEN 1 ELSE 0 END), 0)     AS YZ_FJP_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HSL' THEN 1 ELSE 0 END), 0)     AS YZ_HSL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FSL' THEN 1 ELSE 0 END), 0)     AS YZ_FSL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HTC' THEN 1 ELSE 0 END), 0)     AS YZ_TCGLL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CXYS' THEN 1 ELSE 0 END), 0)    AS LZ_CXYS_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'DLYHYFW' THEN 1 ELSE 0 END), 0) AS LZ_DLYHYFW_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GLCQWH' THEN 1 ELSE 0 END), 0)  AS LZ_GLCQWH_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = '01' THEN 1 ELSE 0 END), 0)      AS GD_GZHIJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '02' THEN 1 ELSE 0 END), 0)      AS GD_GBJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '05' THEN 1 ELSE 0 END), 0)      AS GD_GXJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '04' THEN 1 ELSE 0 END), 0)      AS GD_GAJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '03' THEN 1 ELSE 0 END), 0)      AS GD_GZHANJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '99' THEN 1 ELSE 0 END), 0)      AS GD_GDQTL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CZ' THEN 1 ELSE 0 END), 0)      AS GJ_CZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'XLZD' THEN 1 ELSE 0 END), 0)    AS GJ_XLZDL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'CL' THEN 1 ELSE 0 END), 0)      AS GJ_CLL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CSDL' THEN 1 ELSE 0 END), 0)    AS ZJ_CSDLL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GL' THEN 1 ELSE 0 END), 0)      AS ZJ_GLL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GDYH' THEN 1 ELSE 0 END), 0)    AS ZJ_GDYHL_NUM,
+                        NYR,
+                        enforce_organ_id                                                        as ZDID,
+                        enforce_organ_name                                                      as ZD,
+                        ('XXDJBCCS')                                                            AS XSNRBH,
+                        ('先行登记保存措施')                                                            AS XSNR
+                 FROM (SELECT *,
+                              substring(register_time, 0, 8) as NYR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                       WHERE substring(register_time, 0, 8) &gt;= #{startTime}
+                         AND substring(register_time, 0, 8) &lt;= #{endTime}
+                         AND withhold_type_code like '%00%'
+                      )
+                 GROUP BY NYR, enforce_organ_id, enforce_organ_name
+                 UNION
+                 SELECT count(case_id)                                                          as ZL,
+                        NVL(SUM(case when industry_code = 'LZ' THEN 1 ELSE 0 END), 0)           AS LZ,
+                        NVL(SUM(case when industry_code = 'YZ' THEN 1 ELSE 0 END), 0)           AS YZ,
+                        NVL(SUM(case when industry_code = 'GD' THEN 1 ELSE 0 END), 0)           AS GD,
+                        NVL(SUM(case when industry_code = 'GJ' THEN 1 ELSE 0 END), 0)           AS GJ,
+                        NVL(SUM(case when industry_code = 'ZJ' THEN 1 ELSE 0 END), 0)           AS ZJ,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'HXY' THEN 1 ELSE 0 END), 0)     AS YZ_XYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FXY' THEN 1 ELSE 0 END), 0)     AS YZ_FXYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HWY' THEN 1 ELSE 0 END), 0)     AS YZ_WYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FWY' THEN 1 ELSE 0 END), 0)     AS YZ_FWYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HLY' THEN 1 ELSE 0 END), 0)     AS YZ_LYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FLY' THEN 1 ELSE 0 END), 0)     AS YZ_FLYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HKY' THEN 1 ELSE 0 END), 0)     AS YZ_KY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FKY' THEN 1 ELSE 0 END), 0)     AS YZ_FKYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HHY' THEN 1 ELSE 0 END), 0)     AS YZ_HY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FHY' THEN 1 ELSE 0 END), 0)     AS YZ_FHY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HWX' THEN 1 ELSE 0 END), 0)     AS YZ_WX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FWX' THEN 1 ELSE 0 END), 0)     AS YZ_FWX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HQX' THEN 1 ELSE 0 END), 0)     AS YZ_QX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FQX' THEN 1 ELSE 0 END), 0)     AS YZ_FQX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HZL' THEN 1 ELSE 0 END), 0)     AS YZ_ZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FZL' THEN 1 ELSE 0 END), 0)     AS YZ_FZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HZX' THEN 1 ELSE 0 END), 0)     AS YZ_ZX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HJP' THEN 1 ELSE 0 END), 0)     AS YZ_JP_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FJP' THEN 1 ELSE 0 END), 0)     AS YZ_FJP_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HSL' THEN 1 ELSE 0 END), 0)     AS YZ_HSL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FSL' THEN 1 ELSE 0 END), 0)     AS YZ_FSL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HTC' THEN 1 ELSE 0 END), 0)     AS YZ_TCGLL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CXYS' THEN 1 ELSE 0 END), 0)    AS LZ_CXYS_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'DLYHYFW' THEN 1 ELSE 0 END), 0) AS LZ_DLYHYFW_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GLCQWH' THEN 1 ELSE 0 END), 0)  AS LZ_GLCQWH_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = '01' THEN 1 ELSE 0 END), 0)      AS GD_GZHIJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '02' THEN 1 ELSE 0 END), 0)      AS GD_GBJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '05' THEN 1 ELSE 0 END), 0)      AS GD_GXJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '04' THEN 1 ELSE 0 END), 0)      AS GD_GAJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '03' THEN 1 ELSE 0 END), 0)      AS GD_GZHANJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '99' THEN 1 ELSE 0 END), 0)      AS GD_GDQTL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CZ' THEN 1 ELSE 0 END), 0)      AS GJ_CZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'XLZD' THEN 1 ELSE 0 END), 0)    AS GJ_XLZDL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'CL' THEN 1 ELSE 0 END), 0)      AS GJ_CLL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CSDL' THEN 1 ELSE 0 END), 0)    AS ZJ_CSDLL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GL' THEN 1 ELSE 0 END), 0)      AS ZJ_GLL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GDYH' THEN 1 ELSE 0 END), 0)    AS ZJ_GDYHL_NUM,
+                        NYR,
+                        enforce_organ_id                                                        as ZDID,
+                        enforce_organ_name                                                      as ZD,
+                        ('QZCS')                                                                AS XSNRBH,
+                        ('强制措施')                                                                AS XSNR
+                 FROM (SELECT *,
+                              substring(register_time, 0, 8) as NYR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                       WHERE substring(register_time, 0, 8) &gt;= #{startTime}
+                         AND substring(register_time, 0, 8) &lt;= #{endTime}
+                         AND (withhold_type_code like '%02%' or withhold_type_code like '%03%')
+                      )
+                 GROUP BY NYR, enforce_organ_id, enforce_organ_name
+                 UNION
+
+                 SELECT count(case_id)                                                          as ZL,
+                        NVL(SUM(case when industry_code = 'LZ' THEN 1 ELSE 0 END), 0)           AS LZ,
+                        NVL(SUM(case when industry_code = 'YZ' THEN 1 ELSE 0 END), 0)           AS YZ,
+                        NVL(SUM(case when industry_code = 'GD' THEN 1 ELSE 0 END), 0)           AS GD,
+                        NVL(SUM(case when industry_code = 'GJ' THEN 1 ELSE 0 END), 0)           AS GJ,
+                        NVL(SUM(case when industry_code = 'ZJ' THEN 1 ELSE 0 END), 0)           AS ZJ,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'HXY' THEN 1 ELSE 0 END), 0)     AS YZ_XYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FXY' THEN 1 ELSE 0 END), 0)     AS YZ_FXYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HWY' THEN 1 ELSE 0 END), 0)     AS YZ_WYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FWY' THEN 1 ELSE 0 END), 0)     AS YZ_FWYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HLY' THEN 1 ELSE 0 END), 0)     AS YZ_LYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FLY' THEN 1 ELSE 0 END), 0)     AS YZ_FLYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HKY' THEN 1 ELSE 0 END), 0)     AS YZ_KY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FKY' THEN 1 ELSE 0 END), 0)     AS YZ_FKYC_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HHY' THEN 1 ELSE 0 END), 0)     AS YZ_HY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FHY' THEN 1 ELSE 0 END), 0)     AS YZ_FHY_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HWX' THEN 1 ELSE 0 END), 0)     AS YZ_WX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FWX' THEN 1 ELSE 0 END), 0)     AS YZ_FWX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HQX' THEN 1 ELSE 0 END), 0)     AS YZ_QX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FQX' THEN 1 ELSE 0 END), 0)     AS YZ_FQX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HZL' THEN 1 ELSE 0 END), 0)     AS YZ_ZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FZL' THEN 1 ELSE 0 END), 0)     AS YZ_FZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HZX' THEN 1 ELSE 0 END), 0)     AS YZ_ZX_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HJP' THEN 1 ELSE 0 END), 0)     AS YZ_JP_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FJP' THEN 1 ELSE 0 END), 0)     AS YZ_FJP_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HSL' THEN 1 ELSE 0 END), 0)     AS YZ_HSL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'FSL' THEN 1 ELSE 0 END), 0)     AS YZ_FSL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'HTC' THEN 1 ELSE 0 END), 0)     AS YZ_TCGLL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CXYS' THEN 1 ELSE 0 END), 0)    AS LZ_CXYS_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'DLYHYFW' THEN 1 ELSE 0 END), 0) AS LZ_DLYHYFW_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GLCQWH' THEN 1 ELSE 0 END), 0)  AS LZ_GLCQWH_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = '01' THEN 1 ELSE 0 END), 0)      AS GD_GZHIJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '02' THEN 1 ELSE 0 END), 0)      AS GD_GBJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '05' THEN 1 ELSE 0 END), 0)      AS GD_GXJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '04' THEN 1 ELSE 0 END), 0)      AS GD_GAJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '03' THEN 1 ELSE 0 END), 0)      AS GD_GZHANJL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = '99' THEN 1 ELSE 0 END), 0)      AS GD_GDQTL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CZ' THEN 1 ELSE 0 END), 0)      AS GJ_CZL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'XLZD' THEN 1 ELSE 0 END), 0)    AS GJ_XLZDL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'CL' THEN 1 ELSE 0 END), 0)      AS GJ_CLL_NUM,
+
+                        NVL(SUM(CASE WHEN industry_type_code = 'CSDL' THEN 1 ELSE 0 END), 0)    AS ZJ_CSDLL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GL' THEN 1 ELSE 0 END), 0)      AS ZJ_GLL_NUM,
+                        NVL(SUM(CASE WHEN industry_type_code = 'GDYH' THEN 1 ELSE 0 END), 0)    AS ZJ_GDYHL_NUM,
+                        NYR,
+                        enforce_organ_id                                                        as ZDID,
+                        enforce_organ_name                                                      as ZD,
+                        ('BYXZCFAJ')                                                            AS XSNRBH,
+                        ('不予行政处罚案件')                                                            AS XSNR
+                 FROM (SELECT *,
+                              substring(register_time, 0, 8) as NYR
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                       WHERE substring(register_time, 0, 8) &gt;= #{startTime}
+                         AND substring(register_time, 0, 8) &lt;= #{endTime}
+                         AND case_result = '不予处罚结案'
+                      )
+                 GROUP BY NYR, enforce_organ_id, enforce_organ_name
+             ) DATE_RESULT ON
+                     DATE_ZD.NYR = DATE_RESULT.NYR
+                     AND
+                     DATE_ZD.ZDID = DATE_RESULT.ZDID
+                     AND
+                     DATE_ZD.XSNRBH = DATE_RESULT.XSNRBH
+
+    </insert>
+
+</mapper>

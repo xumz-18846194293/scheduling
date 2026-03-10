@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.bigScreenExtract.sy.mapper.DpSyYzdzbbMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.bigScreenExtract.sy.entity.DpSyYzdzbb">
+        <id property="id" column="ID" jdbcType="BIGINT"/>
+        <result property="jcl" column="JCL" jdbcType="INTEGER"/>
+        <result property="lal" column="LAL" jdbcType="INTEGER"/>
+        <result property="cfjdl" column="CFJDL" jdbcType="INTEGER"/>
+        <result property="sjfmk" column="SJFMK" jdbcType="DECIMAL"/>
+        <result property="zfcl" column="ZFCL" jdbcType="DECIMAL"/>
+        <result property="zfl" column="ZFL" jdbcType="DECIMAL"/>
+        <result property="jaajs" column="JAAJS" jdbcType="INTEGER"/>
+        <result property="cjsj" column="CJSJ" jdbcType="TIMESTAMP"/>
+        <result property="gxsj" column="GXSJ" jdbcType="TIMESTAMP"/>
+        <result property="nf" column="NF" jdbcType="VARCHAR"/>
+        <result property="yf" column="YF" jdbcType="VARCHAR"/>
+        <result property="zdid" column="ZDID" jdbcType="VARCHAR"/>
+        <result property="zd" column="ZD" jdbcType="VARCHAR"/>
+        <result property="hybm" column="HYBM" jdbcType="VARCHAR"/>
+        <result property="hy" column="HY" jdbcType="VARCHAR"/>
+        <result property="jgl" column="JGL" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID
+        ,JCL,LAL,
+        CFJDL,SJFMK,
+        ZFCL,ZFL,
+        JAAJS,CJSJ,
+        GXSJ,NF,YF,
+        ZDID,ZD,HYBM,
+        HY,JGL
+    </sql>
+
+    <delete id="deleteSyYzd" parameterType="java.util.HashMap">
+        DELETE
+        FROM AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        WHERE concat(NF, YF) &gt;= #{startTime}
+          AND concat(NF, YF) &lt;= #{endTime}
+    </delete>
+
+    <insert id="getSetSyYzdZD" parameterType="java.util.HashMap">
+        INSERT
+        INTO AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        (JCL,
+         LAL,
+         CFJDL,
+         SJFMK,
+         JGL,
+         ZFCL,
+         ZFL,
+         JAAJS,
+         CJSJ,
+         GXSJ,
+         NF,
+         YF,
+         ZDID,
+         ZD,
+         HYBM,
+         HY)
+        SELECT JCL,
+               LAL,
+               CFJDL,
+               SJFMK,
+               JGL,
+               0                           AS ZFCL,
+               JCL                         AS ZFL,
+               JAAJS,
+               NOW()                       AS CJSJ,
+               NOW()                       AS GXSJ,
+               SUBSTRING(DATA_ID.NY, 0, 4) AS NF,
+               SUBSTRING(DATA_ID.NY, 5, 2) AS YF,
+               DATA_ID.ZDID,
+               DATA_ID.ZD,
+               DATA_ID.HYBM,
+               DATA_ID.HY
+
+        FROM (
+                 select NY       as NY,
+                        NODEID   AS ZDID,
+                        NODENAME AS ZD,
+                        HYBM     AS HYBM,
+                        HY       AS HY
+                 from (
+                          SELECT TO_CHAR(DATE_DAY, 'YYYYMM') as NY
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.PT_BASE_CALENDAR
+                          WHERE TO_CHAR(DATE_DAY, 'YYYYMM') &gt;= #{startTime}
+                            AND TO_CHAR(DATE_DAY, 'YYYYMM') &lt;= #{endTime}
+                          GROUP BY TO_CHAR(DATE_DAY, 'YYYYMM')
+                      )
+                         ,
+                      (
+                          select NODEID,
+                                 NODENAME
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.s_treenode
+                          WHERE DESCRIPTION IS NOT NULL
+                          GROUP BY NODEID,
+                                   NODENAME
+                          union
+
+                          select '1' as NODEID, '没有支队' as NODENAME
+                          union
+
+                          select '119' as NODEID, '执法总队' as NODENAME
+                          union
+
+                          select '124' as NODEID, '案件审理处' as NODENAME
+                      ),
+                      (select XSNRBH AS HYBM, XSNR AS HY from DP_XSNR_XSNRBH where type = 'DP_SY_YZDZBB')
+                 ORDER BY NY,
+                          NODEID) DATA_ID
+                 LEFT JOIN
+             (
+                 select substring(check_start_time, 0, 6)                                                  AS NY,
+                        enforce_organ_id                                                                   AS ZDID,
+                        count(1)                                                                as LAL,
+                        sum(case when ajztbm = 'BJ' OR ajztbm = 'GD' OR ajztbm = 'JABG' THEN 1 else 0 end) as JAAJS,
+                        industry_type_code                                                                 as HYBM
+                 from punish_case_info
+                 where substring(check_start_time, 0, 6) &gt;= #{startTime}
+                   and substring(check_start_time, 0, 6) &lt;= #{endTime}
+                 group by substring(check_start_time, 0, 6),
+                          enforce_organ_id,
+                          industry_type_code
+             ) A
+             ON DATA_ID.ZDID = A.ZDID
+                 AND DATA_ID.NY = A.NY
+                 AND DATA_ID.HYBM = A.HYBM
+                 LEFT JOIN
+             (
+                 SELECT SUBSTRING(punish_decision_time, 0, 6)                   AS NY,
+                        enforce_organ_id                                        AS ZDID,
+                        COUNT(*)                                                AS CFJDL,
+                        SUM(CASE WHEN punish_way LIKE '%警告%' THEN 1 ELSE 0 END) AS JGL,
+                        industry_type_code                                      as HYBM
+                 FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                 WHERE substring(punish_decision_time, 0, 6) &gt;= #{startTime}
+                   AND substring(punish_decision_time, 0, 6) &lt;= #{endTime}
+                 GROUP BY enforce_organ_id,
+                          SUBSTRING(punish_decision_time, 0, 6),
+                          industry_type_code
+             ) B
+             ON DATA_ID.ZDID = B.ZDID
+                 AND DATA_ID.NY = B.NY
+                 AND DATA_ID.HYBM = B.HYBM
+                 LEFT JOIN
+             (
+                 SELECT SUM(punis_money)                    AS SJFMK,
+                        enforce_organ_id                    AS ZDID,
+                        SUBSTRING(payment_check_time, 0, 6) AS NY,
+                        industry_type_code                  as HYBM
+                 FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                 WHERE substring(payment_check_time, 0, 6) &gt;= #{startTime}
+                   AND substring(payment_check_time, 0, 6) &lt;= #{endTime}
+                 GROUP BY enforce_organ_id,
+                          SUBSTRING(payment_check_time, 0, 6),
+                          industry_type_code
+             ) C
+             ON DATA_ID.ZDID = C.ZDID
+                 AND DATA_ID.NY = C.NY
+                 AND DATA_ID.HYBM = C.HYBM
+                 LEFT JOIN
+             (
+                 SELECT count(*)                AS JCL,
+                        ZDID                    AS ZDID,
+                        SUBSTRING(JCKSSJ, 0, 6) AS NY,
+                        HYBM                    as HYBM
+                 FROM (select JCDH,
+                              ZDID,
+                              JCKSSJ,
+                              FIT_HYBM as HYBM
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.ZFJC_JCJBXX
+                       WHERE substring(JCKSSJ, 0, 6) &gt;= #{startTime}
+                         AND substring(JCKSSJ, 0, 6) &lt;= #{endTime})
+
+                 GROUP BY ZDID,
+                          SUBSTRING(JCKSSJ, 0, 6),
+                          HYBM
+             ) D
+             ON DATA_ID.ZDID = D.ZDID
+                 AND DATA_ID.NY = D.NY
+                 AND DATA_ID.HYBM = D.HYBM
+    </insert>
+
+    <insert id="getSetSyYzdDD" parameterType="java.util.HashMap">
+        INSERT
+        INTO AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        (JCL,
+         LAL,
+         CFJDL,
+         SJFMK,
+         JGL,
+         ZFCL,
+         ZFL,
+         JAAJS,
+         CJSJ,
+         GXSJ,
+         NF,
+         YF,
+         ZDID,
+         ZD,
+         HYBM,
+         HY)
+        SELECT JCL,
+               LAL,
+               CFJDL,
+               SJFMK,
+               JGL,
+               0                           AS ZFCL,
+               JCL                         AS ZFL,
+               JAAJS,
+               NOW()                       AS CJSJ,
+               NOW()                       AS GXSJ,
+               SUBSTRING(DATA_ID.NY, 0, 4) AS NF,
+               SUBSTRING(DATA_ID.NY, 5, 2) AS YF,
+               DATA_ID.ZDID,
+               DATA_ID.ZD,
+               DATA_ID.HYBM,
+               DATA_ID.HY
+
+        FROM (
+                 select NY       as NY,
+                        NODEID   AS ZDID,
+                        NODENAME AS ZD,
+                        'HXY'    AS HYBM,
+                        '巡游车'    AS HY
+                 from (
+                          SELECT TO_CHAR(DATE_DAY, 'YYYYMM') as NY
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.PT_BASE_CALENDAR
+                          WHERE TO_CHAR(DATE_DAY, 'YYYYMM') &gt;= #{startTime}
+                            AND TO_CHAR(DATE_DAY, 'YYYYMM') &lt;= #{endTime}
+                          GROUP BY TO_CHAR(DATE_DAY, 'YYYYMM')
+                      )
+                         ,
+                      (
+                          select NODEID,
+                                 NODENAME
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.s_treenode
+                          WHERE (
+                                  PARENTID = '189'
+                                  OR PARENTID = '208'
+                              )
+                            AND NODENAME LIKE '%执法队%'
+                          GROUP BY NODEID,
+                                   NODENAME
+                      )
+--                       (select XSNRBH AS HYBM, XSNR AS HY from DP_XSNR_XSNRBH where type = 'DP_SY_YZDZBB')
+                 ORDER BY NY,
+                          NODEID) DATA_ID
+                 LEFT JOIN
+             (
+                 select substring(check_start_time, 0, 6)                                                  AS NY,
+                        enforce_organ1_id                                                                  AS ZDID,
+                        count(1)                                                                as LAL,
+                        sum(case when ajztbm = 'BJ' OR ajztbm = 'GD' OR ajztbm = 'JABG' THEN 1 else 0 end) as JAAJS
+--                         industry_type_code                             as HYBM
+                 from punish_case_info
+                 where substring(check_start_time, 0, 6) &gt;= #{startTime}
+                   and substring(check_start_time, 0, 6) &lt;= #{endTime}
+                 group by substring(check_start_time, 0, 6),
+                          enforce_organ1_id
+--                           industry_type_code
+             ) A
+             ON DATA_ID.ZDID = A.ZDID
+                 AND DATA_ID.NY = A.NY
+                 LEFT JOIN
+             (
+                 SELECT SUBSTRING(punish_decision_time, 0, 6)                   AS NY,
+                        enforce_organ1_id                                       AS ZDID,
+                        COUNT(*)                                                AS CFJDL,
+                        SUM(CASE WHEN punish_way LIKE '%警告%' THEN 1 ELSE 0 END) AS JGL
+--                         industry_type_code                                      as HYBM
+                 FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                 WHERE substring(punish_decision_time, 0, 6) &gt;= #{startTime}
+                   AND substring(punish_decision_time, 0, 6) &lt;= #{endTime}
+                 GROUP BY enforce_organ1_id,
+                          SUBSTRING(punish_decision_time, 0, 6)
+--                           industry_type_code
+             ) B
+             ON DATA_ID.ZDID = B.ZDID
+                 AND DATA_ID.NY = B.NY
+                 LEFT JOIN
+             (
+                 SELECT SUM(punis_money)                    AS SJFMK,
+                        enforce_organ1_id                   AS ZDID,
+                        SUBSTRING(payment_check_time, 0, 6) AS NY
+--                         industry_type_code                  as HYBM
+                 FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                 WHERE substring(payment_check_time, 0, 6) &gt;= #{startTime}
+                   AND substring(payment_check_time, 0, 6) &lt;= #{endTime}
+                 GROUP BY enforce_organ1_id,
+                          SUBSTRING(payment_check_time, 0, 6)
+--                           industry_type_code
+             ) C
+             ON DATA_ID.ZDID = C.ZDID
+                 AND DATA_ID.NY = C.NY
+                 LEFT JOIN
+             (
+                 SELECT count(*)                AS JCL,
+                        ZDID                    AS ZDID,
+                        SUBSTRING(JCKSSJ, 0, 6) AS NY
+--                         HYBM                  as HYBM
+                 FROM (select JCDH,
+                              DDID     AS ZDID,
+                              JCKSSJ,
+                              FIT_HYBM as HYBM
+                       FROM AP_DEV_JTW_DATA_ANALYSIS.ZFJC_JCJBXX
+                       WHERE substring(JCKSSJ, 0, 6) &gt;= #{startTime}
+                         AND substring(JCKSSJ, 0, 6) &lt;= #{endTime})
+                 GROUP BY ZDID,
+                          SUBSTRING(JCKSSJ, 0, 6)
+--                           HYBM
+             ) D
+             ON DATA_ID.ZDID = D.ZDID
+                 AND DATA_ID.NY = D.NY
+    </insert>
+
+    <update id="initZfcl" parameterType="java.util.HashMap">
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 0.00;
+    </update>
+
+    <update id="updateZfcl" parameterType="java.util.HashMap">
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 0.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '1';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 11.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '119';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 8.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '137';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 7.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '144';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 8.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '150';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 6.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '156';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 9.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '162';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 8.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '169';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 8.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '176';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 6.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '183';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 32.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '189';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 33.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '208';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 9.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '228';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 8.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '235';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 5.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '242';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 3.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '255';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 1.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '260';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 21.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '265';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 9.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '383';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 8.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '384';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 5.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '386';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 5.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '385';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 5.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '387';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 6.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '211';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 6.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '212';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 7.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '213';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 9.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '214';
+        update AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YZDZBB
+        SET ZFCL = 5.00
+        where NF = #{upYear}
+          AND YF = #{upMonth}
+          AND HYBM = 'HXY'
+          AND ZDID = '215';
+    </update>
+
+</mapper>

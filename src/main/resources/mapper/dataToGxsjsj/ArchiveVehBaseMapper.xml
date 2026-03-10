@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.dataToGxsjsj.mapper.ArchiveVehBaseMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.dataToGxsjsj.entity.ArchiveVehBase">
+        <result column="PLATE" property="plate" />
+        <result column="INDUSTRY" property="industry" />
+        <result column="ENTERPRISE_CODE" property="enterpriseCode" />
+        <result column="ENTERPRISE_NAME" property="enterpriseName" />
+        <result column="PLATE_COLOR" property="plateColor" />
+        <result column="VEH_COLOR" property="vehColor" />
+        <result column="VIN" property="vin" />
+        <result column="VEH_TYPE" property="vehType" />
+        <result column="ENGINE_CODE" property="engineCode" />
+        <result column="VEH_STATUS" property="vehStatus" />
+        <result column="CAPACITY_WEIGHT" property="capacityWeight" />
+        <result column="CAPACITY_PERSONS" property="capacityPersons" />
+        <result column="VEH_SIZE" property="vehSize" />
+        <result column="TECH_LEVEL" property="techLevel" />
+        <result column="EXPIRATION_DATE" property="expirationDate" />
+    </resultMap>
+
+    <insert id="pushXyClBaseInfo">
+        INSERT INTO
+            "ARCHIVE_VEH_BASE" (
+            CAPACITY_PERSONS,
+            CAPACITY_WEIGHT,
+            ENGINE_CODE,
+            ENTERPRISE_CODE,
+            ENTERPRISE_NAME,
+            EXPIRATION_DATE,
+            PLATE,
+            PLATE_COLOR,
+            VEH_SIZE,
+            TECH_LEVEL,
+            VEH_COLOR,
+            VEH_STATUS,
+            VEH_TYPE,
+            VIN,
+            INDUSTRY
+        )
+        SELECT
+            NULL AS CAPACITY_PERSONS,
+            NULL AS CAPACITY_WEIGHT,
+            A.ENGINE_NO AS ENGINE_CODE,
+            B.CREDIT_CODE AS ENTERPRISE_CODE,
+            B.NAME AS ENTERPRISE_NAME,
+            B.END_DATE AS EXPIRATION_DATE,
+            A.PLATE_NO AS PLATE,
+            NULL AS PLATE_COLOR,
+            NULL AS VEH_SIZE,
+            NULL AS TECH_LEVEL,
+            A.BODY_COLOR AS VEH_COLOR,
+            A.CAR_STATUS AS VEH_STATUS,
+            A.MODEL AS VEH_TYPE,
+            A.VIN AS VIN,
+            '巡游' AS INDUSTRY
+        from
+            GXJTW.AFAB04_TAXI_VEHICLE A
+                LEFT JOIN "GXJTW"."AFAB06_TAXI_OWNER" B ON A.BASIC_YEHU_ID = B.ID
+    </insert>
+
+    <insert id="pushWyClBaseInfo">
+        INSERT INTO
+            "ARCHIVE_VEH_BASE" (
+            CAPACITY_PERSONS,
+            CAPACITY_WEIGHT,
+            ENGINE_CODE,
+            ENTERPRISE_CODE,
+            ENTERPRISE_NAME,
+            EXPIRATION_DATE,
+            PLATE,
+            PLATE_COLOR,
+            VEH_SIZE,
+            TECH_LEVEL,
+            VEH_COLOR,
+            VEH_STATUS,
+            VEH_TYPE,
+            VIN,
+            INDUSTRY
+        )
+            SELECT
+                NULL AS CAPACITY_PERSONS,
+                NULL AS CAPACITY_WEIGHT,
+                ENGINE_NO AS ENGINE_CODE,
+                B.CREDIT_CODE AS ENTERPRISE_CODE,
+                B.NAME AS ENTERPRISE_NAME,
+                NULL AS EXPIRATION_DATE,
+                A.PLATE_NO AS PLATE,
+                NULL AS PLATE_COLOR,
+                NULL AS VEH_SIZE,
+                NULL AS TECH_LEVEL,
+                A.BODY_COLOR AS VEH_COLOR,
+                A.CAR_STATUS AS VEH_STATUS,
+                MODEL AS VEH_TYPE,
+                VIN AS VIN,
+                '网约' AS INDUSTRY
+            from
+                GXJTW.ONLINE_CAR_HAILING_VEHICLE A
+  LEFT JOIN "GXJTW".ONLINE_CAR_HAILING_ENTERPRISE B ON A.BASIC_WYCPLAT_ID = B.ID
+    </insert>
+
+    <insert id="pushJpClBaseInfo">
+        INSERT INTO
+            "ARCHIVE_VEH_BASE" (
+            CAPACITY_PERSONS,
+            CAPACITY_WEIGHT,
+            ENGINE_CODE,
+            ENTERPRISE_CODE,
+            ENTERPRISE_NAME,
+            EXPIRATION_DATE,
+            PLATE,
+            PLATE_COLOR,
+            VEH_SIZE,
+            TECH_LEVEL,
+            VEH_COLOR,
+            VEH_STATUS,
+            VEH_TYPE,
+            VIN,
+            INDUSTRY
+        )
+            SELECT
+                NULL AS CAPACITY_PERSONS,
+                NULL AS CAPACITY_WEIGHT,
+                A.ENGINE_NO AS ENGINE_CODE,
+                B.CREDIT_CODE AS ENTERPRISE_CODE,
+                B.NAME AS ENTERPRISE_NAME,
+                NULL AS EXPIRATION_DATE,
+                A.PLATE_NO AS PLATE,
+                NULL AS PLATE_COLOR,
+                NULL AS VEH_SIZE,
+                NULL AS TECH_LEVEL,
+                NULL AS VEH_COLOR,
+                A.STATUS AS VEH_STATUS,
+                A.COACHN_VEHICE_TYPE AS VEH_TYPE,
+                NULL AS VIN,
+                '驾培' AS INDUSTRY
+            from
+                GXJTW.BFAA04_DRVN_TRAINN_VEHIC A
+  LEFT JOIN "GXJTW"."BFAA06_DRVN_TRAINN_YEHU" B ON A.YEHU_ID = B.ID
+    </insert>
+
+    <insert id="pushZlClBaseInfo">
+        INSERT INTO "ARCHIVE_VEH_BASE" (CAPACITY_PERSONS,
+                                        CAPACITY_WEIGHT,
+                                        ENGINE_CODE,
+                                        ENTERPRISE_CODE,
+                                        ENTERPRISE_NAME,
+                                        EXPIRATION_DATE,
+                                        PLATE,
+                                        PLATE_COLOR,
+                                        VEH_SIZE,
+                                        TECH_LEVEL,
+                                        VEH_COLOR,
+                                        VEH_STATUS,
+                                        VEH_TYPE,
+                                        VIN,
+                                        INDUSTRY)
+        SELECT A.SEAT_NUM             AS CAPACITY_PERSONS,
+               NULL             AS CAPACITY_WEIGHT,
+               A.ENGINE_NO      AS ENGINE_CODE,
+               B.CREDIT_CODE    AS ENTERPRISE_CODE,
+               B.CH_NAME        AS ENTERPRISE_NAME,
+               A.RECORD_END_TIME             AS EXPIRATION_DATE,
+               A.PLATE_NO       AS PLATE,
+               A.PLANT_COLOR             AS PLATE_COLOR,
+               NULL             AS VEH_SIZE,
+               NULL             AS TECH_LEVEL,
+               A.PLANT_COLOR    AS VEH_COLOR,
+               A.VEHICLE_STATUS AS VEH_STATUS,
+               A.CAR_TYPE       AS VEH_TYPE,
+               A.VIN            AS VIN,
+               '租赁'           AS INDUSTRY
+        from GXJTW.KAAD13_LEASE_VEHICLE A
+                 LEFT JOIN "GXJTW"."KAAD14_LEASE_YEHU" B ON A.YEHU_ID = B.ID
+    </insert>
+
+    <insert id="pushKyClBaseInfo">
+        INSERT INTO
+            "ARCHIVE_VEH_BASE" (
+            CAPACITY_PERSONS,
+            CAPACITY_WEIGHT,
+            ENGINE_CODE,
+            ENTERPRISE_CODE,
+            ENTERPRISE_NAME,
+            EXPIRATION_DATE,
+            PLATE,
+            PLATE_COLOR,
+            VEH_SIZE,
+            TECH_LEVEL,
+            VEH_COLOR,
+            VEH_STATUS,
+            VEH_TYPE,
+            VIN,
+            INDUSTRY
+        )
+            SELECT
+                A.APPROVED_PASSENGER AS CAPACITY_PERSONS,
+                NULL AS CAPACITY_WEIGHT,
+                A.ENGINE_NO AS ENGINE_CODE,
+                B.CREDIT_CODE AS ENTERPRISE_CODE,
+                B.NAME AS ENTERPRISE_NAME,
+                B.END_DATE AS EXPIRATION_DATE,
+                A.VEHICLE_NO AS PLATE,
+                NULL AS PLATE_COLOR,
+                NULL AS VEH_SIZE,
+                A.TECHNICAL_LEVEL AS TECH_LEVEL,
+                NULL AS VEH_COLOR,
+                A.VECHILE_STATUS AS VEH_STATUS,
+                NULL AS VEH_TYPE,
+                A.CHASSIS_NUM AS VIN,
+                '客运' AS INDUSTRY
+            FROM
+                GXJTW.KAAD19_PASSENGER_VEHICLE A
+  LEFT JOIN "GXJTW"."KAAD21_PASSENGER_YEHU" B ON A.YEHU_ID = B.ID
+    </insert>
+
+
+    <insert id="pushHyClBaseInfo">
+        INSERT INTO
+            "ARCHIVE_VEH_BASE" (
+            CAPACITY_PERSONS,
+            CAPACITY_WEIGHT,
+            ENGINE_CODE,
+            ENTERPRISE_CODE,
+            ENTERPRISE_NAME,
+            EXPIRATION_DATE,
+            PLATE,
+            PLATE_COLOR,
+            VEH_SIZE,
+            TECH_LEVEL,
+            VEH_COLOR,
+            VEH_STATUS,
+            VEH_TYPE,
+            VIN,
+            INDUSTRY
+        )
+            SELECT
+                NULL AS CAPACITY_PERSONS,
+                A.VECHILE_CAPACITY AS CAPACITY_WEIGHT,
+                ENGINE_NO AS ENGINE_CODE,
+                B.CREDIT_CODE AS ENTERPRISE_CODE,
+                B.NAME AS ENTERPRISE_NAME,
+                B.LICENCE_END_TIME AS EXPIRATION_DATE,
+                A.VEHICLE_NO AS PLATE,
+                A.PLATE_COLOR AS PLATE_COLOR,
+                NULL AS TECH_LEVEL,
+                A.COLOR AS VEH_COLOR,
+                NULL AS VEH_SIZE,
+                A.STATUS AS VEH_STATUS,
+                NULL AS VEH_TYPE,
+                NULL AS VIN,
+                '货运' AS INDUSTRY
+            from
+                GXJTW.KAAD09_FREIGHT_VEHICLE A
+  LEFT JOIN "GXJTW".KAAD11_FREIGHT_YEHU B ON A.YEHU_ID = B.ID
+    </insert>
+
+</mapper>

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.bigScreenExtract.zfxn.mapper.DpZfxnNzdzbbMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.bigScreenExtract.zfxn.entity.DpZfxnNzdzbb">
+        <id property="id" column="ID" jdbcType="BIGINT"/>
+        <result property="ljlcwcl" column="LJLCWCL" jdbcType="DECIMAL"/>
+        <result property="rhjcwcl" column="RHJCWCL" jdbcType="DECIMAL"/>
+        <result property="cjsj" column="CJSJ" jdbcType="TIMESTAMP"/>
+        <result property="gxsj" column="GXSJ" jdbcType="TIMESTAMP"/>
+        <result property="nf" column="NF" jdbcType="VARCHAR"/>
+        <result property="zdid" column="ZDID" jdbcType="VARCHAR"/>
+        <result property="zd" column="ZD" jdbcType="VARCHAR"/>
+        <result property="hybm" column="HYBM" jdbcType="VARCHAR"/>
+        <result property="hy" column="HY" jdbcType="VARCHAR"/>
+        <result property="ljlcjhl" column="LJLCJHL" jdbcType="INTEGER"/>
+        <result property="rhjcjhl" column="RHJCJHL" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID
+        ,LJLCWCL,RHJCWCL,
+        CJSJ,GXSJ,NF,
+        ZDID,ZD,HYBM,
+        HY,LJLCJHL,RHJCJHL
+    </sql>
+
+    <delete id="deleteZfxnNzd" parameterType="java.util.HashMap">
+        DELETE
+        FROM AP_DEV_JTW_DATA_ANALYSIS.DP_ZFXN_NZDZBB
+        WHERE SUBSTRING(NF, 0, 4) &gt;= #{startTime}
+          AND SUBSTRING(NF, 0, 4) &lt;= #{endTime}
+    </delete>
+
+    <insert id="getSetZfxnNzd" parameterType="java.util.HashMap">
+        INSERT INTO DP_ZFXN_NZDZBB
+        (LJLCWCL,
+         RHJCWCL,
+         LJLCJHL,
+         RHJCJHL,
+         CJSJ,
+         GXSJ,
+         NF,
+         ZDID,
+         ZD,
+         HYBM,
+         HY)
+        SELECT LJLCWCL,
+               RHJCWCL,
+               LJLCJHL * IFNULL(AGRYS, 0) AS LJLCJHL,
+               RHJCJHL                    AS RHJCJHL,
+               NOW()                      AS CJSJ,
+               NOW()                      AS GXSJ,
+               DATA_ID.NF,
+               DATA_ID.ZDID,
+               DATA_ID.ZD,
+               DATA_ID.HYBM,
+               DATA_ID.HY
+        FROM (
+                 select NF              as NF,
+                        NODEID          AS ZDID,
+                        NODENAME        AS ZD,
+                        DESCRIPTION     AS HYBM,
+                        case
+                            when DESCRIPTION = 'YZ' then '运政'
+                            when DESCRIPTION = 'LZ' then '路政'
+                            when DESCRIPTION = 'GD' then '轨道'
+                            when DESCRIPTION = 'GJ' then '公交'
+                            when DESCRIPTION = 'ZJ' then '质监'
+                            else '' end AS HY
+                 from (
+                          SELECT TO_CHAR(DATE_DAY, 'YYYY') as NF
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.PT_BASE_CALENDAR
+                          WHERE TO_CHAR(DATE_DAY, 'YYYY') &gt;= #{startTime}
+                            AND TO_CHAR(DATE_DAY, 'YYYY') &lt;= #{endTime}
+                          GROUP BY TO_CHAR(DATE_DAY, 'YYYY')
+                      )
+                         ,
+                      (
+                          select NODEID,
+                                 NODENAME,
+                                 DESCRIPTION
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.s_treenode
+                          WHERE DESCRIPTION IS NOT NULL
+                          GROUP BY NODEID,
+                                   NODENAME,
+                                   DESCRIPTION
+                      )
+                 ORDER BY NF,
+                          NODEID
+             ) DATA_ID
+                 LEFT JOIN
+             (
+                 SELECT ZFJC_JCJBXX.ZDID        AS ZDID,
+                        (SUBSTRING(JCKSSJ, 0, 4)) AS NF,
+                        SUM(CASE
+                                WHEN JCLX = '1' AND
+                                     ((ZDID in ('137', '150', '156', '162', '169', '176', '183', '228', '235') AND
+                                       HYBM IN ('HXY', 'HKY', 'HWX', 'HHY')) OR
+                                      (ZDID in ('144', '189', '208') AND HYBM IN ('SFGLGL', 'GJLZGL', 'GLYHZY')) OR
+                                      (ZDID in ('242') AND HYBM IN ('02', '03', '05')) OR
+                                      (ZDID in ('255') AND HYBM IN ('GJCZ', 'GJFW')) OR
+                                      (ZDID in ('260') AND HYBM IN ('HXY', 'HKY', 'HWX', 'HDC')) OR
+                                      (ZDID in ('265') AND HYBM IN ('ZJHYZL', 'ZJHYAQ', 'ZJHYSC', 'ZJHYHB'))) THEN 1
+                                ELSE 0 END)     AS LJLCWCL,
+                        SUM(CASE
+                                WHEN JCLX = '2' AND ((ZDID in ('137') AND HYBM IN ('HJP', 'HSL', 'HJTZB')) OR
+                                                     (ZDID in ('176') AND
+                                                      HYBM IN ('HXY', 'HLY', 'HKY', 'HHY', 'HWX', 'HQX', 'HZL', 'HSL')) OR
+                                                     (ZDID in ('150') AND HYBM IN ('HXY', 'HLY', 'HKY', 'HQX', 'HZL', 'HSL')) OR
+                                                     (ZDID in ('156') AND
+                                                      HYBM IN ('HXY', 'HLY', 'HKY', 'HWX', 'HQX', 'HZL', 'HSL')) OR
+                                                     (ZDID in ('162') AND
+                                                      HYBM IN ('HXY', 'HLY', 'HKY', 'HWX', 'HQX', 'HZL', 'HSL')) OR
+                                                     (ZDID in ('169', '183') AND
+                                                      HYBM IN ('HXY', 'HLY', 'HWX', 'HQX', 'HZL', 'HSL')) OR
+                                                     (ZDID in ('144', '189', '208') AND HYBM IN ('SFGLGL')) OR
+                                                     (ZDID in ('242') AND HYBM IN ('AQSC')) OR
+                                                     (ZDID in ('260') AND HYBM IN ('HWY', 'HTC')) OR
+                                                     (ZDID in ('265') AND HYBM IN ('ZJHY'))) THEN 1
+                                ELSE 0 END)     AS RHJCWCL
+                 FROM AP_DEV_JTW_DATA_ANALYSIS.ZFJC_JCJBXX
+                 WHERE substring(JCKSSJ, 0, 4) &gt;= #{startTime}
+                   AND substring(JCKSSJ, 0, 4) &lt;= #{endTime}
+                 GROUP BY ZFJC_JCJBXX.ZDID,
+                          substring(JCKSSJ, 0, 4)
+             ) RESULT_DATA1
+             ON
+                     DATA_ID.ZDID = RESULT_DATA1.ZDID
+                     AND DATA_ID.NF = RESULT_DATA1.NF
+                 LEFT JOIN
+             (
+                 SELECT ENFORCE_ORGAN_ID                                                        AS ZDID,
+                        ND                                                                      AS NF,
+                        SUM(CASE WHEN NODECODE = '1' THEN JHS ELSE 0 END) AS LJLCJHL,
+                        SUM(CASE WHEN NODECODE = '2' THEN JHS ELSE 0 END)                       AS RHJCJHL
+                 FROM TLEIS_NDJCJH_LR
+                 WHERE ND &gt;= #{startTime}
+                   AND ND &lt;= #{endTime}
+                   AND HYLBBM != 'RJZFZL'
+                 GROUP BY
+                     ENFORCE_ORGAN_ID,
+                     ND
+             ) RESULT_DATA2
+             ON
+                     DATA_ID.ZDID = RESULT_DATA2.ZDID
+                     AND DATA_ID.NF = RESULT_DATA2.NF
+                 LEFT JOIN (
+            select b.ZDID as ZDID, count(a.id) as AGRYS
+            from sys_user a
+                     left join (select NODEID AS ID,
+                                       NODEID as ZDID
+                                from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                                where "s_treenode".LEVELVALUE = '3'
+                                  and "s_treenode".PARENTID = '119'
+                                  and "s_treenode".NODENAME like '%支队'
+
+                                UNION
+                                (
+                                    select a.ID   AS ID,
+                                           b.ZDID AS ZDID
+                                    FROM (
+                                             select NODEID AS ID,
+                                                    NODEID AS DDID
+                                             from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                                             where "s_treenode".LEVELVALUE = '4'
+                                               and "s_treenode".PARENTID in
+                                                   (
+                                                       select NODEID
+                                                       from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                                                       where "s_treenode".LEVELVALUE = '3'
+                                                         and "s_treenode".PARENTID = '119'
+                                                         and "s_treenode".NODENAME like '%支队'
+                                                   )
+
+                                             UNION
+
+                                             select NODEID   AS ID,
+                                                    PARENTID AS DDID
+                                             from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                                             where "s_treenode".LEVELVALUE = '5'
+                                               and "s_treenode".PARENTID in
+                                                   (
+                                                       select NODEID
+                                                       from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                                                       where "s_treenode".LEVELVALUE = '4'
+                                                         and "s_treenode".PARENTID in
+                                                             (
+                                                                 select NODEID
+                                                                 from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                                                                 where "s_treenode".LEVELVALUE = '3'
+                                                                   and "s_treenode".PARENTID = '119'
+                                                                   and "s_treenode".NODENAME like '%支队'
+                                                             )
+                                                   )
+                                         ) a
+                                             left join
+                                         (
+                                             select NODEID      ID,
+                                                    PARENTID AS ZDID
+                                             from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                                             where "s_treenode".LEVELVALUE = '4'
+                                               and "s_treenode".PARENTID in
+                                                   (
+                                                       select NODEID
+                                                       from AP_DEV_JTW_DATA_ANALYSIS."s_treenode"
+                                                       where "s_treenode".LEVELVALUE = '3'
+                                                         and "s_treenode".PARENTID = '119'
+                                                         and "s_treenode".NODENAME like '%支队'
+                                                   )
+                                         ) b
+                                         on
+                                             a.DDID = b.ID
+                                )) b on a.sys_institution_id = b.ID
+            where a.law_number is not null
+              and a.status = 1
+              and a.type = 0
+            group by b.ZDID
+        ) RESULT_DATA3
+                           ON DATA_ID.ZDID = RESULT_DATA3.ZDID
+        ORDER BY DATA_ID.ZDID
+    </insert>
+</mapper>

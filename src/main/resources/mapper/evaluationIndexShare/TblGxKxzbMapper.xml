@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.evaluationIndexShare.mapper.TblGxKxzbMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.evaluationIndexShare.entity.TblGxKxzb">
+        <id property="id" column="ID" jdbcType="VARCHAR"/>
+        <result property="rjcflRank" column="RJCFL_RANK" jdbcType="INTEGER"/>
+        <result property="cfjdRate" column="CFJD_RATE" jdbcType="DECIMAL"/>
+        <result property="tsxyRate" column="TSXY_RATE" jdbcType="DECIMAL"/>
+        <result property="tsjjRate" column="TSJJ_RATE" jdbcType="DECIMAL"/>
+        <result property="tsmyRate" column="TSMY_RATE" jdbcType="DECIMAL"/>
+        <result property="xcjcRjwwcRate" column="XCJC_RJWWC_RATE" jdbcType="DECIMAL"/>
+        <result property="xcjcHyJhs" column="XCJC_HY_JHS" jdbcType="INTEGER"/>
+        <result property="xcjcHyWcs" column="XCJC_HY_WCS" jdbcType="INTEGER"/>
+        <result property="rhjcHyJhs" column="RHJC_HY_JHS" jdbcType="INTEGER"/>
+        <result property="rhjcHyWcs" column="RHJC_HY_WCS" jdbcType="INTEGER"/>
+        <result property="agszRate" column="AGSZ_RATE" jdbcType="DECIMAL"/>
+        <result property="agcyRate" column="AGCY_RATE" jdbcType="DECIMAL"/>
+        <result property="agrjzf" column="AGRJZF" jdbcType="DECIMAL"/>
+        <result property="cjsj" column="CJSJ" jdbcType="TIMESTAMP"/>
+        <result property="gxsj" column="GXSJ" jdbcType="TIMESTAMP"/>
+        <result property="nf" column="NF" jdbcType="OTHER"/>
+        <result property="yf" column="YF" jdbcType="OTHER"/>
+        <result property="zdid" column="ZDID" jdbcType="VARCHAR"/>
+        <result property="zdmc" column="ZDMC" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID
+        ,RJCFL_RANK,CFJD_RATE,
+        TSXY_RATE,TSJJ_RATE,TSMY_RATE,
+        XCJC_RJWWC_RATE,XCJC_HY_JHS,XCJC_HY_WCS,RHJC_HY_JHS,RHJC_HY_WCS,AGSZ_RATE,
+        AGCY_RATE,AGRJZF,CJSJ,
+        GXSJ,NF,YF,
+        ZDID,ZDMC
+    </sql>
+
+    <!--批量新增-->
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO GXZFZD.TBL_GX_KXZB(
+        ID,
+        RJCFL_RANK,
+        CFJD_RATE,
+        TSXY_RATE,
+        TSJJ_RATE,
+        TSMY_RATE,
+        XCJC_RJWWC_RATE,
+        XCJC_HY_JHS,
+        XCJC_HY_WCS,
+        RHJC_HY_JHS,
+        RHJC_HY_WCS,
+        AGSZ_RATE,
+        AGCY_RATE,
+        AGRJZF,
+        CJSJ,
+        GXSJ,
+        NF,
+        YF,
+        ZDID,
+        ZDMC
+        )VALUES
+        <foreach collection="list" item="item" index="index" open="" close="" separator=",">
+            (
+            #{item.id},
+            #{item.rjcflRank},
+            #{item.cfjdRate},
+            #{item.tsxyRate},
+            #{item.tsjjRate},
+            #{item.tsmyRate},
+            #{item.xcjcRjwwcRate},
+            #{item.xcjcHyJhs},
+            #{item.xcjcHyWcs},
+            #{item.rhjcHyJhs},
+            #{item.rhjcHyWcs},
+            #{item.agszRate},
+            #{item.agcyRate},
+            #{item.agrjzf},
+            #{item.cjsj},
+            #{item.gxsj},
+            #{item.nf},
+            #{item.yf},
+            #{item.zdid},
+            #{item.zdmc}
+            )
+        </foreach>
+    </insert>
+
+    <!-- 查询需要更新的年度数据 -->
+    <select id="getYearListForInsert" parameterType="java.util.HashMap"
+            resultType="com.bdsoft.evaluationIndexShare.entity.TblGxKxzb">
+        SELECT GET_UUID()       AS ID,
+               ND_GW.NF,
+               ND_GW.ZDID,
+               ND_GW.ZDMC,
+               ND_GW.A类执法岗位设置比  AS AGSZ_RATE,
+               ND_GW.A岗人员参与办案率  AS AGCY_RATE,
+               ND_GW.A岗人均执法量    AS AGRJZF,
+               ND_CFJD.年处理决定作出率 AS CFJD_RATE,
+               ND_JCJH.XCJC_HY_JHS,
+               ND_JCJH.RHJC_HY_JHS,
+               ND_JCJH.XCJC_RJWC_RATE,
+               ND_JCJH.XCJC_HY_WCS,
+               ND_JCJH.RHJC_HY_WCS,
+               NOW()            AS CJSJ
+        FROM (
+                 select CAST(SUBSTRING(DATE_ZD.NY, 0, 4) AS INT) AS NF,
+                        DATE_ZD.NODEID                           AS ZDID,
+                        DATE_ZD.NODENAME                         AS
+                                                                    ZDMC,
+                        DATA.ALZFGWSZB                           AS A类执法岗位设置比,
+                        DATA.AGRYCYZFL                           AS A岗人员参与办案率,
+                        DATA.AGRJZFSL                            AS A岗人均执法量
+                 FROM (
+                          SELECT NY, NODEID, NODENAME
+                          FROM (
+                                   SELECT TO_CHAR(DATE_DAY, 'YYYY') AS NY
+                                   FROM AP_DEV_JTW_DATA_ANALYSIS.PT_BASE_CALENDAR
+                                   WHERE TO_CHAR
+                                             (DATE_DAY, 'YYYY') &lt;= #{endYear}
+                                     AND TO_CHAR(DATE_DAY, 'YYYY') &gt;= #{startYear}
+                                   GROUP BY TO_CHAR(DATE_DAY, 'YYYY')),
+                               (
+                                   SELECT NODEID, NODENAME
+                                   FROM AP_DEV_JTW_DATA_ANALYSIS.s_treenode
+                                   WHERE DESCRIPTION IS NOT NULL
+                                     AND NODENAME NOT
+                                       LIKE '%老%'
+                                     AND NODENAME LIKE '%支队'
+                                   GROUP BY NODEID, NODENAME)) DATE_ZD
+                          LEFT JOIN (select ALZFGWSZB,
+                                            AGRYCYZFL,
+                                            AGRJZFSL,
+                                            NF,
+                                            ZDID
+                                     from DP_FZJD_NZDZBB) DATA ON DATE_ZD.NY = DATA.NF AND
+                                                                  DATE_ZD.NODEID = DATA.ZDID) ND_GW
+                 LEFT JOIN (
+            select NY,
+                   NODEID,
+                   CASE
+                       WHEN LAL IS NULL OR LAL = 0 THEN 0
+                       ELSE CAST(IFNULL(CFJDL, 0) * 100. / LAL AS DECIMAL(22, 6)) END
+                       AS 年处理决定作出率
+            from (select left (register_time, 4) AS NY, enforce_organ_id AS NODEID, COUNT (*) AS LAL, SUM (CASE WHEN
+                      to_date (LEFT (register_time, 8), 'yyyy-mm-dd')> add_days (to_date (LEFT
+                      (punish_decision_time, 8), 'yyyy-mm-dd'), -90) THEN 1 ELSE 0 END) AS CFJDL
+                  from (select
+                      register_time, enforce_organ_id, case when case_result='处罚结案' then punish_decision_time when case_result in
+                      ('终止调查', '不予处罚结案', '终止调查，撤案') then case_close_time end as punish_decision_time from punish_case_info where
+                      register_time is not null and length (register_time) &gt;=8 and left (register_time, 4) &gt;=#{startYear} and ajztbm in
+                      ('DCQZ', 'SCJD', 'SDZX', 'JABG', 'GD', 'BJ'))
+                  group by left (register_time, 4), enforce_organ_id)) ND_CFJD ON ND_GW.NF
+                                                                                      = ND_CFJD.NY
+            AND ND_GW.ZDID = ND_CFJD.NODEID
+                 LEFT JOIN (
+            select CAST(SUBSTRING(DATE_ZD.NY, 0, 4) AS INT) AS NF,
+                   DATE_ZD.NODEID                           AS ZDID,
+                   DATE_ZD.NODENAME                         AS ZDMC,
+                   DATA_HY_JHS.巡查检查行业计划数                    AS XCJC_HY_JHS,
+                   DATA_HY_JHS.入户检查行业计划数                    AS RHJC_HY_JHS,
+                   CASE
+
+                       WHEN DATA_XCJCRJ_JHS.巡查检查人均计划量 IS NOT NULL
+                           AND DATA_XCJCRJ_JHS.巡查检查人均计划量 > 0 THEN
+                           CAST(IFNULL(GZD_RJ_WCL.各支队人均完成量, 0) * 100. / DATA_XCJCRJ_JHS.巡查检查人均计划量 AS DECIMAL(22, 6))
+                       ELSE 0
+                       END                                  AS XCJC_RJWC_RATE,
+                   HYDB_SL.巡查检查行业完成个数                       AS XCJC_HY_WCS,
+                   HYDB_SL.入户检查行业完成个数                       AS RHJC_HY_WCS
+            FROM (
+                     SELECT NY,
+                            NODEID,
+                            NODENAME
+                     FROM (
+                              SELECT TO_CHAR(DATE_DAY, 'YYYY') AS NY
+                              FROM AP_DEV_JTW_DATA_ANALYSIS.PT_BASE_CALENDAR
+                              WHERE TO_CHAR(DATE_DAY, 'YYYY') &lt;= #{endYear}
+                                AND TO_CHAR(DATE_DAY, 'YYYY') &gt;= #{startYear}
+                              GROUP BY TO_CHAR(DATE_DAY, 'YYYY')
+                          ),
+                          (
+                              SELECT NODEID,
+                                     NODENAME
+                              FROM AP_DEV_JTW_DATA_ANALYSIS.s_treenode
+                              WHERE DESCRIPTION IS NOT NULL
+                                AND NODENAME NOT LIKE '%老%'
+                                AND NODENAME LIKE '%支队'
+                              GROUP BY NODEID,
+                                       NODENAME
+                          )
+                 ) DATE_ZD
+                     LEFT JOIN (
+                SELECT ND                                              AS NY,
+                       ENFORCE_ORGAN_ID,
+                       ENFORCE_ORGAN_NAME,
+                       SUM(CASE WHEN NODECODE = '1' THEN 1 ELSE 0 END) AS 巡查检查行业计划数,
+                       SUM(CASE WHEN NODECODE = '2' THEN 1 ELSE 0 END) AS 入户检查行业计划数
+                from TLEIS_NDJCJH_LR
+                WHERE HYLBBM != 'RJZFZL'
+                GROUP BY
+                    ND,
+                    ENFORCE_ORGAN_ID,
+                    ENFORCE_ORGAN_NAME
+                ORDER BY
+                    ND,
+                    ENFORCE_ORGAN_ID
+            ) DATA_HY_JHS ON DATE_ZD.NY = DATA_HY_JHS.NY
+                AND DATE_ZD.NODEID = DATA_HY_JHS.ENFORCE_ORGAN_ID
+                     LEFT JOIN (SELECT ND AS NY, ENFORCE_ORGAN_ID, ENFORCE_ORGAN_NAME, JHS AS 巡查检查人均计划量
+                                from TLEIS_NDJCJH_LR
+                                WHERE HYLBBM = 'RJZFZL'
+                                ORDER BY ND, ENFORCE_ORGAN_ID) DATA_XCJCRJ_JHS ON DATE_ZD.NY = DATA_XCJCRJ_JHS.NY
+                AND DATE_ZD.NODEID = DATA_XCJCRJ_JHS.ENFORCE_ORGAN_ID
+                     LEFT JOIN (
+                select ND,
+                       ENFORCE_ORGAN_ID,
+                       ENFORCE_ORGAN_NAME,
+                       sum(case when NODECODE = '1' then 各支队行业达标数 else 0 end) AS 巡查检查行业完成个数,
+                       sum(case when NODECODE = '2' then 各支队行业达标数 else 0 end) AS 入户检查行业完成个数
+                from (
+                         SELECT ND,
+                                NODECODE,
+                                NODENAME,
+                                ENFORCE_ORGAN_ID,
+                                ENFORCE_ORGAN_NAME,
+                                SUM(各支队某行业是否达标) AS 各支队行业达标数
+                         FROM (
+                                  SELECT JHB.ND,
+                                         JHB.NODECODE,
+                                         JHB.NODENAME,
+                                         JHB.ENFORCE_ORGAN_ID,
+                                         JHB.ENFORCE_ORGAN_NAME,
+                                         JHB.HYLBBM,
+                                         case
+
+                                             when IFNULL(HY_WCL.各支队各行业完成量, 0) - IFNULL(JHB.JHS, 0) &gt;= 0 THEN
+                                                 1
+                                             else 0
+                                             end AS 各支队某行业是否达标
+                                  FROM (SELECT * FROM TLEIS_NDJCJH_LR WHERE HYLBBM != 'RJZFZL') JHB
+                                           LEFT JOIN (
+                                      SELECT ND,
+                                             NODECODE,
+                                             NODENAME,
+                                             ENFORCE_ORGAN_ID,
+                                             ENFORCE_ORGAN_NAME,
+                                             HYLBBM,
+                                             COUNT(*) AS 各支队各行业完成量
+                                      FROM (
+                                               SELECT ND,
+                                                      HY.NODECODE,
+                                                      HY.NODENAME,
+                                                      HY.ENFORCE_ORGAN_ID,
+                                                      HY.ENFORCE_ORGAN_NAME,
+                                                      HY.HYLBBM,
+                                                      JCXX.CASE_ID
+                                               FROM (
+                                                        SELECT ND,
+                                                               NODECODE,
+                                                               NODENAME,
+                                                               ENFORCE_ORGAN_ID,
+                                                               ENFORCE_ORGAN_NAME,
+                                                               HYLBBM
+                                                        FROM TLEIS_NDJCJH_LR
+                                                        WHERE HYLBBM != 'RJZFZL'
+                                                        GROUP BY
+                                                            ND,
+                                                            NODECODE,
+                                                            NODENAME,
+                                                            ENFORCE_ORGAN_ID,
+                                                            ENFORCE_ORGAN_NAME,
+                                                            HYLBBM
+                                                    ) HY
+                                                        LEFT JOIN ZFJC_JCJBXX JCXX ON JCXX.ZDID = HY.ENFORCE_ORGAN_ID
+                                                   AND JCXX.JCLX = HY.NODECODE
+                                                   AND JCXX.HYBM = HY.HYLBBM
+                                                   AND LEFT ( JCXX.CJSJ, 4) = HY.ND
+                                  )
+                                  GROUP BY ND,
+                                           NODECODE,
+                                           NODENAME,
+                                           ENFORCE_ORGAN_ID,
+                                           ENFORCE_ORGAN_NAME,
+                                           HYLBBM
+                              ) HY_WCL ON JHB.ND = HY_WCL.ND
+        AND JHB.NODECODE = HY_WCL.NODECODE
+        AND JHB.ENFORCE_ORGAN_ID = HY_WCL.ENFORCE_ORGAN_ID
+        AND JHB.HYLBBM = HY_WCL.HYLBBM
+                     )
+                GROUP BY ND,
+                         NODECODE,
+                         NODENAME,
+                         ENFORCE_ORGAN_ID,
+                         ENFORCE_ORGAN_NAME
+            )
+            group by ND,
+                     ENFORCE_ORGAN_ID,
+                     ENFORCE_ORGAN_NAME
+        ) HYDB_SL ON DATE_ZD.NY = HYDB_SL.ND
+            AND DATE_ZD.NODEID = HYDB_SL.ENFORCE_ORGAN_ID
+                 LEFT JOIN (
+            SELECT GZD_ALL_WCL.ND,
+                   GZD_ALL_WCL.ENFORCE_ORGAN_ID,
+                   CASE
+
+                       WHEN RY.AGRYS IS NULL
+                           OR RY.AGRYS = 0 THEN
+                           0
+                       ELSE CAST(IFNULL(GZD_ALL_WCL.各支队总完成量, 0) * 1. / RY.AGRYS AS DECIMAL(22, 6))
+                       END AS 各支队人均完成量
+            FROM (
+                     SELECT ND,
+                            ENFORCE_ORGAN_ID,
+                            ENFORCE_ORGAN_NAME,
+                            COUNT(*) 各支队总完成量
+                     FROM (
+                              SELECT ND,
+                                     HY.ENFORCE_ORGAN_ID,
+                                     HY.ENFORCE_ORGAN_NAME,
+                                     HY.HYLBBM,
+                                     JCXX.CASE_ID
+                              FROM (
+                                       SELECT ND,
+                                              NODECODE,
+                                              NODENAME,
+                                              ENFORCE_ORGAN_ID,
+                                              ENFORCE_ORGAN_NAME,
+                                              HYLBBM
+                                       FROM TLEIS_NDJCJH_LR
+                                       WHERE HYLBBM != 'RJZFZL'
+        AND NODECODE = '1'
+                                       GROUP BY
+                                           ND,
+                                           NODECODE,
+                                           NODENAME,
+                                           ENFORCE_ORGAN_ID,
+                                           ENFORCE_ORGAN_NAME,
+                                           HYLBBM
+                                   ) HY
+                                       LEFT JOIN ZFJC_JCJBXX JCXX ON JCXX.ZDID = HY.ENFORCE_ORGAN_ID
+                                  AND JCXX.JCLX = HY.NODECODE
+                                  AND JCXX.HYBM = HY.HYLBBM
+                                  AND LEFT ( JCXX.CJSJ, 4) = HY.ND
+                 )
+            GROUP BY ND,
+                     ENFORCE_ORGAN_ID,
+                     ENFORCE_ORGAN_NAME
+        ) GZD_ALL_WCL
+                 LEFT JOIN DP_SY_ZDZBB RY ON GZD_ALL_WCL.ENFORCE_ORGAN_ID = RY.ZDID ) GZD_RJ_WCL
+        ON DATE_ZD.NY = GZD_RJ_WCL.ND
+            AND DATE_ZD.NODEID = GZD_RJ_WCL.ENFORCE_ORGAN_ID) ND_JCJH ON ND_GW.NF = ND_JCJH.NF
+            AND ND_GW.ZDID = ND_JCJH.ZDID
+    </select>
+
+    <!-- 查询需要更新的月度数据 -->
+    <select id="getMonthListForInsert" parameterType="java.util.HashMap"
+            resultType="com.bdsoft.evaluationIndexShare.entity.TblGxKxzb">
+        SELECT GET_UUID()              AS ID,
+               YD_RJCFL_RANK.NF,
+               YD_RJCFL_RANK.YF,
+               YD_RJCFL_RANK.ZDID,
+               YD_RJCFL_RANK.ZDMC,
+               YD_RJCFL_RANK.每月人均处罚量排名 AS RJCFL_RANK,
+               YD_TS.月投诉响应率            AS TSXY_RATE,
+               YD_TS.月投诉案件解决率          AS TSJJ_RATE,
+               YD_TS.月投诉案件满意率          AS TSMY_RATE,
+               NOW()                   AS CJSJ
+        FROM (
+                 select A.NF,
+                        A.YF,
+                        A.ZDID,
+                        A.ZDMC,
+                        ROW_NUMBER() OVER (PARTITION BY A.NF,A.YF ORDER BY A.每月人均处罚量 DESC) AS 每月人均处罚量排名
+                 from (select CAST(SUBSTRING(DATE_ZD.NY, 0, 4) AS INT)                                AS NF,
+                              CAST(SUBSTRING(DATE_ZD.NY, 5, 2) AS INT)                                AS
+                                                                                                         YF,
+                              DATE_ZD.NODEID                                                          AS ZDID,
+                              DATE_ZD.NODENAME                                                        AS ZDMC,
+                              CASE
+                                  WHEN RY.AGRYS IS NULL OR RY.AGRYS = 0 THEN 0
+                                  ELSE
+                                      CAST(IFNULL(DATA.CFL, 0) * 1. / RY.AGRYS AS DECIMAL(22, 6)) END AS 每月人均处罚量
+                       FROM (
+                                SELECT NY, NODEID, NODENAME
+                                FROM (
+                                         SELECT TO_CHAR(DATE_DAY, 'YYYYMM') AS NY
+                                         FROM AP_DEV_JTW_DATA_ANALYSIS.PT_BASE_CALENDAR
+                                         WHERE TO_CHAR
+                                                   (DATE_DAY, 'YYYYMM') &lt;= #{endNY}
+                                           AND TO_CHAR(DATE_DAY, 'YYYYMM') &gt;= #{startNY}
+                                         GROUP BY TO_CHAR(DATE_DAY, 'YYYYMM')),
+                                     (
+                                         SELECT NODEID, NODENAME
+                                         FROM AP_DEV_JTW_DATA_ANALYSIS.s_treenode
+                                         WHERE DESCRIPTION IS NOT NULL
+                                           AND NODENAME NOT
+                                             LIKE '%老%'
+                                           AND NODENAME LIKE '%支队'
+                                         GROUP BY NODEID, NODENAME)) DATE_ZD
+                                LEFT JOIN (select count(*) AS CFL, left
+                                               (punish_decision_time, 6) AS NY, enforce_organ_id AS NODEID
+                                           from punish_case_info
+                                           group by left
+                                               (punish_decision_time, 6), enforce_organ_id) DATA
+                                          ON DATE_ZD.NY = DATA.NY AND DATE_ZD.NODEID = DATA.NODEID
+                                LEFT JOIN
+                            DP_SY_ZDZBB RY ON DATE_ZD.NODEID = RY.ZDID) A) YD_RJCFL_RANK
+                 LEFT JOIN (
+            select CAST(SUBSTRING(DATE_ZD.NY, 0, 4) AS INT)                                       AS NF,
+                   CAST(SUBSTRING(DATE_ZD.NY, 5, 2) AS INT)                                       AS YF,
+                   DATE_ZD.NODEID
+                                                                                                  AS ZDID,
+                   DATE_ZD.NODENAME                                                               AS ZDMC,
+                   CASE
+                       WHEN DATA.TSL IS NULL OR DATA.TSL = 0 THEN 0
+                       ELSE
+                           CAST(IFNULL(DATA.TSSLL, 0) * 100. / DATA.TSL AS DECIMAL(22, 6)) END    AS 月投诉响应率,
+                   CASE
+                       WHEN DATA.TSSLL IS NULL OR
+                            DATA.TSSLL = 0 THEN 0
+                       ELSE CAST(IFNULL(DATA.TSJJL, 0) * 100. / DATA.TSSLL AS DECIMAL(22, 6)) END AS 月投诉案件解决率,
+                   CASE
+                       WHEN
+                           DATA.TSSLL IS NULL OR DATA.TSSLL = 0 THEN 0
+                       ELSE CAST(IFNULL(DATA.TSMYL, 0) * 100. / DATA.TSSLL AS DECIMAL(22, 6)) END
+                                                                                                  AS 月投诉案件满意率
+            FROM (
+                     SELECT NY, NODEID, NODENAME
+                     FROM (
+                              SELECT TO_CHAR(DATE_DAY, 'YYYYMM') AS NY
+                              FROM AP_DEV_JTW_DATA_ANALYSIS.PT_BASE_CALENDAR
+                              WHERE TO_CHAR
+                                        (DATE_DAY, 'YYYYMM') &lt;= #{endNY}
+                                AND TO_CHAR(DATE_DAY, 'YYYYMM') &gt;= #{startNY}
+                              GROUP BY TO_CHAR
+                                           (DATE_DAY, 'YYYYMM')),
+                          (
+                              SELECT NODEID, NODENAME
+                              FROM AP_DEV_JTW_DATA_ANALYSIS.s_treenode
+                              WHERE DESCRIPTION IS NOT NULL
+                                AND NODENAME NOT
+                                  LIKE '%老%'
+                                AND NODENAME LIKE '%支队'
+                              GROUP BY NODEID, NODENAME)) DATE_ZD
+                     LEFT JOIN (select sum(case
+                                               when ZTBM IN
+                                                    ('JS', 'CB', 'BJ', 'ZXDC') THEN 1
+                                               ELSE 0 end)                                           as TSL,
+                                       sum(case when ZTBM IN ('CB', 'BJ', 'ZXDC') THEN 1 ELSE 0 end) as
+                                                                                                        TSSLL,
+                                       sum(case when SFJJ = '1' THEN 1 else 0 end)                   as TSJJL,
+                                       sum(case when SFMY = '1' THEN 1 else 0 end)                   as TSMYL, left
+                                    (DJRQ, 6) AS NY, ZDID AS NODEID
+                                from ZFXW_TSDJ_ALL
+                                group by left (DJRQ, 6), ZDID) DATA ON DATE_ZD.NY = DATA.NY AND
+                                                                       DATE_ZD.NODEID = DATA.NODEID) YD_TS
+                           ON YD_RJCFL_RANK.NF = YD_TS.NF
+                               AND YD_RJCFL_RANK.YF = YD_TS.YF
+                               AND YD_RJCFL_RANK.ZDID = YD_TS.ZDID
+
+
+    </select>
+
+    <!--删除指定年份之后的年度数据-->
+    <delete id="batchDeleteByNf" parameterType="java.util.HashMap">
+        DELETE
+        FROM TBL_GX_KXZB
+        where NF &gt;= #{year}
+          and YF is null
+    </delete>
+
+    <!--删除指定年份月份之后的月度数据-->
+    <delete id="batchDeleteByYf" parameterType="java.util.HashMap">
+        DELETE
+        FROM TBL_GX_KXZB
+        WHERE YF is not null
+          and ((NF = #{year} and YF &gt;= #{month}) or NF &gt; #{year})
+    </delete>
+</mapper>

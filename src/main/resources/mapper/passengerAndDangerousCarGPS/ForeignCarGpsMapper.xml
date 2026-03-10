@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.passengerAndDangerousCarGPS.mapper.ForeignCarGpsMapper">
+
+    <!--查询外部进京车辆gps-->
+    <select id="queryForeignCarTrackGPS" resultType="com.bdsoft.passengerAndDangerousCarGPS.entity.ForeignCarGps">
+        select
+            *
+        from
+            FOREIGN_CAR_GPS
+        where
+            numberPlates = #{numberPlates}
+          and (gpsTime BETWEEN #{startDate} and #{endDate})
+        order by gpsTime desc
+    </select>
+</mapper>

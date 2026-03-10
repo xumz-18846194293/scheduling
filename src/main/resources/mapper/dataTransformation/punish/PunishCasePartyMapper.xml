@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.dataTransformation.punish.mapper.PunishCasePartyMapper">
+
+    <delete id="deletePunishCaseParty">
+        delete  from  PUNISH_CASE_PARTY
+    </delete>
+    <select id="getLastUpdateTime" resultType="java.lang.String">
+        select CREATE_TIME from PUNISH_CASE_PARTY where CREATE_TIME is not null order by CREATE_TIME desc limit 1
+    </select>
+</mapper>

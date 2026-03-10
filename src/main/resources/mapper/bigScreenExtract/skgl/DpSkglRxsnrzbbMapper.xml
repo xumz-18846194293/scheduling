@@ -1,0 +1,515 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.bigScreenExtract.skgl.mapper.DpSkglRxsnrzbbMapper">
+
+    <delete id="deleteSkglRxsnrzbb" parameterType="java.util.HashMap">
+        DELETE
+        FROM AP_DEV_JTW_DATA_ANALYSIS.DP_SKGL_RXSNRZBB
+        WHERE NYR &gt;= #{startTime}
+          AND NYR &lt;= #{endTime}
+    </delete>
+
+    <insert id="getsetSkglRxsnrzbb" parameterType="java.util.HashMap">
+        INSERT
+        INTO DP_SKGL_RXSNRZBB
+        (ZL,
+         SJDZL1,
+         SJDZL2,
+         SJDZL3,
+         SJDZL4,
+         SJDZL5,
+         SJDZL6,
+         SJDZL7,
+         SJDZL8,
+         YZHYL,
+         XYCJYL,
+         WYCJYL,
+         LYCJYL,
+         HYJHYZJYL,
+         HXWXPJYL,
+         KYJKYZJYL,
+         QXL,
+         JSYPXL,
+         SLYSL,
+         ZLHYL,
+         TCGLL,
+         FJDCGLL,
+         FFJYJSYPXL,
+         FFJYHXWXPL,
+         FFJYKYJKYZL,
+         FFJYXYCL,
+         FFJYLYCL,
+         FFJYQXL,
+         FFJYSLYSL,
+         FFJYZLL,
+         FFJYWYCL,
+         FFJYHYL,
+         LZHYL,
+         CXYSL,
+         DLYHYFWL,
+         GLCQWHL,
+         GDHYL,
+         GZHIJL,
+         GBJL,
+         GXJL,
+         GAJL,
+         GZHANJL,
+         GDQTL,
+         GJHYL,
+         CZL,
+         XLZDL,
+         CLL,
+         ZJHYL,
+         CSDLL,
+         GLL,
+         GDYHL,
+         CJSJ,
+         GXSJ,
+         NYR,
+         XSNRBH,
+         XSNR,
+         QYBH,
+         QY)
+        SELECT ZL,
+               SJDZL1,
+               SJDZL2,
+               SJDZL3,
+               SJDZL4,
+               SJDZL5,
+               SJDZL6,
+               SJDZL7,
+               SJDZL8,
+               YZHYL,
+               XYCJYL,
+               WYCJYL,
+               LYCJYL,
+               HYJHYZJYL,
+               HXWXPJYL,
+               KYJKYZJYL,
+               QXL,
+               JSYPXL,
+               SLYSL,
+               ZLHYL,
+               TCGL,
+               FJDCGLL,
+               FFJYJSYPXL,
+               FFJYHXWXPL,
+               FFJYKYJKYZL,
+               FFJYXYCL,
+               FFJYLYCL,
+               FFJYQXL,
+               FFJYSLYSL,
+               FFJYZLL,
+               FFJYWYCL,
+               FFJYHYL,
+               LZHYL,
+               CXYSL,
+               DLYHYFWL,
+               GLCQWHL,
+               GDHYL,
+               GZHIJL,
+               GBJL,
+               GXJL,
+               GAJL,
+               GZHANJL,
+               GDQTL,
+               GJHYL,
+               CZL,
+               XLZDL,
+               CLL,
+               ZJHYL,
+               CSDLL,
+               GLL,
+               GDYHL,
+               NOW()                              AS CJSJ,
+               NOW()                              AS GXSJ,
+               TO_CHAR(DATE_ZD.NYR, 'YYYY-MM-DD') AS NYR,
+               DATE_ZD.XSNRBH,
+               DATE_ZD.XSNR,
+               DATE_ZD.QYBH,
+               DATE_ZD.QY
+
+        FROM (
+                 select TO_CHAR(DATE_DAY, 'YYYYMMDD') as NYR,
+                        XSNRBH                        AS XSNRBH,
+                        XSNR                          AS XSNR,
+                        QYBH                          AS QYBH,
+                        QY                            AS QY
+                 from PT_BASE_CALENDAR,
+                      (
+                          select XSNRBH AS XSNRBH,
+                                 XSNR   AS XSNR
+                          FROM DP_XSNR_XSNRBH
+                          WHERE TYPE = 'DP_SKGL_RXSNRZBB'
+                            AND TYPE2 = '1'
+                      )
+                         ,
+                      (
+                          select XSNRBH AS QYBH,
+                                 XSNR   AS QY
+                          FROM DP_XSNR_XSNRBH
+                          WHERE TYPE = 'DP_SKGL_RXSNRZBB'
+                            AND TYPE2 = '2'
+                      )
+                 WHERE TO_CHAR(DATE_DAY, 'YYYYMMDD') &gt;= #{startTime}
+                   AND TO_CHAR(DATE_DAY, 'YYYYMMDD') &lt;= #{endTime}
+                 ORDER BY DATE_DAY,
+                          XSNRBH,
+                          QYBH
+             ) DATE_ZD
+                 LEFT JOIN
+             (
+                 SELECT count(*)                                                                       as ZL,
+                        SUM(case when SUBSTRING(JCKSSJ, 9, 2) IN ('00', '01', '02') then 1 else 0 end) as SJDZL1,
+                        SUM(case when SUBSTRING(JCKSSJ, 9, 2) IN ('03', '04', '05') then 1 else 0 end) as SJDZL2,
+                        SUM(case when SUBSTRING(JCKSSJ, 9, 2) IN ('06', '07', '08') then 1 else 0 end) as SJDZL3,
+                        SUM(case when SUBSTRING(JCKSSJ, 9, 2) IN ('09', '10', '11') then 1 else 0 end) as SJDZL4,
+                        SUM(case when SUBSTRING(JCKSSJ, 9, 2) IN ('12', '13', '14') then 1 else 0 end) as SJDZL5,
+                        SUM(case when SUBSTRING(JCKSSJ, 9, 2) IN ('15', '16', '17') then 1 else 0 end) as SJDZL6,
+                        SUM(case when SUBSTRING(JCKSSJ, 9, 2) IN ('18', '19', '20') then 1 else 0 end) as SJDZL7,
+                        SUM(case when SUBSTRING(JCKSSJ, 9, 2) IN ('21', '22', '23') then 1 else 0 end) as SJDZL8,
+                        SUM(case when HYBKBM = 'YZ' then 1 else 0 end)                                 as YZHYL,
+                        SUM(case when HYBKBM = 'LZ' then 1 else 0 end)                                 as LZHYL,
+                        SUM(case when HYBKBM = 'GD' then 1 else 0 end)                                 as GDHYL,
+                        SUM(case when HYBKBM = 'GJ' then 1 else 0 end)                                 as GJHYL,
+                        SUM(case when HYBKBM = 'ZJ' then 1 else 0 end)                                 as ZJHYL,
+
+                        SUM(CASE WHEN FIT_HYBM = 'HXY' THEN 1 ELSE 0 END)                              AS XYCJYL,
+                        SUM(CASE WHEN FIT_HYBM = 'FXY' THEN 1 ELSE 0 END)                              AS FFJYXYCL,
+                        SUM(CASE WHEN FIT_HYBM = 'HWY' THEN 1 ELSE 0 END)                              AS WYCJYL,
+                        SUM(CASE WHEN FIT_HYBM = 'FWY' THEN 1 ELSE 0 END)                              AS FFJYWYCL,
+                        SUM(CASE WHEN FIT_HYBM = 'HLY' THEN 1 ELSE 0 END)                              AS LYCJYL,
+                        SUM(CASE WHEN FIT_HYBM = 'FLY' THEN 1 ELSE 0 END)                              AS FFJYLYCL,
+                        SUM(CASE WHEN FIT_HYBM = 'HKY' THEN 1 ELSE 0 END)                              AS KYJKYZJYL,
+                        SUM(CASE WHEN FIT_HYBM = 'FKY' THEN 1 ELSE 0 END)                              AS FFJYKYJKYZL,
+                        SUM(CASE WHEN FIT_HYBM = 'HHY' THEN 1 ELSE 0 END)                              AS HYJHYZJYL,
+                        SUM(CASE WHEN FIT_HYBM = 'FHY' THEN 1 ELSE 0 END)                              AS FFJYHYL,
+                        SUM(CASE WHEN FIT_HYBM = 'HWX' THEN 1 ELSE 0 END)                              AS HXWXPJYL,
+                        SUM(CASE WHEN FIT_HYBM = 'FWX' THEN 1 ELSE 0 END)                              AS FFJYHXWXPL,
+                        SUM(CASE WHEN FIT_HYBM = 'HQX' THEN 1 ELSE 0 END)                              AS QXL,
+                        SUM(CASE WHEN FIT_HYBM = 'FQX' THEN 1 ELSE 0 END)                              AS FFJYQXL,
+                        SUM(CASE WHEN FIT_HYBM = 'HZL' THEN 1 ELSE 0 END)                              AS ZLHYL,
+                        SUM(CASE WHEN FIT_HYBM = 'FZL' THEN 1 ELSE 0 END)                              AS FFJYZLL,
+                        SUM(CASE WHEN FIT_HYBM = 'HZX' THEN 1 ELSE 0 END)                              AS FJDCGLL,
+                        SUM(CASE WHEN FIT_HYBM = 'HJP' THEN 1 ELSE 0 END)                              AS JSYPXL,
+                        SUM(CASE WHEN FIT_HYBM = 'FJP' THEN 1 ELSE 0 END)                              AS FFJYJSYPXL,
+                        SUM(CASE WHEN FIT_HYBM = 'HSL' THEN 1 ELSE 0 END)                              AS SLYSL,
+                        SUM(CASE WHEN FIT_HYBM = 'FSL' THEN 1 ELSE 0 END)                              AS FFJYSLYSL,
+                        SUM(CASE WHEN FIT_HYBM = 'HTC' THEN 1 ELSE 0 END)                              AS TCGL,
+
+                        SUM(CASE WHEN FIT_HYBM = 'CXYS' THEN 1 ELSE 0 END)                            AS CXYSL,
+                        SUM(CASE WHEN FIT_HYBM = 'DLYHYFW' THEN 1 ELSE 0 END)                         AS DLYHYFWL,
+                        SUM(CASE WHEN FIT_HYBM = 'GLCQWH' THEN 1 ELSE 0 END)                          AS GLCQWHL,
+
+                        SUM(CASE WHEN FIT_HYBM = '01' THEN 1 ELSE 0 END)                               AS GZHIJL,
+                        SUM(CASE WHEN FIT_HYBM = '02' THEN 1 ELSE 0 END)                               AS GBJL,
+                        SUM(CASE WHEN FIT_HYBM = '05' THEN 1 ELSE 0 END)                               AS GXJL,
+                        SUM(CASE WHEN FIT_HYBM = '04' THEN 1 ELSE 0 END)                               AS GAJL,
+                        SUM(CASE WHEN FIT_HYBM = '03' THEN 1 ELSE 0 END)                               AS GZHANJL,
+                        SUM(CASE WHEN FIT_HYBM = '99' THEN 1 ELSE 0 END)                               AS GDQTL,
+
+                        SUM(CASE WHEN FIT_HYBM = 'CZ' THEN 1 ELSE 0 END)                              AS CZL,
+                        SUM(CASE WHEN FIT_HYBM = 'XLZD' THEN 1 ELSE 0 END)                            AS XLZDL,
+                        SUM(CASE WHEN FIT_HYBM = 'CL' THEN 1 ELSE 0 END)                              AS CLL,
+
+                        SUM(CASE WHEN FIT_HYBM = 'CSDL' THEN 1 ELSE 0 END)                            AS CSDLL,
+                        SUM(CASE WHEN FIT_HYBM = 'GL' THEN 1 ELSE 0 END)                              AS GLL,
+                        SUM(CASE WHEN FIT_HYBM = 'GDYH' THEN 1 ELSE 0 END)                            AS GDYHL,
+                        NYR,
+                        QY,
+                        QYBH,
+                        ('JCL')                                                                        AS XSNRBH,
+                        ('检查量')                                                                        AS XSNR
+                 FROM (
+                          select *,
+                                 (CASE
+                                      WHEN (SSQY LIKE '东城%' OR SSQY LIKE '崇文%') then '东城区'
+                                      WHEN (SSQY LIKE '西城%' OR SSQY LIKE '宣武%') THEN '西城区'
+                                      WHEN SSQY LIKE '朝阳%' THEN '朝阳区'
+                                      WHEN SSQY LIKE '海淀%' THEN '海淀区'
+                                      WHEN (SSQY LIKE '丰台%' OR SSQY LIKE '北京西站%'
+                                          ) THEN '丰台区'
+                                      WHEN SSQY LIKE '石景山%' THEN '石景山区'
+                                      WHEN (SSQY LIKE '首都机场%' OR SSQY LIKE '首都国际机场') THEN '首都机场'
+                                      WHEN (SSQY LIKE '大兴机场%' or SSQY LIKE '大兴国际机场') THEN '大兴机场'
+                                      WHEN (SSQY LIKE '房山%' OR SSQY LIKE '门头沟%' OR SSQY LIKE '昌平%' OR SSQY LIKE '延庆%' OR
+                                            SSQY LIKE '大兴区%' OR SSQY LIKE '通州%'
+                                          ) THEN '近郊区'
+                                      WHEN (SSQY LIKE '顺义%' OR SSQY LIKE '怀柔%' OR SSQY LIKE '密云%' OR SSQY LIKE '平谷%'
+                                          ) THEN '远郊区'
+                                      ELSE '其他' end)     AS QY,
+                                 (CASE
+                                      WHEN (SSQY LIKE '东城%' OR SSQY LIKE '崇文%') then 'DCQ'
+                                      WHEN (SSQY LIKE '西城%' OR SSQY LIKE '宣武%') THEN 'XCQ'
+                                      WHEN SSQY LIKE '朝阳%' THEN 'CYQ'
+                                      WHEN SSQY LIKE '海淀%' THEN 'HDQ'
+                                      WHEN (SSQY LIKE '丰台%' OR SSQY LIKE '北京西站%'
+                                          ) THEN 'FTQ'
+                                      WHEN SSQY LIKE '石景山%' THEN 'SJSQ'
+                                      WHEN (SSQY LIKE '首都机场%' OR SSQY LIKE '首都国际机场') THEN 'SDJC'
+                                      WHEN (SSQY LIKE '大兴机场%' or SSQY LIKE '大兴国际机场') THEN 'DXJC'
+                                      WHEN (SSQY LIKE '房山%' OR SSQY LIKE '门头沟%' OR SSQY LIKE '昌平%' OR SSQY LIKE '延庆%' OR
+                                            SSQY LIKE '大兴区%' OR SSQY LIKE '通州%'
+                                          ) THEN 'JJQ'
+                                      WHEN (SSQY LIKE '顺义%' OR SSQY LIKE '怀柔%' OR SSQY LIKE '密云%' OR SSQY LIKE '平谷%'
+                                          ) THEN 'YJQ'
+                                      ELSE 'QT' end)     AS QYBH,
+                                 SUBSTRING(JCKSSJ, 0, 8) AS NYR
+                          FROM "AP_DEV_JTW_DATA_ANALYSIS"."ZFJC_JCJBXX"
+                          WHERE SUBSTRING(JCKSSJ, 0, 8) &gt;= #{startTime}
+                            AND SUBSTRING(JCKSSJ, 0, 8) &lt;= #{endTime}
+                      )
+                 GROUP BY NYR,
+                          QY,
+                          QYBH
+
+                 UNION
+
+                 SELECT count(*)                                                         as ZL,
+                        SUM(case
+                                when SUBSTRING(check_start_time, 9, 2) IN ('00', '01', '02') then 1
+                                else 0 end)                                              as SJDZL1,
+                        SUM(case
+                                when SUBSTRING(check_start_time, 9, 2) IN ('03', '04', '05') then 1
+                                else 0 end)                                              as SJDZL2,
+                        SUM(case
+                                when SUBSTRING(check_start_time, 9, 2) IN ('06', '07', '08') then 1
+                                else 0 end)                                              as SJDZL3,
+                        SUM(case
+                                when SUBSTRING(check_start_time, 9, 2) IN ('09', '10', '11') then 1
+                                else 0 end)                                              as SJDZL4,
+                        SUM(case
+                                when SUBSTRING(check_start_time, 9, 2) IN ('12', '13', '14') then 1
+                                else 0 end)                                              as SJDZL5,
+                        SUM(case
+                                when SUBSTRING(check_start_time, 9, 2) IN ('15', '16', '17') then 1
+                                else 0 end)                                              as SJDZL6,
+                        SUM(case
+                                when SUBSTRING(check_start_time, 9, 2) IN ('18', '19', '20') then 1
+                                else 0 end)                                              as SJDZL7,
+                        SUM(case
+                                when SUBSTRING(check_start_time, 9, 2) IN ('21', '22', '23') then 1
+                                else 0 end)                                              as SJDZL8,
+                        SUM(case when industry_code = 'YZ' then 1 else 0 end)            as YZHYL,
+                        SUM(case when industry_code = 'LZ' then 1 else 0 end)            as LZHYL,
+                        SUM(case when industry_code = 'GD' then 1 else 0 end)            as GDHYL,
+                        SUM(case when industry_code = 'GJ' then 1 else 0 end)            as GJHYL,
+                        SUM(case when industry_code = 'ZJ' then 1 else 0 end)            as ZJHYL,
+                        SUM(CASE WHEN industry_type_code = 'HXY' THEN 1 ELSE 0 END)      AS XYCJYL,
+                        SUM(CASE WHEN industry_type_code = 'FXY' THEN 1 ELSE 0 END)      AS FFJYXYCL,
+                        SUM(CASE WHEN industry_type_code = 'HWY' THEN 1 ELSE 0 END)      AS WYCJYL,
+                        SUM(CASE WHEN industry_type_code = 'FWY' THEN 1 ELSE 0 END)      AS FFJYWYCL,
+                        SUM(CASE WHEN industry_type_code = 'HLY' THEN 1 ELSE 0 END)      AS LYCJYL,
+                        SUM(CASE WHEN industry_type_code = 'FLY' THEN 1 ELSE 0 END)      AS FFJYLYCL,
+                        SUM(CASE WHEN industry_type_code = 'HKY' THEN 1 ELSE 0 END)      AS KYJKYZJYL,
+                        SUM(CASE WHEN industry_type_code = 'FKY' THEN 1 ELSE 0 END)      AS FFJYKYJKYZL,
+                        SUM(CASE WHEN industry_type_code = 'HHY' THEN 1 ELSE 0 END)      AS HYJHYZJYL,
+                        SUM(CASE WHEN industry_type_code = 'FHY' THEN 1 ELSE 0 END)      AS FFJYHYL,
+                        SUM(CASE WHEN industry_type_code = 'HWX' THEN 1 ELSE 0 END)      AS HXWXPJYL,
+                        SUM(CASE WHEN industry_type_code = 'FWX' THEN 1 ELSE 0 END)      AS FFJYHXWXPL,
+                        SUM(CASE WHEN industry_type_code = 'HQX' THEN 1 ELSE 0 END)      AS QXL,
+                        SUM(CASE WHEN industry_type_code = 'FQX' THEN 1 ELSE 0 END)      AS FFJYQXL,
+                        SUM(CASE WHEN industry_type_code = 'HZL' THEN 1 ELSE 0 END)      AS ZLHYL,
+                        SUM(CASE WHEN industry_type_code = 'FZL' THEN 1 ELSE 0 END)      AS FFJYZLL,
+                        SUM(CASE WHEN industry_type_code = 'HZX' THEN 1 ELSE 0 END)      AS FJDCGLL,
+                        SUM(CASE WHEN industry_type_code = 'HJP' THEN 1 ELSE 0 END)      AS JSYPXL,
+                        SUM(CASE WHEN industry_type_code = 'FJP' THEN 1 ELSE 0 END)      AS FFJYJSYPXL,
+                        SUM(CASE WHEN industry_type_code = 'HSL' THEN 1 ELSE 0 END)      AS SLYSL,
+                        SUM(CASE WHEN industry_type_code = 'FSL' THEN 1 ELSE 0 END)      AS FFJYSLYSL,
+                        SUM(CASE WHEN industry_type_code = 'HTC' THEN 1 ELSE 0 END)      AS TCGL,
+
+                        SUM(CASE WHEN industry_type_code = 'CXYS' THEN 1 ELSE 0 END)    AS CXYSL,
+                        SUM(CASE WHEN industry_type_code = 'DLYHYFW' THEN 1 ELSE 0 END) AS DLYHYFWL,
+                        SUM(CASE WHEN industry_type_code = 'GLCQWH' THEN 1 ELSE 0 END)  AS GLCQWHL,
+
+                        SUM(CASE WHEN industry_type_code = '01' THEN 1 ELSE 0 END)       AS GZHIJL,
+                        SUM(CASE WHEN industry_type_code = '02' THEN 1 ELSE 0 END)       AS GBJL,
+                        SUM(CASE WHEN industry_type_code = '05' THEN 1 ELSE 0 END)       AS GXJL,
+                        SUM(CASE WHEN industry_type_code = '04' THEN 1 ELSE 0 END)       AS GAJL,
+                        SUM(CASE WHEN industry_type_code = '03' THEN 1 ELSE 0 END)       AS GZHANJL,
+                        SUM(CASE WHEN industry_type_code = '99' THEN 1 ELSE 0 END)       AS GDQTL,
+
+                        SUM(CASE WHEN industry_type_code = 'CZ' THEN 1 ELSE 0 END)      AS CZL,
+                        SUM(CASE WHEN industry_type_code = 'XLZD' THEN 1 ELSE 0 END)    AS XLZDL,
+                        SUM(CASE WHEN industry_type_code = 'CL' THEN 1 ELSE 0 END)      AS CLL,
+
+                        SUM(CASE WHEN industry_type_code = 'CSDL' THEN 1 ELSE 0 END)    AS CSDLL,
+                        SUM(CASE WHEN industry_type_code = 'GL' THEN 1 ELSE 0 END)      AS GLL,
+                        SUM(CASE WHEN industry_type_code = 'GDYH' THEN 1 ELSE 0 END)    AS GDYHL,
+                        NYR,
+                        QY,
+                        QYBH,
+                        ('CFL')                                                          AS XSNRBH,
+                        ('处罚量')                                                          AS XSNR
+                 FROM (
+                          select *,
+                                 (CASE
+                                      WHEN (SSQY LIKE '东城%' OR SSQY LIKE '崇文%') then '东城区'
+                                      WHEN (SSQY LIKE '西城%' OR SSQY LIKE '宣武%') THEN '西城区'
+                                      WHEN SSQY LIKE '朝阳%' THEN '朝阳区'
+                                      WHEN SSQY LIKE '海淀%' THEN '海淀区'
+                                      WHEN (SSQY LIKE '丰台%' OR SSQY LIKE '北京西站%'
+                                          ) THEN '丰台区'
+                                      WHEN SSQY LIKE '石景山%' THEN '石景山区'
+                                      WHEN (SSQY LIKE '首都机场%' OR SSQY LIKE '首都国际机场') THEN '首都机场'
+                                      WHEN (SSQY LIKE '大兴机场%' or SSQY LIKE '大兴国际机场' or SSQY LIKE '大兴%') THEN '大兴机场'
+                                      WHEN (SSQY LIKE '房山%' OR SSQY LIKE '门头沟%' OR SSQY LIKE '昌平%' OR SSQY LIKE '延庆%' OR
+                                            SSQY LIKE '大兴区%' OR SSQY LIKE '通州%'
+                                          ) THEN '近郊区'
+                                      WHEN (SSQY LIKE '顺义%' OR SSQY LIKE '怀柔%' OR SSQY LIKE '密云%' OR SSQY LIKE '平谷%'
+                                          ) THEN '远郊区'
+                                      ELSE '其他' end)               AS QY,
+                                 (CASE
+                                      WHEN (SSQY LIKE '东城%' OR SSQY LIKE '崇文%') then 'DCQ'
+                                      WHEN (SSQY LIKE '西城%' OR SSQY LIKE '宣武%') THEN 'XCQ'
+                                      WHEN SSQY LIKE '朝阳%' THEN 'CYQ'
+                                      WHEN SSQY LIKE '海淀%' THEN 'HDQ'
+                                      WHEN (SSQY LIKE '丰台%' OR SSQY LIKE '北京西站%'
+                                          ) THEN 'FTQ'
+                                      WHEN SSQY LIKE '石景山%' THEN 'SJSQ'
+                                      WHEN (SSQY LIKE '首都机场%' OR SSQY LIKE '首都国际机场') THEN 'SDJC'
+                                      WHEN (SSQY LIKE '大兴机场%' or SSQY LIKE '大兴国际机场' or SSQY LIKE '大兴%') THEN 'DXJC'
+                                      WHEN (SSQY LIKE '房山%' OR SSQY LIKE '门头沟%' OR SSQY LIKE '昌平%' OR SSQY LIKE '延庆%' OR
+                                            SSQY LIKE '大兴区%' OR SSQY LIKE '通州%'
+                                          ) THEN 'JJQ'
+                                      WHEN (SSQY LIKE '顺义%' OR SSQY LIKE '怀柔%' OR SSQY LIKE '密云%' OR SSQY LIKE '平谷%'
+                                          ) THEN 'YJQ'
+                                      ELSE 'QT' end)               AS QYBH,
+                                 SUBSTRING(check_start_time, 0, 8) AS NYR
+                          FROM "AP_DEV_JTW_DATA_ANALYSIS"."PUNISH_CASE_INFO"
+                          WHERE SUBSTRING(check_start_time, 0, 8) &gt;= #{startTime}
+                            AND SUBSTRING(check_start_time, 0, 8) &lt;= #{endTime}
+                      )
+                 GROUP BY NYR,
+                          QY,
+                          QYBH
+                 UNION
+
+                 SELECT count(*)                                             as ZL,
+                        SUM(case
+                                when SUBSTRING(DJRQ, 9, 2) IN ('00', '01', '02') then 1
+                                else 0 end)                                  as SJDZL1,
+                        SUM(case
+                                when SUBSTRING(DJRQ, 9, 2) IN ('03', '04', '05') then 1
+                                else 0 end)                                  as SJDZL2,
+                        SUM(case
+                                when SUBSTRING(DJRQ, 9, 2) IN ('06', '07', '08') then 1
+                                else 0 end)                                  as SJDZL3,
+                        SUM(case
+                                when SUBSTRING(DJRQ, 9, 2) IN ('09', '10', '11') then 1
+                                else 0 end)                                  as SJDZL4,
+                        SUM(case
+                                when SUBSTRING(DJRQ, 9, 2) IN ('12', '13', '14') then 1
+                                else 0 end)                                  as SJDZL5,
+                        SUM(case
+                                when SUBSTRING(DJRQ, 9, 2) IN ('15', '16', '17') then 1
+                                else 0 end)                                  as SJDZL6,
+                        SUM(case
+                                when SUBSTRING(DJRQ, 9, 2) IN ('18', '19', '20') then 1
+                                else 0 end)                                  as SJDZL7,
+                        SUM(case
+                                when SUBSTRING(DJRQ, 9, 2) IN ('21', '22', '23') then 1
+                                else 0 end)                                  as SJDZL8,
+                        SUM(case when HYBKBM = 'YZ' then 1 else 0 end)       as YZHYL,
+                        SUM(case when HYBKBM = 'LZ' then 1 else 0 end)       as LZHYL,
+                        SUM(case when HYBKBM = 'GD' then 1 else 0 end)       as GDHYL,
+                        SUM(case when HYBKBM = 'GJ' then 1 else 0 end)       as GJHYL,
+                        SUM(case when HYBKBM = 'ZJ' then 1 else 0 end)       as ZJHYL,
+                        SUM(CASE WHEN HYLBBM = 'HXY' THEN 1 ELSE 0 END)      AS XYCJYL,
+                        SUM(CASE WHEN HYLBBM = 'FXY' THEN 1 ELSE 0 END)      AS FFJYXYCL,
+                        SUM(CASE WHEN HYLBBM = 'HWY' THEN 1 ELSE 0 END)      AS WYCJYL,
+                        SUM(CASE WHEN HYLBBM = 'FWY' THEN 1 ELSE 0 END)      AS FFJYWYCL,
+                        SUM(CASE WHEN HYLBBM = 'HLY' THEN 1 ELSE 0 END)      AS LYCJYL,
+                        SUM(CASE WHEN HYLBBM = 'FLY' THEN 1 ELSE 0 END)      AS FFJYLYCL,
+                        SUM(CASE WHEN HYLBBM = 'HKY' THEN 1 ELSE 0 END)      AS KYJKYZJYL,
+                        SUM(CASE WHEN HYLBBM = 'FKY' THEN 1 ELSE 0 END)      AS FFJYKYJKYZL,
+                        SUM(CASE WHEN HYLBBM = 'HHY' THEN 1 ELSE 0 END)      AS HYJHYZJYL,
+                        SUM(CASE WHEN HYLBBM = 'FHY' THEN 1 ELSE 0 END)      AS FFJYHYL,
+                        SUM(CASE WHEN HYLBBM = 'HWX' THEN 1 ELSE 0 END)      AS HXWXPJYL,
+                        SUM(CASE WHEN HYLBBM = 'FWX' THEN 1 ELSE 0 END)      AS FFJYHXWXPL,
+                        SUM(CASE WHEN HYLBBM = 'HQX' THEN 1 ELSE 0 END)      AS QXL,
+                        SUM(CASE WHEN HYLBBM = 'FQX' THEN 1 ELSE 0 END)      AS FFJYQXL,
+                        SUM(CASE WHEN HYLBBM = 'HZL' THEN 1 ELSE 0 END)      AS ZLHYL,
+                        SUM(CASE WHEN HYLBBM = 'FZL' THEN 1 ELSE 0 END)      AS FFJYZLL,
+                        SUM(CASE WHEN HYLBBM = 'HZX' THEN 1 ELSE 0 END)      AS FJDCGLL,
+                        SUM(CASE WHEN HYLBBM = 'HJP' THEN 1 ELSE 0 END)      AS JSYPXL,
+                        SUM(CASE WHEN HYLBBM = 'FJP' THEN 1 ELSE 0 END)      AS FFJYJSYPXL,
+                        SUM(CASE WHEN HYLBBM = 'HSL' THEN 1 ELSE 0 END)      AS SLYSL,
+                        SUM(CASE WHEN HYLBBM = 'FSL' THEN 1 ELSE 0 END)      AS FFJYSLYSL,
+                        SUM(CASE WHEN HYLBBM = 'HTC' THEN 1 ELSE 0 END)      AS TCGL,
+
+                        SUM(CASE WHEN HYLBBM = 'CXYS' THEN 1 ELSE 0 END)    AS CXYSL,
+                        SUM(CASE WHEN HYLBBM = 'DLYHYFW' THEN 1 ELSE 0 END) AS DLYHYFWL,
+                        SUM(CASE WHEN HYLBBM = 'GLCQWH' THEN 1 ELSE 0 END)  AS GLCQWHL,
+
+                        SUM(CASE WHEN HYLBBM = '01' THEN 1 ELSE 0 END)       AS GZHIJL,
+                        SUM(CASE WHEN HYLBBM = '02' THEN 1 ELSE 0 END)       AS GBJL,
+                        SUM(CASE WHEN HYLBBM = '05' THEN 1 ELSE 0 END)       AS GXJL,
+                        SUM(CASE WHEN HYLBBM = '04' THEN 1 ELSE 0 END)       AS GAJL,
+                        SUM(CASE WHEN HYLBBM = '03' THEN 1 ELSE 0 END)       AS GZHANJL,
+                        SUM(CASE WHEN HYLBBM = '99' THEN 1 ELSE 0 END)       AS GDQTL,
+
+                        SUM(CASE WHEN HYLBBM = 'CZ' THEN 1 ELSE 0 END)      AS CZL,
+                        SUM(CASE WHEN HYLBBM = 'XLZD' THEN 1 ELSE 0 END)    AS XLZDL,
+                        SUM(CASE WHEN HYLBBM = 'CL' THEN 1 ELSE 0 END)      AS CLL,
+
+                        SUM(CASE WHEN HYLBBM = 'CSDL' THEN 1 ELSE 0 END)    AS CSDLL,
+                        SUM(CASE WHEN HYLBBM = 'GL' THEN 1 ELSE 0 END)      AS GLL,
+                        SUM(CASE WHEN HYLBBM = 'GDYH' THEN 1 ELSE 0 END)    AS GDYHL,
+                        NYR,
+                        QY,
+                        QYBH,
+                        ('TSJBL')                                            AS XSNRBH,
+                        ('投诉举报量')                                            AS XSNR
+                 FROM (
+                          select *,
+                                 (CASE
+                                      WHEN (SSQY LIKE '东城%' OR SSQY LIKE '崇文%') then '东城区'
+                                      WHEN (SSQY LIKE '西城%' OR SSQY LIKE '宣武%') THEN '西城区'
+                                      WHEN SSQY LIKE '朝阳%' THEN '朝阳区'
+                                      WHEN SSQY LIKE '海淀%' THEN '海淀区'
+                                      WHEN (SSQY LIKE '丰台%' OR SSQY LIKE '北京西站%'
+                                          ) THEN '丰台区'
+                                      WHEN SSQY LIKE '石景山%' THEN '石景山区'
+                                      WHEN (SSQY LIKE '首都机场%' OR SSQY LIKE '首都国际机场') THEN '首都机场'
+                                      WHEN (SSQY LIKE '大兴机场%' or SSQY LIKE '大兴国际机场') THEN '大兴机场'
+                                      WHEN (SSQY LIKE '房山%' OR SSQY LIKE '门头沟%' OR SSQY LIKE '昌平%' OR SSQY LIKE '延庆%' OR
+                                            SSQY LIKE '大兴区%' OR SSQY LIKE '通州%'
+                                          ) THEN '近郊区'
+                                      WHEN (SSQY LIKE '顺义%' OR SSQY LIKE '怀柔%' OR SSQY LIKE '密云%' OR SSQY LIKE '平谷%'
+                                          ) THEN '远郊区'
+                                      ELSE '其他' end)   AS QY,
+                                 (CASE
+                                      WHEN (SSQY LIKE '东城%' OR SSQY LIKE '崇文%') then 'DCQ'
+                                      WHEN (SSQY LIKE '西城%' OR SSQY LIKE '宣武%') THEN 'XCQ'
+                                      WHEN SSQY LIKE '朝阳%' THEN 'CYQ'
+                                      WHEN SSQY LIKE '海淀%' THEN 'HDQ'
+                                      WHEN (SSQY LIKE '丰台%' OR SSQY LIKE '北京西站%'
+                                          ) THEN 'FTQ'
+                                      WHEN SSQY LIKE '石景山%' THEN 'SJSQ'
+                                      WHEN (SSQY LIKE '首都机场%' OR SSQY LIKE '首都国际机场') THEN 'SDJC'
+                                      WHEN (SSQY LIKE '大兴机场%' or SSQY LIKE '大兴国际机场') THEN 'DXJC'
+                                      WHEN (SSQY LIKE '房山%' OR SSQY LIKE '门头沟%' OR SSQY LIKE '昌平%' OR SSQY LIKE '延庆%' OR
+                                            SSQY LIKE '大兴区%' OR SSQY LIKE '通州%'
+                                          ) THEN 'JJQ'
+                                      WHEN (SSQY LIKE '顺义%' OR SSQY LIKE '怀柔%' OR SSQY LIKE '密云%' OR SSQY LIKE '平谷%'
+                                          ) THEN 'YJQ'
+                                      ELSE 'QT' end)   AS QYBH,
+                                 SUBSTRING(DJRQ, 0, 8) AS NYR
+                          FROM "AP_DEV_JTW_DATA_ANALYSIS"."ZFXW_TSDJ_ALL"
+                          WHERE SUBSTRING(DJRQ, 0, 8) &gt;= #{startTime}
+                            AND SUBSTRING(DJRQ, 0, 8) &lt;= #{endTime}
+                      )
+                 GROUP BY NYR,
+                          QY,
+                          QYBH
+             ) RESULT_DATA
+             ON
+                     DATE_ZD.NYR = RESULT_DATA.NYR
+                     AND DATE_ZD.XSNRBH = RESULT_DATA.XSNRBH
+                     AND DATE_ZD.QYBH = RESULT_DATA.QYBH
+    </insert>
+
+</mapper>

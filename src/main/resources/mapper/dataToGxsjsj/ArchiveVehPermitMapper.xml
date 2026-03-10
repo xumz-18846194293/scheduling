@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.dataToGxsjsj.mapper.ArchiveVehPermitMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.dataToGxsjsj.entity.ArchiveVehPermit">
+        <result column="PLATE" property="plate" />
+        <result column="PERMIT_NO" property="permitNo" />
+        <result column="PERMIT_DATE" property="permitDate" />
+        <result column="ORGAN_NAME" property="organName" />
+        <result column="BUSINESS_CONTENT" property="businessContent" />
+        <result column="EXPIRATION_DATE" property="expirationDate" />
+    </resultMap>
+
+    <!-- 巡游车许可信息 -->
+    <insert id="pushXyClLicenseInfo">
+        INSERT INTO "ARCHIVE_VEH_PERMIT" (BUSINESS_CONTENT, EXPIRATION_DATE, ORGAN_NAME,
+                                          PERMIT_DATE, PERMIT_NO, PLATE)
+        SELECT B.ECONOMIC_RANGE AS BUSINESS_CONTENT,
+               B.END_DATE            AS EXPIRATION_DATE,
+               NULL             AS ORGAN_NAME,
+               B.START_DATE             AS PERMIT_DATE,
+               B.LICENCE        AS PERMIT_NO,
+               A.PLATE_NO       AS PLATE,
+               '巡游' AS INDUSTRY
+        FROM GXJTW.AFAB04_TAXI_VEHICLE A
+                 LEFT JOIN "GXJTW"."AFAB06_TAXI_OWNER" B ON A.BASIC_YEHU_ID = B.ID
+    </insert>
+
+    <!-- 网约车许可信息 -->
+    <insert id="pushWyClLicenseInfo">
+        INSERT INTO "ARCHIVE_VEH_PERMIT" (
+            BUSINESS_CONTENT, EXPIRATION_DATE, ORGAN_NAME,
+            PERMIT_DATE, PERMIT_NO, PLATE
+        )
+        SELECT
+            NULL AS BUSINESS_CONTENT,
+            B.END_DATE AS EXPIRATION_DATE,
+            NULL AS ORGAN_NAME,
+            B.START_DATE AS PERMIT_DATE,
+            B.LICENCE AS PERMIT_NO,
+            A.PLATE_NO AS PLATE,
+            '网约' AS INDUSTRY
+        FROM
+            GXJTW.ONLINE_CAR_HAILING_VEHICLE A
+                LEFT JOIN "GXJTW"."ONLINE_CAR_HAILING_ENTERPRISE" B ON A.BASIC_YEHU_ID = B.ID
+    </insert>
+
+    <!-- 货运车许可信息 -->
+    <insert id="pushHyClLicenseInfo">
+        INSERT INTO "ARCHIVE_VEH_PERMIT" (
+            BUSINESS_CONTENT, EXPIRATION_DATE, ORGAN_NAME,
+            PERMIT_DATE, PERMIT_NO, PLATE
+        )
+        SELECT
+            B.BUSINESS_SCOPES AS BUSINESS_CONTENT,
+            B.LICENCE_END_TIME AS EXPIRATION_DATE,
+            B.CERT_AUTH_NAME AS ORGAN_NAME,
+            B.RECORD_FIRST_TIME AS PERMIT_DATE,
+            B.LICENCE AS PERMIT_NO,
+            A.VEHICLE_NO AS PLATE,
+            '货运' AS INDUSTRY
+        FROM
+            GXJTW.KAAD09_FREIGHT_VEHICLE A
+                LEFT JOIN "GXJTW"."KAAD11_FREIGHT_YEHU" B ON A.YEHU_ID = B.ID
+    </insert>
+
+    <!-- 客运车许可信息 -->
+    <insert id="pushKyClLicenseInfo">
+        INSERT INTO "ARCHIVE_VEH_PERMIT" (
+            BUSINESS_CONTENT, EXPIRATION_DATE, ORGAN_NAME,
+            PERMIT_DATE, PERMIT_NO, PLATE
+        )
+        SELECT
+            B.BUSINESS_SCOPES AS BUSINESS_CONTENT,
+            B.END_DATE AS EXPIRATION_DATE,
+            B.CERT_AUTH_NAME AS ORGAN_NAME,
+            B.START_DATE AS PERMIT_DATE,
+            B.LICENCE AS PERMIT_NO,
+            A.VEHICLE_NO AS PLATE,
+            '客运' AS INDUSTRY
+        FROM
+            GXJTW.KAAD19_PASSENGER_VEHICLE A
+                LEFT JOIN "GXJTW"."KAAD21_PASSENGER_YEHU" B ON A.YEHU_ID = B.ID
+    </insert>
+
+    <!-- 租赁车许可信息 -->
+    <insert id="pushZlClLicenseInfo">
+        INSERT INTO "ARCHIVE_VEH_PERMIT" (
+            BUSINESS_CONTENT, EXPIRATION_DATE, ORGAN_NAME,
+            PERMIT_DATE, PERMIT_NO, PLATE
+        )
+        SELECT
+            B.BIZ AS BUSINESS_CONTENT,
+            B.RECORD_END_TIME AS EXPIRATION_DATE,
+            B.CERT_AUTH_NAME AS ORGAN_NAME,
+            B.FIRST_RECORD_TIME AS PERMIT_DATE,
+            NULL AS PERMIT_NO,
+            A.PLATE_NO AS PLATE,
+            '租赁'           AS INDUSTRY
+        FROM
+            GXJTW.KAAD13_LEASE_VEHICLE A
+                LEFT JOIN "GXJTW"."KAAD14_LEASE_YEHU" B ON A.YEHU_ID = B.ID
+    </insert>
+
+    <!-- 驾培车许可信息 -->
+    <insert id="pushJpClLicenseInfo">
+        INSERT INTO "ARCHIVE_VEH_PERMIT" (
+            BUSINESS_CONTENT, EXPIRATION_DATE, ORGAN_NAME,
+            PERMIT_DATE, PERMIT_NO, PLATE
+        )
+        SELECT
+            B.BUSINESS_SCOPE AS BUSINESS_CONTENT,
+            B.LICENSE_END_TIME AS EXPIRATION_DATE,
+            NULL AS ORGAN_NAME,
+            B.LICENSE_BEGIN_TIME AS PERMIT_DATE,
+            B.LICENSE AS PERMIT_NO,
+            A.PLATE_NO AS PLATE,
+            '驾培' AS INDUSTRY
+        FROM
+            GXJTW.BFAA04_DRVN_TRAINN_VEHIC A
+                LEFT JOIN "GXJTW"."BFAA06_DRVN_TRAINN_YEHU" B ON A.YEHU_ID = B.ID
+    </insert>
+
+    <!-- 公交车许可信息 -->
+    <insert id="pushGjClLicenseInfo">
+        INSERT INTO "ARCHIVE_VEH_PERMIT" (
+            BUSINESS_CONTENT, EXPIRATION_DATE, ORGAN_NAME,
+            PERMIT_DATE, PERMIT_NO, PLATE
+        )
+        SELECT
+            NULL AS BUSINESS_CONTENT,
+            NULL AS EXPIRATION_DATE,
+            NULL AS ORGAN_NAME,
+            NULL AS PERMIT_DATE,
+            NULL AS PERMIT_NO,
+            PZH AS PLATE,
+            '公交' AS INDUSTRY
+        FROM
+            GXJTW.SD_CDCXSJ_CLJCXXB
+    </insert>
+
+    <!-- 维修企业许可信息 -->
+    <insert id="pushWxClLicenseInfo">
+        INSERT INTO "ARCHIVE_VEH_PERMIT" (
+            BUSINESS_CONTENT, EXPIRATION_DATE, ORGAN_NAME,
+            PERMIT_DATE, PERMIT_NO, PLATE
+        )
+        SELECT
+            BUSINESS_SCOPE AS BUSINESS_CONTENT,
+            LICENCE_END_TIME AS EXPIRATION_DATE,
+            CERT_AUTH_NAME AS ORGAN_NAME,
+            LICENCE_BEGIN_TIME AS PERMIT_DATE,
+            LICENCE AS PERMIT_NO,
+            NULL AS PLATE,
+            '维修' AS INDUSTRY
+        FROM
+            GXJTW.KAAD26_REPAIR_YEHU
+    </insert>
+</mapper>

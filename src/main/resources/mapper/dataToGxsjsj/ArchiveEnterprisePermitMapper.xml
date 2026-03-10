@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.dataToGxsjsj.mapper.ArchiveEnterprisePermitMapper">
+
+    <resultMap id="BaseResultMap" type="com.bdsoft.dataToGxsjsj.entity.ArchiveEnterprisePermit">
+        <result column="NAME" property="name"/>
+        <result column="CREDIT_CODE" property="creditCode"/>
+        <result column="PERMIT_NO" property="permitNo"/>
+        <result column="PERMIT_DATE" property="permitDate"/>
+        <result column="EXPIRATION_DATE" property="expirationDate"/>
+        <result column="ORG_NAME" property="orgName"/>
+        <result column="PERMIT_TYPE" property="permitType"/>
+        <result column="CONTENT" property="content"/>
+        <result column="PERMIT_FILE_URL" property="permitFileUrl"/>
+    </resultMap>
+
+    <!-- 巡游企业许可信息 -->
+    <insert id="pushXyComLicenseInfo">
+        INSERT INTO ARCHIVE_ENTERPRISE_PERMIT (CONTENT, CREDIT_CODE, EXPIRATION_DATE,
+                                               NAME, ORG_NAME, PERMIT_DATE,
+                                               PERMIT_FILE_URL, PERMIT_NO, PERMIT_TYPE)
+        SELECT CAST(NULL AS VARCHAR(200)) AS CONTENT,
+               CREDIT_CODE                AS CREDIT_CODE,
+               END_DATE         AS EXPIRATION_DATE,
+               NAME                       AS NAME,
+               CAST(NULL AS VARCHAR(200)) AS ORG_NAME,
+               START_DATE                 AS PERMIT_DATE,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_FILE_URL,
+               LICENCE                    AS PERMIT_NO,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_TYPE,
+               '巡游'                     AS INDUSTRY
+        FROM GXJTW.AFAB06_TAXI_OWNER
+    </insert>
+
+    <!-- 网约企业许可信息 -->
+    <insert id="pushWyComLicenseInfo">
+        INSERT INTO ARCHIVE_ENTERPRISE_PERMIT (CONTENT, CREDIT_CODE, EXPIRATION_DATE,
+                                               NAME, ORG_NAME, PERMIT_DATE,
+                                               PERMIT_FILE_URL, PERMIT_NO, PERMIT_TYPE)
+        SELECT CAST(NULL AS VARCHAR(200)) AS CONTENT,
+               CREDIT_CODE                AS CREDIT_CODE,
+               END_DATE         AS EXPIRATION_DATE,
+               NAME                       AS NAME,
+               CAST(NULL AS VARCHAR(200)) AS ORG_NAME,
+               START_DATE                 AS PERMIT_DATE,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_FILE_URL,
+               LICENCE                    AS PERMIT_NO,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_TYPE,
+               '网约'                     AS INDUSTRY
+        FROM GXJTW.ONLINE_CAR_HAILING_ENTERPRISE
+    </insert>
+
+    <!-- 货运企业许可信息 -->
+    <insert id="pushHyComLicenseInfo">
+        INSERT INTO ARCHIVE_ENTERPRISE_PERMIT (CONTENT, CREDIT_CODE, EXPIRATION_DATE,
+                                               NAME, ORG_NAME, PERMIT_DATE,
+                                               PERMIT_FILE_URL, PERMIT_NO, PERMIT_TYPE)
+        SELECT CAST(NULL AS VARCHAR(200)) AS CONTENT,
+               CREDIT_CODE                AS CREDIT_CODE,
+               LICENCE_END_TIME         AS EXPIRATION_DATE,
+               NAME                       AS NAME,
+               CERT_AUTH_NAME AS ORG_NAME,
+               LICENCE_BEGIN_TIME         AS PERMIT_DATE,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_FILE_URL,
+               LICENCE                    AS PERMIT_NO,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_TYPE,
+               '货运'                     AS INDUSTRY
+        FROM GXJTW.KAAD11_FREIGHT_YEHU
+    </insert>
+
+    <!-- 客运企业许可信息 -->
+    <insert id="pushKyComLicenseInfo">
+        INSERT INTO ARCHIVE_ENTERPRISE_PERMIT (CONTENT, CREDIT_CODE, EXPIRATION_DATE,
+                                               NAME, ORG_NAME, PERMIT_DATE,
+                                               PERMIT_FILE_URL, PERMIT_NO, PERMIT_TYPE)
+        SELECT CAST(NULL AS VARCHAR(200)) AS CONTENT,
+               CREDIT_CODE                AS CREDIT_CODE,
+               END_DATE         AS EXPIRATION_DATE,
+               NAME                       AS NAME,
+               CERT_AUTH_NAME AS ORG_NAME,
+               START_DATE                 AS PERMIT_DATE,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_FILE_URL,
+               LICENCE                    AS PERMIT_NO,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_TYPE,
+               '客运'                     AS INDUSTRY
+        FROM GXJTW.KAAD21_PASSENGER_YEHU
+    </insert>
+
+    <!-- 租赁企业许可信息 -->
+    <insert id="pushZlComLicenseInfo">
+        INSERT INTO ARCHIVE_ENTERPRISE_PERMIT (CONTENT, CREDIT_CODE, EXPIRATION_DATE,
+                                               NAME, ORG_NAME, PERMIT_DATE,
+                                               PERMIT_FILE_URL, PERMIT_NO, PERMIT_TYPE)
+        SELECT CAST(NULL AS VARCHAR(200)) AS CONTENT,
+               CREDIT_CODE                AS CREDIT_CODE,
+               CAST(NULL AS DATE)         AS EXPIRATION_DATE,
+               CH_NAME                    AS NAME,
+               CAST(NULL AS VARCHAR(200)) AS ORG_NAME,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_DATE,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_FILE_URL,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_NO,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_TYPE,
+               '租赁'                     AS INDUSTRY
+        FROM GXJTW.KAAD14_LEASE_YEHU
+    </insert>
+
+    <!-- 驾培企业许可信息 -->
+    <insert id="pushJpComLicenseInfo">
+        INSERT INTO ARCHIVE_ENTERPRISE_PERMIT (CONTENT, CREDIT_CODE, EXPIRATION_DATE,
+                                               NAME, ORG_NAME, PERMIT_DATE,
+                                               PERMIT_FILE_URL, PERMIT_NO, PERMIT_TYPE)
+        SELECT CAST(NULL AS VARCHAR(200)) AS CONTENT,
+               CREDIT_CODE                AS CREDIT_CODE,
+               LICENSE_END_TIME        AS EXPIRATION_DATE,
+               NAME                       AS NAME,
+               CAST(NULL AS VARCHAR(200)) AS ORG_NAME,
+               LICENSE_BEGIN_TIME         AS PERMIT_DATE,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_FILE_URL,
+               LICENSE                    AS PERMIT_NO,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_TYPE,
+               '驾培'                     AS INDUSTRY
+        FROM GXJTW.BFAA06_DRVN_TRAINN_YEHU
+    </insert>
+
+    <!-- 维修企业许可信息 -->
+    <insert id="pushWxComLicenseInfo">
+        INSERT INTO ARCHIVE_ENTERPRISE_PERMIT (CONTENT, CREDIT_CODE, EXPIRATION_DATE,
+                                               NAME, ORG_NAME, PERMIT_DATE,
+                                               PERMIT_FILE_URL, PERMIT_NO, PERMIT_TYPE)
+        SELECT CAST(NULL AS VARCHAR(200)) AS CONTENT,
+               CREDIT_CODE                AS CREDIT_CODE,
+               LICENCE_END_TIME         AS EXPIRATION_DATE,
+               NAME                       AS NAME,
+               CAST(NULL AS VARCHAR(200)) AS ORG_NAME,
+               LICENCE_BEGIN_TIME         AS PERMIT_DATE,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_FILE_URL,
+               LICENCE                    AS PERMIT_NO,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_TYPE,
+               '维修'                     AS INDUSTRY
+        FROM GXJTW.KAAD26_REPAIR_YEHU
+    </insert>
+
+    <!-- 水运企业许可信息 -->
+    <insert id="pushSyComLicenseInfo">
+        INSERT INTO ARCHIVE_ENTERPRISE_PERMIT (CONTENT, CREDIT_CODE, EXPIRATION_DATE,
+                                               NAME, ORG_NAME, PERMIT_DATE,
+                                               PERMIT_FILE_URL, PERMIT_NO, PERMIT_TYPE)
+        SELECT CAST(NULL AS VARCHAR(200)) AS CONTENT,
+               NULL                       AS CREDIT_CODE,
+               SHIP_LICENSE_DEADLINE         AS EXPIRATION_DATE,
+               SHIP_OWNER                 AS NAME,
+               CAST(NULL AS VARCHAR(200)) AS ORG_NAME,
+               SHIP_LICENSE_STARTTIME                       AS PERMIT_DATE,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_FILE_URL,
+               SHIP_MANAGER_LICENSE_NUMBER                       AS PERMIT_NO,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_TYPE,
+               '水运'                     AS INDUSTRY
+        FROM GXJTW.AFAN04_BASIC_SHIP_SY
+    </insert>
+
+    <!-- 轨道企业许可信息 -->
+    <insert id="pushGdComLicenseInfo">
+        INSERT INTO ARCHIVE_ENTERPRISE_PERMIT (CONTENT, CREDIT_CODE, EXPIRATION_DATE,
+                                               NAME, ORG_NAME, PERMIT_DATE,
+                                               PERMIT_FILE_URL, PERMIT_NO, PERMIT_TYPE)
+        SELECT CAST(NULL AS VARCHAR(200)) AS CONTENT,
+               CREDIT_CODE                AS CREDIT_CODE,
+               CAST(NULL AS DATE)         AS EXPIRATION_DATE,
+               NAME                       AS NAME,
+               CAST(NULL AS VARCHAR(200)) AS ORG_NAME,
+               NULL                       AS PERMIT_DATE,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_FILE_URL,
+               NULL                       AS PERMIT_NO,
+               CAST(NULL AS VARCHAR(200)) AS PERMIT_TYPE,
+               '轨道'                     AS INDUSTRY
+        FROM GXJTW.KAAD27_TRACK_YEHU
+    </insert>
+</mapper>

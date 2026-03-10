@@ -1,0 +1,335 @@
+spring:
+  autoconfigure:
+    exclude: com.alibaba.druid.spring.boot.autoconfigure.DruidDataSourceAutoConfigure
+  datasource:
+    dynamic:
+      datasource:
+        master:
+          url: jdbc:dm://192.168.1.79:5236/DEV_JTW_GXJTW?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=utf-8
+          username: DEV_JTW_GXJTW
+          password: 123456789JTW
+          driver-class-name: dm.jdbc.driver.DmDriver
+          type: com.alibaba.druid.pool.DruidDataSource
+          druid:
+            test-while-idle: false #开启空闲检测
+            initialSize: 1
+            minIdle: 3
+            maxActive: 200
+            maxWait: 60000
+            timeBetweenEvictionRunsMillis: 60000
+            minEvictableIdleTimeMillis: 30000
+            testWhileIdle: false
+            #    validationQuery: select 'x'
+            testOnBorrow: false
+            testOnReturn: false
+            poolPreparedStatements: true
+            maxPoolPreparedStatementPerConnectionSize: 20
+            # 配置监控统计拦截的filters，去掉后监控界面sql无法统计，'wall'用于防火墙
+            filters: stat,slf4j
+            #通过connectProperties属性来打开mergeSql功能；慢SQL记录
+            connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000
+        slave_1:
+          #         正式环境
+          url: jdbc:dm://192.168.1.79:5236/DEV_JTW_DATA_ANALYSIS?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true
+          username: DEV_JTW_DATA_ANALYSIS
+          password: 123456789JTW
+          driver-class-name: dm.jdbc.driver.DmDriver
+          type: com.alibaba.druid.pool.DruidDataSource
+          druid:
+            test-while-idle: false #开启空闲检测
+            initialSize: 1
+            minIdle: 3
+            maxActive: 20
+            maxWait: 60000
+            timeBetweenEvictionRunsMillis: 60000
+            minEvictableIdleTimeMillis: 30000
+            testWhileIdle: false
+            #    validationQuery: select 'x'
+            testOnBorrow: false
+            testOnReturn: false
+            poolPreparedStatements: true
+            maxPoolPreparedStatementPerConnectionSize: 20
+            # 配置监控统计拦截的filters，去掉后监控界面sql无法统计，'wall'用于防火墙
+            filters: stat,slf4j
+            #通过connectProperties属性来打开mergeSql功能；慢SQL记录
+            connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000
+        slave_2:
+          #          测试环境
+          url: jdbc:dm://192.168.1.79:5236/DEV_JTW_GXZFZD?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=utf-8
+          username: DEV_JTW_GXZFZD
+          password: 123456789JTW
+          driver-class-name: dm.jdbc.driver.DmDriver
+          type: com.alibaba.druid.pool.DruidDataSource
+          druid:
+            test-while-idle: false #开启空闲检测
+            initialSize: 1
+            minIdle: 3
+            maxActive: 200
+            maxWait: 60000
+            timeBetweenEvictionRunsMillis: 60000
+            minEvictableIdleTimeMillis: 30000
+            testWhileIdle: false
+            #    validationQuery: select 'x'
+            testOnBorrow: false
+            testOnReturn: false
+            poolPreparedStatements: true
+            maxPoolPreparedStatementPerConnectionSize: 20
+            # 配置监控统计拦截的filters，去掉后监控界面sql无法统计，'wall'用于防火墙
+            filters: stat,slf4j
+            #通过connectProperties属性来打开mergeSql功能；慢SQL记录
+            connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000
+        #        slave_3:
+        #          #        正式环境
+        #          url: jdbc:oracle:thin:@192.168.1.93:1521/ORCLUTF8
+        #          username: AP_TEMP_SHZHPT
+        #          password: gzptemp2019
+        #          driver-class-name: oracle.jdbc.driver.OracleDriver
+        #          type: com.alibaba.druid.pool.DruidDataSource
+        #          druid:
+        #            test-while-idle: false #开启空闲检测
+        #            initialSize: 1
+        #            minIdle: 3
+        #            maxActive: 200
+        #            maxWait: 60000
+        #            timeBetweenEvictionRunsMillis: 60000
+        #            minEvictableIdleTimeMillis: 30000
+        #            testWhileIdle: false
+        #            #    validationQuery: select 'x'
+        #            testOnBorrow: false
+        #            testOnReturn: false
+        #            poolPreparedStatements: true
+        #            maxPoolPreparedStatementPerConnectionSize: 20
+        #            # 配置监控统计拦截的filters，去掉后监控界面sql无法统计，'wall'用于防火墙
+        #            filters: stat,slf4j
+        #            #通过connectProperties属性来打开mergeSql功能；慢SQL记录
+        #            connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000
+        slave_4:
+          url: jdbc:dm://192.168.1.79:5236/DEV_JTW_GXSJSJ?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=utf-8
+          username: DEV_JTW_GXSJSJ
+          password: 123456789JTW
+          driver-class-name: dm.jdbc.driver.DmDriver
+          type: com.alibaba.druid.pool.DruidDataSource
+          druid:
+            test-while-idle: false #开启空闲检测
+            initialSize: 1
+            minIdle: 3
+            maxActive: 200
+            maxWait: 60000
+            timeBetweenEvictionRunsMillis: 60000
+            minEvictableIdleTimeMillis: 30000
+            testWhileIdle: false
+            #    validationQuery: select 'x'
+            testOnBorrow: false
+            testOnReturn: false
+            poolPreparedStatements: true
+            maxPoolPreparedStatementPerConnectionSize: 20
+            # 配置监控统计拦截的filters，去掉后监控界面sql无法统计，'wall'用于防火墙
+            filters: stat,slf4j
+            #通过connectProperties属性来打开mergeSql功能；慢SQL记录
+            connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000
+        slave_5:
+          url: jdbc:dm://192.168.1.79:5236/DEV_JTW_GXZFZD?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=utf-8
+          username: DEV_JTW_GXZFZD
+          password: 123456789JTW
+          driver-class-name: dm.jdbc.driver.DmDriver
+          type: com.alibaba.druid.pool.DruidDataSource
+          druid:
+            test-while-idle: false #开启空闲检测
+            initialSize: 1
+            minIdle: 3
+            maxActive: 200
+            maxWait: 60000
+            timeBetweenEvictionRunsMillis: 60000
+            minEvictableIdleTimeMillis: 30000
+            testWhileIdle: false
+            #    validationQuery: select 'x'
+            testOnBorrow: false
+            testOnReturn: false
+            poolPreparedStatements: true
+            maxPoolPreparedStatementPerConnectionSize: 20
+            # 配置监控统计拦截的filters，去掉后监控界面sql无法统计，'wall'用于防火墙
+            filters: stat,slf4j
+            #通过connectProperties属性来打开mergeSql功能；慢SQL记录
+            connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=50
+        slave_6:
+          url: jdbc:dm://192.168.1.79:5236/ZFRYXGXXSJ?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=utf-8
+          username: ZFRYXGXXSJ
+          password: 123456789
+          driver-class-name: dm.jdbc.driver.DmDriver
+          type: com.alibaba.druid.pool.DruidDataSource
+          druid:
+            test-while-idle: false #开启空闲检测
+            initialSize: 1
+            minIdle: 3
+            maxActive: 200
+            maxWait: 60000
+            timeBetweenEvictionRunsMillis: 60000
+            minEvictableIdleTimeMillis: 30000
+            testWhileIdle: false
+            #    validationQuery: select 'x'
+            testOnBorrow: false
+            testOnReturn: false
+            poolPreparedStatements: true
+            maxPoolPreparedStatementPerConnectionSize: 20
+            # 配置监控统计拦截的filters，去掉后监控界面sql无法统计，'wall'用于防火墙
+            filters: stat,slf4j
+            #通过connectProperties属性来打开mergeSql功能；慢SQL记录
+            connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=50
+        slave_7:
+          url: jdbc:dm://192.168.1.79:5236/DEV_JTW_GXSJSJ?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=utf-8
+          username: DEV_JTW_GXSJSJ
+          password: 123456789JTW
+          driver-class-name: dm.jdbc.driver.DmDriver
+          type: com.alibaba.druid.pool.DruidDataSource
+          druid:
+            test-while-idle: false #开启空闲检测
+            initialSize: 1
+            minIdle: 3
+            maxActive: 200
+            maxWait: 60000
+            timeBetweenEvictionRunsMillis: 60000
+            minEvictableIdleTimeMillis: 30000
+            testWhileIdle: false
+            #    validationQuery: select 'x'
+            testOnBorrow: false
+            testOnReturn: false
+            poolPreparedStatements: true
+            maxPoolPreparedStatementPerConnectionSize: 20
+            # 配置监控统计拦截的filters，去掉后监控界面sql无法统计，'wall'用于防火墙
+            filters: stat,slf4j
+            #通过connectProperties属性来打开mergeSql功能；慢SQL记录
+            connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000
+        slave_8:
+          url: jdbc:dm://192.168.1.79:5236/DEV_JTW_GXJTW?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=utf-8
+          username: SYSDBA
+          password: Beid@s0ft
+          driver-class-name: dm.jdbc.driver.DmDriver
+          type: com.alibaba.druid.pool.DruidDataSource
+          druid:
+            test-while-idle: false #开启空闲检测
+            initialSize: 1
+            minIdle: 3
+            maxActive: 200
+            maxWait: 60000
+            timeBetweenEvictionRunsMillis: 60000
+            minEvictableIdleTimeMillis: 30000
+            testWhileIdle: false
+            #    validationQuery: select 'x'
+            testOnBorrow: false
+            testOnReturn: false
+            poolPreparedStatements: true
+            maxPoolPreparedStatementPerConnectionSize: 20
+            # 配置监控统计拦截的filters，去掉后监控界面sql无法统计，'wall'用于防火墙
+            filters: stat,slf4j
+            #通过connectProperties属性来打开mergeSql功能；慢SQL记录
+            connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000
+#        slave_hb_pw:
+#          #         正式环境
+#          url: jdbc:mysql://127.0.0.1:3306/ttp_admin?useUnicode=true&characterEncoding=utf8
+#          username: root
+#          password: 123456789
+#          driver-class-name: com.mysql.cj.jdbc.Driver
+#          type: com.alibaba.druid.pool.DruidDataSource
+#          druid:
+#            test-while-idle: false #开启空闲检测
+#            initialSize: 1
+#            minIdle: 3
+#            maxActive: 20
+#            maxWait: 60000
+#            timeBetweenEvictionRunsMillis: 60000
+#            minEvictableIdleTimeMillis: 30000
+#            testWhileIdle: false
+#            #    validationQuery: select 'x'
+#            testOnBorrow: false
+#            testOnReturn: false
+#            poolPreparedStatements: true
+#            maxPoolPreparedStatementPerConnectionSize: 20
+#            # 配置监控统计拦截的filters，去掉后监控界面sql无法统计，'wall'用于防火墙
+#            filters: stat,slf4j
+#            #通过connectProperties属性来打开mergeSql功能；慢SQL记录
+#            connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000
+
+#        slave_9:
+#          url: jdbc:dm://LOCALHOST:5236/BDRJ?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=utf-8
+#          username: SYSDBA
+#          password: 123456789
+#          driver-class-name: dm.jdbc.driver.DmDriver
+#          type: com.alibaba.druid.pool.DruidDataSource
+#          druid:
+#            test-while-idle: false #开启空闲检测
+#            initialSize: 1
+#            minIdle: 3
+#            maxActive: 200
+#            maxWait: 60000
+#            timeBetweenEvictionRunsMillis: 60000
+#            minEvictableIdleTimeMillis: 30000
+#            testWhileIdle: false
+#            #    validationQuery: select 'x'
+#            testOnBorrow: false
+#            testOnReturn: false
+#            poolPreparedStatements: true
+#            maxPoolPreparedStatementPerConnectionSize: 20
+#            # 配置监控统计拦截的filters，去掉后监控界面sql无法统计，'wall'用于防火墙
+#            filters: stat,slf4j
+#            #通过connectProperties属性来打开mergeSql功能；慢SQL记录
+#            connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000
+  redis:
+    database: 5
+    host: 127.0.0.1
+    port: 6379
+    #    password: Beid@s0ft2022
+    jedis:
+      pool:
+        max-active: 8
+        max-wait: -1
+        max-idle: 500
+        min-idle: 0
+
+  #activemq消息中间件配置
+  activemq:
+    broker-url: tcp://127.0.0.1:61616
+    user: admin
+    password: admin
+  #    broker-url: tcp://192.125.62.52:61616
+  #    user: admin
+  #    password: 3bfa9a8f4a9
+  jms:
+    pub-sub-domain: false #配置消息类型，TRUE 表示topic 消息、false表示queue消息
+  main:
+    allow-circular-references: true
+
+mybatis:
+  mapper-locations: classpath*:/mapper/**/**/**Mapper.xml
+  configuration:
+    #    mapUnderscoreToCamelCase: true
+    map-underscore-to-camel-case: false
+    #控制台打印SQL日志
+    #    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    #mybatis.configuration.log-impl=org.apache.ibatis.logging.stdout.StdOutImpl
+#低于jasypt3.0.0版本如下：
+#加密
+jasypt:
+  # 盐加密
+  encryptor:
+    password: secrect
+#实时接口查询时间偏移 时间差
+passageOfTime: -12
+#实时接口（检查）查询时间偏移 时间差
+passageOfTimejc: -20
+#共享双公示处罚决定日期相对当前日期偏移
+allowDaysOfSgs: -10
+qiAnAn:
+  #企安安数据推送接口地址
+  qiAnAnUrl: https://aqjctest.jt.beijing.gov.cn/zkdn-aqsc/
+  #企安安数据推送获取token接口用户名
+  username: 15632665270
+  #企安安数据推送获取token接口密码
+  password: 15632665270!Aqjc
+#mybatis-plus:
+#  configuration:
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+gpsReceive:
+  ipport: http://localhost:18080
+  gpsUrl: /wycOrderMinio/getWycGpsByWycGpsVo
+  wycOrderUrl: /wycOrderMinio/getWycOrderByWycDdVo

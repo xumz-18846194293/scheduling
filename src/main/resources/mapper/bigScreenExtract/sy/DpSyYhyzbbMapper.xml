@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdsoft.bigScreenExtract.sy.mapper.DpSyYhyzbbMapper">
+
+    <delete id="deleteSyYhy" parameterType="java.util.HashMap">
+        DELETE
+        FROM AP_DEV_JTW_DATA_ANALYSIS.DP_SY_YHYZBB
+        WHERE concat(NF, YF) &gt;= #{startTime}
+          AND concat(NF, YF) &lt;= #{endTime}
+    </delete>
+
+    <insert id="getSetSyYhy" parameterType="java.util.HashMap">
+        INSERT
+        INTO DP_SY_YHYZBB
+        (ZL,
+         YZHYL,
+         XYCJYL,
+         WYCJYL,
+         LYCJYL,
+         HYJHYZJYL,
+         HXWXPJYL,
+         KYJKYZJYL,
+         QXL,
+         JSYPXL,
+         SLYSL,
+         ZLHYL,
+         TCGLL,
+         FJDCGLL,
+         FFJYJSYPXL,
+         FFJYHXWXPL,
+         FFJYKYJKYZL,
+         FFJYXYCL,
+         FFJYLYCL,
+         FFJYQXL,
+         FFJYSLYSL,
+         FFJYZLL,
+         FFJYWYCL,
+         FFJYHYL,
+         LZHYL,
+         CXYSL,
+         DLYHYFWL,
+         GLCQWHL,
+         GDHYL,
+         GZHIJL,
+         GBJL,
+         GXJL,
+         GAJL,
+         GZHANJL,
+         GDQTL,
+         GJHYL,
+         CZL,
+         XLZDL,
+         CLL,
+         ZJHYL,
+         CSDLL,
+         GLL,
+         GDYHL,
+         CJSJ,
+         GXSJ,
+         NF,
+         YF,
+         XSNRBH,
+         XSNR)
+        SELECT ZL,
+               YZ,
+               YZ_XYC_NUM,
+               YZ_WYC_NUM,
+               YZ_LYC_NUM,
+               YZ_HY_NUM,
+               YZ_WX_NUM,
+               YZ_KY_NUM,
+               YZ_QX_NUM,
+               YZ_JP_NUM,
+               YZ_HSL_NUM,
+               YZ_ZL_NUM,
+               YZ_TCGLL_NUM,
+               YZ_ZX_NUM,
+               YZ_FJP_NUM,
+               YZ_FWX_NUM,
+               YZ_FKYC_NUM,
+               YZ_FXYC_NUM,
+               YZ_FLYC_NUM,
+               YZ_FQX_NUM,
+               YZ_FSL_NUM,
+               YZ_FZL_NUM,
+               YZ_FWYC_NUM,
+               YZ_FHY_NUM,
+               LZ,
+               LZ_CXYS_NUM,
+               LZ_DLYHYFW_NUM,
+               LZ_GLCQWH_NUM,
+               GD,
+               GD_GZHIJL_NUM,
+               GD_GBJL_NUM,
+               GD_GXJL_NUM,
+               GD_GAJL_NUM,
+               GD_GZHANJL_NUM,
+               GD_GDQTL_NUM,
+               GJ,
+               GJ_CZL_NUM,
+               GJ_XLZDL_NUM,
+               GJ_CLL_NUM,
+               ZJ,
+               ZJ_CSDLL_NUM,
+               ZJ_GLL_NUM,
+               ZJ_GDYHL_NUM,
+               NOW()                       AS CJSJ,
+               NOW()                       AS GXSJ,
+               SUBSTRING(DATE_ZD.NY, 0, 4) AS NF,
+               SUBSTRING(DATE_ZD.NY, 5, 2) AS YF,
+               DATE_ZD.XSNRBH,
+               DATE_ZD.XSNR
+        FROM (
+                 select NY     as NY,
+                        XSNRBH AS XSNRBH,
+                        XSNR   AS XSNR
+                 from (
+                          SELECT TO_CHAR(DATE_DAY, 'YYYYMM') as NY
+                          FROM AP_DEV_JTW_DATA_ANALYSIS.PT_BASE_CALENDAR
+                          WHERE TO_CHAR(DATE_DAY, 'YYYYMM') &lt;= #{endTime}
+                            AND TO_CHAR(DATE_DAY, 'YYYYMM') >= #{startTime}
+                          GROUP BY TO_CHAR(DATE_DAY, 'YYYYMM')
+                      ),
+                      DP_XSNR_XSNRBH
+                 WHERE TYPE = 'DP_SY_YHYZBB'
+                 ORDER BY NY,
+                          XSNRBH
+             ) DATE_ZD
+
+                 LEFT JOIN
+
+             (SELECT count(case_id)                                        as ZL,
+                     SUM(case when HYBKBM = 'LZ' THEN 1 ELSE 0 END)        AS LZ,
+                     SUM(case when HYBKBM = 'YZ' THEN 1 ELSE 0 END)        AS YZ,
+                     SUM(case when HYBKBM = 'GD' THEN 1 ELSE 0 END)        AS GD,
+                     SUM(case when HYBKBM = 'GJ' THEN 1 ELSE 0 END)        AS GJ,
+                     SUM(case when HYBKBM = 'ZJ' THEN 1 ELSE 0 END)        AS ZJ,
+
+                     SUM(CASE WHEN FIT_HYBM = 'HXY' THEN 1 ELSE 0 END)     AS YZ_XYC_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'FXY' THEN 1 ELSE 0 END)     AS YZ_FXYC_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'HWY' THEN 1 ELSE 0 END)     AS YZ_WYC_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'FWY' THEN 1 ELSE 0 END)     AS YZ_FWYC_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'HLY' THEN 1 ELSE 0 END)     AS YZ_LYC_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'FLY' THEN 1 ELSE 0 END)     AS YZ_FLYC_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'HKY' THEN 1 ELSE 0 END)     AS YZ_KY_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'FKY' THEN 1 ELSE 0 END)     AS YZ_FKYC_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'HHY' THEN 1 ELSE 0 END)     AS YZ_HY_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'FHY' THEN 1 ELSE 0 END)     AS YZ_FHY_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'HWX' THEN 1 ELSE 0 END)     AS YZ_WX_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'FWX' THEN 1 ELSE 0 END)     AS YZ_FWX_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'HQX' THEN 1 ELSE 0 END)     AS YZ_QX_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'FQX' THEN 1 ELSE 0 END)     AS YZ_FQX_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'HZL' THEN 1 ELSE 0 END)     AS YZ_ZL_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'FZL' THEN 1 ELSE 0 END)     AS YZ_FZL_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'HZX' THEN 1 ELSE 0 END)     AS YZ_ZX_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'HJP' THEN 1 ELSE 0 END)     AS YZ_JP_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'FJP' THEN 1 ELSE 0 END)     AS YZ_FJP_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'HSL' THEN 1 ELSE 0 END)     AS YZ_HSL_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'FSL' THEN 1 ELSE 0 END)     AS YZ_FSL_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'HTC' THEN 1 ELSE 0 END)     AS YZ_TCGLL_NUM,
+
+                     SUM(CASE WHEN FIT_HYBM = 'CXYS' THEN 1 ELSE 0 END)    AS LZ_CXYS_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'DLYHYFW' THEN 1 ELSE 0 END) AS LZ_DLYHYFW_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'GLCQWH' THEN 1 ELSE 0 END)  AS LZ_GLCQWH_NUM,
+
+                     SUM(CASE WHEN FIT_HYBM = '01' THEN 1 ELSE 0 END)      AS GD_GZHIJL_NUM,
+                     SUM(CASE WHEN FIT_HYBM = '02' THEN 1 ELSE 0 END)      AS GD_GBJL_NUM,
+                     SUM(CASE WHEN FIT_HYBM = '05' THEN 1 ELSE 0 END)      AS GD_GXJL_NUM,
+                     SUM(CASE WHEN FIT_HYBM = '04' THEN 1 ELSE 0 END)      AS GD_GAJL_NUM,
+                     SUM(CASE WHEN FIT_HYBM = '03' THEN 1 ELSE 0 END)      AS GD_GZHANJL_NUM,
+                     SUM(CASE WHEN FIT_HYBM = '99' THEN 1 ELSE 0 END)      AS GD_GDQTL_NUM,
+
+                     SUM(CASE WHEN FIT_HYBM = 'CZ' THEN 1 ELSE 0 END)      AS GJ_CZL_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'XLZD' THEN 1 ELSE 0 END)    AS GJ_XLZDL_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'CL' THEN 1 ELSE 0 END)      AS GJ_CLL_NUM,
+
+                     SUM(CASE WHEN FIT_HYBM = 'CSDL' THEN 1 ELSE 0 END)    AS ZJ_CSDLL_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'GL' THEN 1 ELSE 0 END)      AS ZJ_GLL_NUM,
+                     SUM(CASE WHEN FIT_HYBM = 'GDYH' THEN 1 ELSE 0 END)    AS ZJ_GDYHL_NUM,
+                     NY,
+                     ('JCAJL')                                             AS XSNRBH,
+                     ('检查案件量')                                             AS XSNR
+
+              FROM (SELECT *,
+                           SUBSTRING(JCKSSJ, 0, 6) AS NY
+                    FROM AP_DEV_JTW_DATA_ANALYSIS.ZFJC_JCJBXX
+                    WHERE substring(JCKSSJ, 0, 6) &gt;= #{startTime}
+                      AND substring(JCKSSJ, 0, 6) &lt;= #{endTime}
+                   )
+              GROUP BY NY
+
+              UNION
+
+              SELECT count(case_id)                                                  as ZL,
+                     SUM(CASE WHEN industry_code = 'LZ' THEN 1 ELSE 0 END)           AS LZ,
+                     SUM(CASE WHEN industry_code = 'YZ' THEN 1 ELSE 0 END)           AS YZ,
+                     SUM(CASE WHEN industry_code = 'GD' THEN 1 ELSE 0 END)           AS GD,
+                     SUM(CASE WHEN industry_code = 'GJ' THEN 1 ELSE 0 END)           AS GJ,
+                     SUM(CASE WHEN industry_code = 'ZJ' THEN 1 ELSE 0 END)           AS ZJ,
+
+                     SUM(CASE WHEN industry_type_code = 'HXY' THEN 1 ELSE 0 END)     AS YZ_XYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FXY' THEN 1 ELSE 0 END)     AS YZ_FXYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HWY' THEN 1 ELSE 0 END)     AS YZ_WYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FWY' THEN 1 ELSE 0 END)     AS YZ_FWYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HLY' THEN 1 ELSE 0 END)     AS YZ_LYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FLY' THEN 1 ELSE 0 END)     AS YZ_FLYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HKY' THEN 1 ELSE 0 END)     AS YZ_KY_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FKY' THEN 1 ELSE 0 END)     AS YZ_FKYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HHY' THEN 1 ELSE 0 END)     AS YZ_HY_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FHY' THEN 1 ELSE 0 END)     AS YZ_FHY_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HWX' THEN 1 ELSE 0 END)     AS YZ_WX_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FWX' THEN 1 ELSE 0 END)     AS YZ_FWX_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HQX' THEN 1 ELSE 0 END)     AS YZ_QX_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FQX' THEN 1 ELSE 0 END)     AS YZ_FQX_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HZL' THEN 1 ELSE 0 END)     AS YZ_ZL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FZL' THEN 1 ELSE 0 END)     AS YZ_FZL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HZX' THEN 1 ELSE 0 END)     AS YZ_ZX_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HJP' THEN 1 ELSE 0 END)     AS YZ_JP_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FJP' THEN 1 ELSE 0 END)     AS YZ_FJP_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HSL' THEN 1 ELSE 0 END)     AS YZ_HSL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FSL' THEN 1 ELSE 0 END)     AS YZ_FSL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HTC' THEN 1 ELSE 0 END)     AS YZ_TCGLL_NUM,
+
+                     SUM(CASE WHEN industry_type_code = 'CXYS' THEN 1 ELSE 0 END)    AS LZ_CXYS_NUM,
+                     SUM(CASE WHEN industry_type_code = 'DLYHYFW' THEN 1 ELSE 0 END) AS LZ_DLYHYFW_NUM,
+                     SUM(CASE WHEN industry_type_code = 'GLCQWH' THEN 1 ELSE 0 END)  AS LZ_GLCQWH_NUM,
+
+                     SUM(CASE WHEN industry_type_code = '01' THEN 1 ELSE 0 END)      AS GD_GZHIJL_NUM,
+                     SUM(CASE WHEN industry_type_code = '02' THEN 1 ELSE 0 END)      AS GD_GBJL_NUM,
+                     SUM(CASE WHEN industry_type_code = '05' THEN 1 ELSE 0 END)      AS GD_GXJL_NUM,
+                     SUM(CASE WHEN industry_type_code = '04' THEN 1 ELSE 0 END)      AS GD_GAJL_NUM,
+                     SUM(CASE WHEN industry_type_code = '03' THEN 1 ELSE 0 END)      AS GD_GZHANJL_NUM,
+                     SUM(CASE WHEN industry_type_code = '99' THEN 1 ELSE 0 END)      AS GD_GDQTL_NUM,
+
+                     SUM(CASE WHEN industry_type_code = 'CZ' THEN 1 ELSE 0 END)      AS GJ_CZL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'XLZD' THEN 1 ELSE 0 END)    AS GJ_XLZDL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'CL' THEN 1 ELSE 0 END)      AS GJ_CLL_NUM,
+
+                     SUM(CASE WHEN industry_type_code = 'CSDL' THEN 1 ELSE 0 END)    AS ZJ_CSDLL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'GL' THEN 1 ELSE 0 END)      AS ZJ_GLL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'GDYH' THEN 1 ELSE 0 END)    AS ZJ_GDYHL_NUM,
+                     NY,
+                     ('LAAJL')                                                       AS XSNRBH,
+                     ('立案案件量')                                                       AS XSNR
+
+              FROM (SELECT *,
+                           SUBSTRING(check_start_time, 0, 6) AS NY
+                    FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+
+                    WHERE substring(check_start_time, 0, 6) &gt;= #{startTime}
+                      AND substring(check_start_time, 0, 6) &lt;= #{endTime}
+                   )
+              GROUP BY NY
+
+              UNION
+
+              SELECT count(case_id)                                                  as ZL,
+                     SUM(CASE WHEN industry_code = 'LZ' THEN 1 ELSE 0 END)           AS LZ,
+                     SUM(CASE WHEN industry_code = 'YZ' THEN 1 ELSE 0 END)           AS YZ,
+                     SUM(CASE WHEN industry_code = 'GD' THEN 1 ELSE 0 END)           AS GD,
+                     SUM(CASE WHEN industry_code = 'GJ' THEN 1 ELSE 0 END)           AS GJ,
+                     SUM(CASE WHEN industry_code = 'ZJ' THEN 1 ELSE 0 END)           AS ZJ,
+
+                     SUM(CASE WHEN industry_type_code = 'HXY' THEN 1 ELSE 0 END)     AS YZ_XYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FXY' THEN 1 ELSE 0 END)     AS YZ_FXYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HWY' THEN 1 ELSE 0 END)     AS YZ_WYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FWY' THEN 1 ELSE 0 END)     AS YZ_FWYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HLY' THEN 1 ELSE 0 END)     AS YZ_LYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FLY' THEN 1 ELSE 0 END)     AS YZ_FLYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HKY' THEN 1 ELSE 0 END)     AS YZ_KY_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FKY' THEN 1 ELSE 0 END)     AS YZ_FKYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HHY' THEN 1 ELSE 0 END)     AS YZ_HY_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FHY' THEN 1 ELSE 0 END)     AS YZ_FHY_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HWX' THEN 1 ELSE 0 END)     AS YZ_WX_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FWX' THEN 1 ELSE 0 END)     AS YZ_FWX_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HQX' THEN 1 ELSE 0 END)     AS YZ_QX_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FQX' THEN 1 ELSE 0 END)     AS YZ_FQX_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HZL' THEN 1 ELSE 0 END)     AS YZ_ZL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FZL' THEN 1 ELSE 0 END)     AS YZ_FZL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HZX' THEN 1 ELSE 0 END)     AS YZ_ZX_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HJP' THEN 1 ELSE 0 END)     AS YZ_JP_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FJP' THEN 1 ELSE 0 END)     AS YZ_FJP_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HSL' THEN 1 ELSE 0 END)     AS YZ_HSL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FSL' THEN 1 ELSE 0 END)     AS YZ_FSL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HTC' THEN 1 ELSE 0 END)     AS YZ_TCGLL_NUM,
+
+                     SUM(CASE WHEN industry_type_code = 'CXYS' THEN 1 ELSE 0 END)    AS LZ_CXYS_NUM,
+                     SUM(CASE WHEN industry_type_code = 'DLYHYFW' THEN 1 ELSE 0 END) AS LZ_DLYHYFW_NUM,
+                     SUM(CASE WHEN industry_type_code = 'GLCQWH' THEN 1 ELSE 0 END)  AS LZ_GLCQWH_NUM,
+
+                     SUM(CASE WHEN industry_type_code = '01' THEN 1 ELSE 0 END)      AS GD_GZHIJL_NUM,
+                     SUM(CASE WHEN industry_type_code = '02' THEN 1 ELSE 0 END)      AS GD_GBJL_NUM,
+                     SUM(CASE WHEN industry_type_code = '05' THEN 1 ELSE 0 END)      AS GD_GXJL_NUM,
+                     SUM(CASE WHEN industry_type_code = '04' THEN 1 ELSE 0 END)      AS GD_GAJL_NUM,
+                     SUM(CASE WHEN industry_type_code = '03' THEN 1 ELSE 0 END)      AS GD_GZHANJL_NUM,
+                     SUM(CASE WHEN industry_type_code = '99' THEN 1 ELSE 0 END)      AS GD_GDQTL_NUM,
+
+                     SUM(CASE WHEN industry_type_code = 'CZ' THEN 1 ELSE 0 END)      AS GJ_CZL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'XLZD' THEN 1 ELSE 0 END)    AS GJ_XLZDL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'CL' THEN 1 ELSE 0 END)      AS GJ_CLL_NUM,
+
+                     SUM(CASE WHEN industry_type_code = 'CSDL' THEN 1 ELSE 0 END)    AS ZJ_CSDLL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'GL' THEN 1 ELSE 0 END)      AS ZJ_GLL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'GDYH' THEN 1 ELSE 0 END)    AS ZJ_GDYHL_NUM,
+                     NY,
+                     ('CFAJL')                                                       AS XSNRBH,
+                     ('处罚案件量')                                                       AS XSNR
+
+              FROM (SELECT *,
+                           SUBSTRING(punish_decision_time, 0, 6) AS NY
+                    FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+                    WHERE substring(punish_decision_time, 0, 6) &gt;= #{startTime}
+                      AND substring(punish_decision_time, 0, 6) &lt;= #{endTime}
+                   )
+              GROUP BY NY
+              UNION
+
+              SELECT count(case_id)                                                  as ZL,
+                     SUM(CASE WHEN industry_code = 'LZ' THEN 1 ELSE 0 END)           AS LZ,
+                     SUM(CASE WHEN industry_code = 'YZ' THEN 1 ELSE 0 END)           AS YZ,
+                     SUM(CASE WHEN industry_code = 'GD' THEN 1 ELSE 0 END)           AS GD,
+                     SUM(CASE WHEN industry_code = 'GJ' THEN 1 ELSE 0 END)           AS GJ,
+                     SUM(CASE WHEN industry_code = 'ZJ' THEN 1 ELSE 0 END)           AS ZJ,
+
+                     SUM(CASE WHEN industry_type_code = 'HXY' THEN 1 ELSE 0 END)     AS YZ_XYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FXY' THEN 1 ELSE 0 END)     AS YZ_FXYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HWY' THEN 1 ELSE 0 END)     AS YZ_WYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FWY' THEN 1 ELSE 0 END)     AS YZ_FWYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HLY' THEN 1 ELSE 0 END)     AS YZ_LYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FLY' THEN 1 ELSE 0 END)     AS YZ_FLYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HKY' THEN 1 ELSE 0 END)     AS YZ_KY_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FKY' THEN 1 ELSE 0 END)     AS YZ_FKYC_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HHY' THEN 1 ELSE 0 END)     AS YZ_HY_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FHY' THEN 1 ELSE 0 END)     AS YZ_FHY_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HWX' THEN 1 ELSE 0 END)     AS YZ_WX_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FWX' THEN 1 ELSE 0 END)     AS YZ_FWX_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HQX' THEN 1 ELSE 0 END)     AS YZ_QX_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FQX' THEN 1 ELSE 0 END)     AS YZ_FQX_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HZL' THEN 1 ELSE 0 END)     AS YZ_ZL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FZL' THEN 1 ELSE 0 END)     AS YZ_FZL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HZX' THEN 1 ELSE 0 END)     AS YZ_ZX_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HJP' THEN 1 ELSE 0 END)     AS YZ_JP_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FJP' THEN 1 ELSE 0 END)     AS YZ_FJP_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HSL' THEN 1 ELSE 0 END)     AS YZ_HSL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'FSL' THEN 1 ELSE 0 END)     AS YZ_FSL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'HTC' THEN 1 ELSE 0 END)     AS YZ_TCGLL_NUM,
+
+                     SUM(CASE WHEN industry_type_code = 'CXYS' THEN 1 ELSE 0 END)    AS LZ_CXYS_NUM,
+                     SUM(CASE WHEN industry_type_code = 'DLYHYFW' THEN 1 ELSE 0 END) AS LZ_DLYHYFW_NUM,
+                     SUM(CASE WHEN industry_type_code = 'GLCQWH' THEN 1 ELSE 0 END)  AS LZ_GLCQWH_NUM,
+
+                     SUM(CASE WHEN industry_type_code = '01' THEN 1 ELSE 0 END)      AS GD_GZHIJL_NUM,
+                     SUM(CASE WHEN industry_type_code = '02' THEN 1 ELSE 0 END)      AS GD_GBJL_NUM,
+                     SUM(CASE WHEN industry_type_code = '05' THEN 1 ELSE 0 END)      AS GD_GXJL_NUM,
+                     SUM(CASE WHEN industry_type_code = '04' THEN 1 ELSE 0 END)      AS GD_GAJL_NUM,
+                     SUM(CASE WHEN industry_type_code = '03' THEN 1 ELSE 0 END)      AS GD_GZHANJL_NUM,
+                     SUM(CASE WHEN industry_type_code = '99' THEN 1 ELSE 0 END)      AS GD_GDQTL_NUM,
+
+                     SUM(CASE WHEN industry_type_code = 'CZ' THEN 1 ELSE 0 END)      AS GJ_CZL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'XLZD' THEN 1 ELSE 0 END)    AS GJ_XLZDL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'CL' THEN 1 ELSE 0 END)      AS GJ_CLL_NUM,
+
+                     SUM(CASE WHEN industry_type_code = 'CSDL' THEN 1 ELSE 0 END)    AS ZJ_CSDLL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'GL' THEN 1 ELSE 0 END)      AS ZJ_GLL_NUM,
+                     SUM(CASE WHEN industry_type_code = 'GDYH' THEN 1 ELSE 0 END)    AS ZJ_GDYHL_NUM,
+                     NY,
+                     ('JAAJL')                                                       AS XSNRBH,
+                     ('结案案件量')                                                       AS XSNR
+
+              FROM (SELECT *,
+                           SUBSTRING(check_start_time, 0, 6) AS NY
+                    FROM AP_DEV_JTW_DATA_ANALYSIS.PUNISH_CASE_INFO
+
+                    WHERE substring(check_start_time, 0, 6) &gt;= #{startTime}
+                      AND substring(check_start_time, 0, 6) &lt;= #{endTime}
+                      AND (ajztbm = 'BJ' OR ajztbm = 'GD' OR ajztbm = 'JABG')
+                   )
+              GROUP BY NY
+             ) RESULT_DATA
+             ON DATE_ZD.NY = RESULT_DATA.NY
+                 AND DATE_ZD.XSNRBH = RESULT_DATA.XSNRBH
+
+    </insert>
+
+</mapper>
